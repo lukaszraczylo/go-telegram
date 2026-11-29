@@ -70,7 +70,7 @@ func resolveTarget(m *api.Message) int64 {
 
 func reply(c *dispatch.Context, chatID int64, text string) {
 	_, _ = api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-		ChatID: api.ChatIDFromInt(chatID),
+		ChatID: api.Ptr(api.ChatIDFromInt(chatID)),
 		Text:   text,
 	})
 }

@@ -24,7 +24,7 @@ type GetUpdatesParams struct {
 	Offset *int64 `json:"offset,omitempty"`
 	// Limits the number of updates to be retrieved. Values between 1-100 are accepted. Defaults to 100.
 	Limit *int64 `json:"limit,omitempty"`
-	// Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive, short polling should be used for testing purposes only.
+	// Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive; short polling should be used for testing purposes only.
 	Timeout *int64 `json:"timeout,omitempty"`
 	// A JSON-serialized list of the update types you want your bot to receive. For example, specify ["message", "edited_channel_post", "callback_query"] to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all update types except chat_member, message_reaction, and message_reaction_count (default). If not specified, the previous setting will be used.Please note that this parameter doesn't affect updates created before the call to getUpdates, so unwanted updates may be received for a short period of time.
 	AllowedUpdates []UpdateType `json:"allowed_updates,omitempty"`
@@ -40,9 +40,9 @@ func GetUpdates(ctx context.Context, b *client.Bot, p *GetUpdatesParams) ([]Upda
 
 // SetWebhookParams is the parameter set for SetWebhook.
 //
-// Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized Update. In case of an unsuccessful request (a request with response HTTP status code different from 2XY), we will repeat the request and give up after a reasonable amount of attempts. Returns True on success.
+// Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized Update. In case of an unsuccessful request (a request with response HTTP status code different from 2XY), we will repeat the request and give up after a reasonable number of attempts. Returns True on success.
 // If you'd like to make sure that the webhook was set by you, you can specify secret data in the parameter secret_token. If specified, the request will contain a header “X-Telegram-Bot-Api-Secret-Token” with the secret token as content.
-// Notes1. You will not be able to receive updates using getUpdates for as long as an outgoing webhook is set up.2. To use a self-signed certificate, you need to upload your public key certificate using certificate parameter. Please upload as InputFile, sending a String will not work.3. Ports currently supported for webhooks: 443, 80, 88, 8443.
+// Notes1. You will not be able to receive updates using getUpdates for as long as an outgoing webhook is set up.2. To use a self-signed certificate, you need to upload your public key certificate using the certificate parameter. Please upload it as InputFile; sending a String will not work.3. Ports currently supported for webhooks: 443, 80, 88, 8443.
 // If you're having any trouble setting up webhooks, please check out this amazing guide to webhooks.
 type SetWebhookParams struct {
 	// HTTPS URL to send updates to. Use an empty string to remove webhook integration.
@@ -53,7 +53,7 @@ type SetWebhookParams struct {
 	IPAddress string `json:"ip_address,omitempty"`
 	// The maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery, 1-100. Defaults to 40. Use lower values to limit the load on your bot's server, and higher values to increase your bot's throughput.
 	MaxConnections *int64 `json:"max_connections,omitempty"`
-	// A JSON-serialized list of the update types you want your bot to receive. For example, specify ["message", "edited_channel_post", "callback_query"] to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all update types except chat_member, message_reaction, and message_reaction_count (default). If not specified, the previous setting will be used.Please note that this parameter doesn't affect updates created before the call to the setWebhook, so unwanted updates may be received for a short period of time.
+	// A JSON-serialized list of the update types you want your bot to receive. For example, specify ["message", "edited_channel_post", "callback_query"] to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all update types except chat_member, message_reaction, and message_reaction_count (default). If not specified, the previous setting will be used.Please note that this parameter doesn't affect updates created before the call to setWebhook, so unwanted updates may be received for a short period of time.
 	AllowedUpdates []UpdateType `json:"allowed_updates,omitempty"`
 	// Pass True to drop all pending updates
 	DropPendingUpdates *bool `json:"drop_pending_updates,omitempty"`
@@ -108,9 +108,9 @@ func (p *SetWebhookParams) MultipartFiles() []client.MultipartFile {
 
 // SetWebhook calls the setWebhook Telegram Bot API method.
 //
-// Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized Update. In case of an unsuccessful request (a request with response HTTP status code different from 2XY), we will repeat the request and give up after a reasonable amount of attempts. Returns True on success.
+// Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized Update. In case of an unsuccessful request (a request with response HTTP status code different from 2XY), we will repeat the request and give up after a reasonable number of attempts. Returns True on success.
 // If you'd like to make sure that the webhook was set by you, you can specify secret data in the parameter secret_token. If specified, the request will contain a header “X-Telegram-Bot-Api-Secret-Token” with the secret token as content.
-// Notes1. You will not be able to receive updates using getUpdates for as long as an outgoing webhook is set up.2. To use a self-signed certificate, you need to upload your public key certificate using certificate parameter. Please upload as InputFile, sending a String will not work.3. Ports currently supported for webhooks: 443, 80, 88, 8443.
+// Notes1. You will not be able to receive updates using getUpdates for as long as an outgoing webhook is set up.2. To use a self-signed certificate, you need to upload your public key certificate using the certificate parameter. Please upload it as InputFile; sending a String will not work.3. Ports currently supported for webhooks: 443, 80, 88, 8443.
 // If you're having any trouble setting up webhooks, please check out this amazing guide to webhooks.
 func SetWebhook(ctx context.Context, b *client.Bot, p *SetWebhookParams) (bool, error) {
 	return client.Call[*SetWebhookParams, bool](ctx, b, "setWebhook", p)
@@ -133,39 +133,39 @@ func DeleteWebhook(ctx context.Context, b *client.Bot, p *DeleteWebhookParams) (
 
 // GetWebhookInfoParams is the parameter set for GetWebhookInfo.
 //
-// Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, will return an object with the url field empty.
+// Use this method to get the current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, it will return an object with the url field empty.
 type GetWebhookInfoParams struct {
 }
 
 // GetWebhookInfo calls the getWebhookInfo Telegram Bot API method.
 //
-// Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, will return an object with the url field empty.
+// Use this method to get the current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, it will return an object with the url field empty.
 func GetWebhookInfo(ctx context.Context, b *client.Bot, p *GetWebhookInfoParams) (*WebhookInfo, error) {
 	return client.Call[*GetWebhookInfoParams, *WebhookInfo](ctx, b, "getWebhookInfo", p)
 }
 
 // GetMeParams is the parameter set for GetMe.
 //
-// A simple method for testing your bot's authentication token. Requires no parameters. Returns basic information about the bot in form of a User object.
+// A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a BotFullInfo object.
 type GetMeParams struct {
 }
 
 // GetMe calls the getMe Telegram Bot API method.
 //
-// A simple method for testing your bot's authentication token. Requires no parameters. Returns basic information about the bot in form of a User object.
-func GetMe(ctx context.Context, b *client.Bot, p *GetMeParams) (*User, error) {
-	return client.Call[*GetMeParams, *User](ctx, b, "getMe", p)
+// A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a BotFullInfo object.
+func GetMe(ctx context.Context, b *client.Bot, p *GetMeParams) (*BotFullInfo, error) {
+	return client.Call[*GetMeParams, *BotFullInfo](ctx, b, "getMe", p)
 }
 
 // LogOutParams is the parameter set for LogOut.
 //
-// Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally, otherwise there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log in back to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.
+// Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally; otherwise, there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log back in to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.
 type LogOutParams struct {
 }
 
 // LogOut calls the logOut Telegram Bot API method.
 //
-// Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally, otherwise there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log in back to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.
+// Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally; otherwise, there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log back in to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.
 func LogOut(ctx context.Context, b *client.Bot, p *LogOutParams) (bool, error) {
 	return client.Call[*LogOutParams, bool](ctx, b, "logOut", p)
 }
@@ -189,8 +189,8 @@ func Close(ctx context.Context, b *client.Bot, p *CloseParams) (bool, error) {
 type SendMessageParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -232,13 +232,13 @@ func SendMessage(ctx context.Context, b *client.Bot, p *SendMessageParams) (*Mes
 //
 // Use this method to forward messages of any kind. Service messages and messages with protected content can't be forwarded. On success, the sent Message is returned.
 type ForwardMessageParams struct {
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
 	ChatID ChatID `json:"chat_id"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be forwarded; required if the message is forwarded to a direct messages chat
 	DirectMessagesTopicID *int64 `json:"direct_messages_topic_id,omitempty"`
-	// Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup or channel in the format @username)
+	// Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format @username)
 	FromChatID ChatID `json:"from_chat_id"`
 	// New start timestamp for the forwarded video in the message
 	VideoStartTimestamp *int64 `json:"video_start_timestamp,omitempty"`
@@ -265,13 +265,13 @@ func ForwardMessage(ctx context.Context, b *client.Bot, p *ForwardMessageParams)
 //
 // Use this method to forward multiple messages of any kind. If some of the specified messages can't be found or forwarded, they are skipped. Service messages and messages with protected content can't be forwarded. Album grouping is kept for forwarded messages. On success, an Array of MessageId of the sent messages is returned.
 type ForwardMessagesParams struct {
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
 	ChatID ChatID `json:"chat_id"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the messages will be forwarded; required if the messages are forwarded to a direct messages chat
 	DirectMessagesTopicID *int64 `json:"direct_messages_topic_id,omitempty"`
-	// Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup or channel in the format @username)
+	// Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format @username)
 	FromChatID ChatID `json:"from_chat_id"`
 	// A JSON-serialized list of 1-100 identifiers of messages in the chat from_chat_id to forward. The identifiers must be specified in a strictly increasing order.
 	MessageIds []int64 `json:"message_ids"`
@@ -290,15 +290,15 @@ func ForwardMessages(ctx context.Context, b *client.Bot, p *ForwardMessagesParam
 
 // CopyMessageParams is the parameter set for CopyMessage.
 //
-// Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, and invoice messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn't have a link to the original message. Returns the MessageId of the sent message on success.
+// Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn't have a link to the original message. Returns the MessageId of the sent message on success.
 type CopyMessageParams struct {
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
 	ChatID ChatID `json:"chat_id"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
 	DirectMessagesTopicID *int64 `json:"direct_messages_topic_id,omitempty"`
-	// Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup or channel in the format @username)
+	// Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format @username)
 	FromChatID ChatID `json:"from_chat_id"`
 	// Message identifier in the chat specified in from_chat_id
 	MessageID int64 `json:"message_id"`
@@ -330,22 +330,22 @@ type CopyMessageParams struct {
 
 // CopyMessage calls the copyMessage Telegram Bot API method.
 //
-// Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, and invoice messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn't have a link to the original message. Returns the MessageId of the sent message on success.
+// Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn't have a link to the original message. Returns the MessageId of the sent message on success.
 func CopyMessage(ctx context.Context, b *client.Bot, p *CopyMessageParams) (*MessageId, error) {
 	return client.Call[*CopyMessageParams, *MessageId](ctx, b, "copyMessage", p)
 }
 
 // CopyMessagesParams is the parameter set for CopyMessages.
 //
-// Use this method to copy messages of any kind. If some of the specified messages can't be found or copied, they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, and invoice messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessages, but the copied messages don't have a link to the original message. Album grouping is kept for copied messages. On success, an Array of MessageId of the sent messages is returned.
+// Use this method to copy messages of any kind. If some of the specified messages can't be found or copied, they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessages, but the copied messages don't have a link to the original message. Album grouping is kept for copied messages. On success, an Array of MessageId of the sent messages is returned.
 type CopyMessagesParams struct {
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
 	ChatID ChatID `json:"chat_id"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the messages will be sent; required if the messages are sent to a direct messages chat
 	DirectMessagesTopicID *int64 `json:"direct_messages_topic_id,omitempty"`
-	// Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup or channel in the format @username)
+	// Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format @username)
 	FromChatID ChatID `json:"from_chat_id"`
 	// A JSON-serialized list of 1-100 identifiers of messages in the chat from_chat_id to copy. The identifiers must be specified in a strictly increasing order.
 	MessageIds []int64 `json:"message_ids"`
@@ -359,7 +359,7 @@ type CopyMessagesParams struct {
 
 // CopyMessages calls the copyMessages Telegram Bot API method.
 //
-// Use this method to copy messages of any kind. If some of the specified messages can't be found or copied, they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, and invoice messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessages, but the copied messages don't have a link to the original message. Album grouping is kept for copied messages. On success, an Array of MessageId of the sent messages is returned.
+// Use this method to copy messages of any kind. If some of the specified messages can't be found or copied, they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessages, but the copied messages don't have a link to the original message. Album grouping is kept for copied messages. On success, an Array of MessageId of the sent messages is returned.
 func CopyMessages(ctx context.Context, b *client.Bot, p *CopyMessagesParams) ([]MessageId, error) {
 	return client.Call[*CopyMessagesParams, []MessageId](ctx, b, "copyMessages", p)
 }
@@ -370,8 +370,8 @@ func CopyMessages(ctx context.Context, b *client.Bot, p *CopyMessagesParams) ([]
 type SendPhotoParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -420,7 +420,9 @@ func (p *SendPhotoParams) MultipartFields() map[string]string {
 	if p.BusinessConnectionID != "" {
 		out["business_connection_id"] = p.BusinessConnectionID
 	}
-	out["chat_id"] = p.ChatID.String()
+	if !p.ChatID.IsZero() {
+		out["chat_id"] = p.ChatID.String()
+	}
 	if p.MessageThreadID != nil {
 		out["message_thread_id"] = strconv.FormatInt(*p.MessageThreadID, 10)
 	}
@@ -505,8 +507,8 @@ func SendPhoto(ctx context.Context, b *client.Bot, p *SendPhotoParams) (*Message
 type SendLivePhotoParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -515,17 +517,17 @@ type SendLivePhotoParams struct {
 	EphemeralMessageParameters *EphemeralMessageParameters `json:"ephemeral_message_parameters,omitempty"`
 	// Live photo video to send. The video must be no longer than 10 seconds and must not exceed 10 MB in size. Pass a file_id as String to send a video that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
 	LivePhoto *InputFile `json:"live_photo"`
-	// The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
+	// The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new photo using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
 	Photo *InputFile `json:"photo"`
-	// Video caption (may also be used when resending videos by file_id), 0-1024 characters after entities parsing
+	// Live photo caption (may also be used when resending live photos by file_id), 0-1024 characters after entities parsing
 	Caption string `json:"caption,omitempty"`
-	// Mode for parsing entities in the video caption. See formatting options for more details.
+	// Mode for parsing entities in the live photo caption. See formatting options for more details.
 	ParseMode ParseMode `json:"parse_mode,omitempty"`
 	// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
 	CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
 	// Pass True if the caption must be shown above the message media
 	ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
-	// Pass True if the video needs to be covered with a spoiler animation
+	// Pass True if the live photo needs to be covered with a spoiler animation
 	HasSpoiler *bool `json:"has_spoiler,omitempty"`
 	// Sends the message silently. Users will receive a notification with no sound.
 	DisableNotification *bool `json:"disable_notification,omitempty"`
@@ -560,7 +562,9 @@ func (p *SendLivePhotoParams) MultipartFields() map[string]string {
 	if p.BusinessConnectionID != "" {
 		out["business_connection_id"] = p.BusinessConnectionID
 	}
-	out["chat_id"] = p.ChatID.String()
+	if !p.ChatID.IsZero() {
+		out["chat_id"] = p.ChatID.String()
+	}
 	if p.MessageThreadID != nil {
 		out["message_thread_id"] = strconv.FormatInt(*p.MessageThreadID, 10)
 	}
@@ -648,13 +652,13 @@ func SendLivePhoto(ctx context.Context, b *client.Bot, p *SendLivePhotoParams) (
 
 // SendAudioParams is the parameter set for SendAudio.
 //
-// Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size, this limit may be changed in the future.
+// Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size; this limit may be changed in the future.
 // For sending voice messages, use the sendVoice method instead.
 type SendAudioParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -675,7 +679,7 @@ type SendAudioParams struct {
 	Performer string `json:"performer,omitempty"`
 	// Track name
 	Title string `json:"title,omitempty"`
-	// Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+	// Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 	Thumbnail *InputFile `json:"thumbnail,omitempty"`
 	// Sends the message silently. Users will receive a notification with no sound.
 	DisableNotification *bool `json:"disable_notification,omitempty"`
@@ -710,7 +714,9 @@ func (p *SendAudioParams) MultipartFields() map[string]string {
 	if p.BusinessConnectionID != "" {
 		out["business_connection_id"] = p.BusinessConnectionID
 	}
-	out["chat_id"] = p.ChatID.String()
+	if !p.ChatID.IsZero() {
+		out["chat_id"] = p.ChatID.String()
+	}
 	if p.MessageThreadID != nil {
 		out["message_thread_id"] = strconv.FormatInt(*p.MessageThreadID, 10)
 	}
@@ -794,7 +800,7 @@ func (p *SendAudioParams) MultipartFiles() []client.MultipartFile {
 
 // SendAudio calls the sendAudio Telegram Bot API method.
 //
-// Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size, this limit may be changed in the future.
+// Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size; this limit may be changed in the future.
 // For sending voice messages, use the sendVoice method instead.
 func SendAudio(ctx context.Context, b *client.Bot, p *SendAudioParams) (*Message, error) {
 	return client.Call[*SendAudioParams, *Message](ctx, b, "sendAudio", p)
@@ -802,12 +808,12 @@ func SendAudio(ctx context.Context, b *client.Bot, p *SendAudioParams) (*Message
 
 // SendDocumentParams is the parameter set for SendDocument.
 //
-// Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size, this limit may be changed in the future.
+// Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.
 type SendDocumentParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -816,7 +822,7 @@ type SendDocumentParams struct {
 	EphemeralMessageParameters *EphemeralMessageParameters `json:"ephemeral_message_parameters,omitempty"`
 	// File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data. More information on Sending Files »
 	Document *InputFile `json:"document"`
-	// Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+	// Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 	Thumbnail *InputFile `json:"thumbnail,omitempty"`
 	// Document caption (may also be used when resending documents by file_id), 0-1024 characters after entities parsing
 	Caption string `json:"caption,omitempty"`
@@ -859,7 +865,9 @@ func (p *SendDocumentParams) MultipartFields() map[string]string {
 	if p.BusinessConnectionID != "" {
 		out["business_connection_id"] = p.BusinessConnectionID
 	}
-	out["chat_id"] = p.ChatID.String()
+	if !p.ChatID.IsZero() {
+		out["chat_id"] = p.ChatID.String()
+	}
 	if p.MessageThreadID != nil {
 		out["message_thread_id"] = strconv.FormatInt(*p.MessageThreadID, 10)
 	}
@@ -937,19 +945,19 @@ func (p *SendDocumentParams) MultipartFiles() []client.MultipartFile {
 
 // SendDocument calls the sendDocument Telegram Bot API method.
 //
-// Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size, this limit may be changed in the future.
+// Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.
 func SendDocument(ctx context.Context, b *client.Bot, p *SendDocumentParams) (*Message, error) {
 	return client.Call[*SendDocumentParams, *Message](ctx, b, "sendDocument", p)
 }
 
 // SendVideoParams is the parameter set for SendVideo.
 //
-// Use this method to send video files, Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size, this limit may be changed in the future.
+// Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size; this limit may be changed in the future.
 type SendVideoParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -964,7 +972,7 @@ type SendVideoParams struct {
 	Width *int64 `json:"width,omitempty"`
 	// Video height
 	Height *int64 `json:"height,omitempty"`
-	// Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+	// Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 	Thumbnail *InputFile `json:"thumbnail,omitempty"`
 	// Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
 	Cover *InputFile `json:"cover,omitempty"`
@@ -1018,7 +1026,9 @@ func (p *SendVideoParams) MultipartFields() map[string]string {
 	if p.BusinessConnectionID != "" {
 		out["business_connection_id"] = p.BusinessConnectionID
 	}
-	out["chat_id"] = p.ChatID.String()
+	if !p.ChatID.IsZero() {
+		out["chat_id"] = p.ChatID.String()
+	}
 	if p.MessageThreadID != nil {
 		out["message_thread_id"] = strconv.FormatInt(*p.MessageThreadID, 10)
 	}
@@ -1121,19 +1131,19 @@ func (p *SendVideoParams) MultipartFiles() []client.MultipartFile {
 
 // SendVideo calls the sendVideo Telegram Bot API method.
 //
-// Use this method to send video files, Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size, this limit may be changed in the future.
+// Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size; this limit may be changed in the future.
 func SendVideo(ctx context.Context, b *client.Bot, p *SendVideoParams) (*Message, error) {
 	return client.Call[*SendVideoParams, *Message](ctx, b, "sendVideo", p)
 }
 
 // SendAnimationParams is the parameter set for SendAnimation.
 //
-// Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size, this limit may be changed in the future.
+// Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed in the future.
 type SendAnimationParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -1148,9 +1158,9 @@ type SendAnimationParams struct {
 	Width *int64 `json:"width,omitempty"`
 	// Animation height
 	Height *int64 `json:"height,omitempty"`
-	// Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+	// Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 	Thumbnail *InputFile `json:"thumbnail,omitempty"`
-	// Animation caption (may also be used when resending animation by file_id), 0-1024 characters after entities parsing
+	// Animation caption (may also be used when resending animations by file_id), 0-1024 characters after entities parsing
 	Caption string `json:"caption,omitempty"`
 	// Mode for parsing entities in the animation caption. See formatting options for more details.
 	ParseMode ParseMode `json:"parse_mode,omitempty"`
@@ -1193,7 +1203,9 @@ func (p *SendAnimationParams) MultipartFields() map[string]string {
 	if p.BusinessConnectionID != "" {
 		out["business_connection_id"] = p.BusinessConnectionID
 	}
-	out["chat_id"] = p.ChatID.String()
+	if !p.ChatID.IsZero() {
+		out["chat_id"] = p.ChatID.String()
+	}
 	if p.MessageThreadID != nil {
 		out["message_thread_id"] = strconv.FormatInt(*p.MessageThreadID, 10)
 	}
@@ -1283,19 +1295,19 @@ func (p *SendAnimationParams) MultipartFiles() []client.MultipartFile {
 
 // SendAnimation calls the sendAnimation Telegram Bot API method.
 //
-// Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size, this limit may be changed in the future.
+// Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed in the future.
 func SendAnimation(ctx context.Context, b *client.Bot, p *SendAnimationParams) (*Message, error) {
 	return client.Call[*SendAnimationParams, *Message](ctx, b, "sendAnimation", p)
 }
 
 // SendVoiceParams is the parameter set for SendVoice.
 //
-// Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size, this limit may be changed in the future.
+// Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.
 type SendVoiceParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -1342,7 +1354,9 @@ func (p *SendVoiceParams) MultipartFields() map[string]string {
 	if p.BusinessConnectionID != "" {
 		out["business_connection_id"] = p.BusinessConnectionID
 	}
-	out["chat_id"] = p.ChatID.String()
+	if !p.ChatID.IsZero() {
+		out["chat_id"] = p.ChatID.String()
+	}
 	if p.MessageThreadID != nil {
 		out["message_thread_id"] = strconv.FormatInt(*p.MessageThreadID, 10)
 	}
@@ -1413,19 +1427,19 @@ func (p *SendVoiceParams) MultipartFiles() []client.MultipartFile {
 
 // SendVoice calls the sendVoice Telegram Bot API method.
 //
-// Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size, this limit may be changed in the future.
+// Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.
 func SendVoice(ctx context.Context, b *client.Bot, p *SendVoiceParams) (*Message, error) {
 	return client.Call[*SendVoiceParams, *Message](ctx, b, "sendVoice", p)
 }
 
 // SendVideoNoteParams is the parameter set for SendVideoNote.
 //
-// Use this method to send a rounded square MPEG4 video of up to 1 minute long. On success, the sent Message is returned.
+// Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent Message is returned.
 type SendVideoNoteParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -1438,7 +1452,7 @@ type SendVideoNoteParams struct {
 	Duration *int64 `json:"duration,omitempty"`
 	// Video width and height, i.e. diameter of the video message
 	Length *int64 `json:"length,omitempty"`
-	// Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+	// Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 	Thumbnail *InputFile `json:"thumbnail,omitempty"`
 	// Sends the message silently. Users will receive a notification with no sound.
 	DisableNotification *bool `json:"disable_notification,omitempty"`
@@ -1473,7 +1487,9 @@ func (p *SendVideoNoteParams) MultipartFields() map[string]string {
 	if p.BusinessConnectionID != "" {
 		out["business_connection_id"] = p.BusinessConnectionID
 	}
-	out["chat_id"] = p.ChatID.String()
+	if !p.ChatID.IsZero() {
+		out["chat_id"] = p.ChatID.String()
+	}
 	if p.MessageThreadID != nil {
 		out["message_thread_id"] = strconv.FormatInt(*p.MessageThreadID, 10)
 	}
@@ -1543,9 +1559,101 @@ func (p *SendVideoNoteParams) MultipartFiles() []client.MultipartFile {
 
 // SendVideoNote calls the sendVideoNote Telegram Bot API method.
 //
-// Use this method to send a rounded square MPEG4 video of up to 1 minute long. On success, the sent Message is returned.
+// Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent Message is returned.
 func SendVideoNote(ctx context.Context, b *client.Bot, p *SendVideoNoteParams) (*Message, error) {
 	return client.Call[*SendVideoNoteParams, *Message](ctx, b, "sendVideoNote", p)
+}
+
+// SendWidgetParams is the parameter set for SendWidget.
+//
+// Use this method to send a message with an HTML widget. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
+type SendWidgetParams struct {
+	// Unique identifier for the target chat or username of the target supergroup in the format @username
+	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
+	// HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level.
+	HTML string `json:"html"`
+	// Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble.
+	Width *int64 `json:"width,omitempty"`
+	// Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600.
+	Height *int64 `json:"height,omitempty"`
+	// Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data.
+	PublicData string `json:"public_data,omitempty"`
+	// Data of the widget, which is specific to the message, 0-1024 bytes
+	ChatData string `json:"chat_data,omitempty"`
+	// Widget caption, 0-1024 characters after entities parsing
+	Caption string `json:"caption,omitempty"`
+	// Mode for parsing entities in the widget caption. See formatting options for more details.
+	ParseMode ParseMode `json:"parse_mode,omitempty"`
+	// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+	CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
+	// Pass True if the caption must be shown above the widget
+	ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
+	// Pass True to allow the widget to send queries to the bot
+	AllowQueries *bool `json:"allow_queries,omitempty"`
+	// Pass True to create a shared widget, which can be sent again using the method sendSharedWidget
+	IsShared *bool `json:"is_shared,omitempty"`
+	// Sends the message silently. Users will receive a notification with no sound.
+	DisableNotification *bool `json:"disable_notification,omitempty"`
+	// Protects the contents of the sent message from forwarding and saving
+	ProtectContent *bool `json:"protect_content,omitempty"`
+	// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+	AllowPaidBroadcast *bool `json:"allow_paid_broadcast,omitempty"`
+	// Unique identifier of the message effect to be added to the message; for private chats only
+	MessageEffectID string `json:"message_effect_id,omitempty"`
+	// Description of the message to reply to
+	ReplyParameters *ReplyParameters `json:"reply_parameters,omitempty"`
+	// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+	ReplyMarkup any `json:"reply_markup,omitempty"`
+}
+
+// SendWidget calls the sendWidget Telegram Bot API method.
+//
+// Use this method to send a message with an HTML widget. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
+func SendWidget(ctx context.Context, b *client.Bot, p *SendWidgetParams) (*Message, error) {
+	return client.Call[*SendWidgetParams, *Message](ctx, b, "sendWidget", p)
+}
+
+// SendSharedWidgetParams is the parameter set for SendSharedWidget.
+//
+// Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
+type SendSharedWidgetParams struct {
+	// Unique identifier for the target chat or username of the target supergroup in the format @username
+	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
+	// Unique identifier of the shared widget
+	WidgetID string `json:"widget_id"`
+	// Data of the widget, which is specific to the message, 0-1024 bytes
+	ChatData string `json:"chat_data,omitempty"`
+	// Widget caption, 0-1024 characters after entities parsing
+	Caption string `json:"caption,omitempty"`
+	// Mode for parsing entities in the widget caption. See formatting options for more details.
+	ParseMode ParseMode `json:"parse_mode,omitempty"`
+	// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+	CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
+	// Pass True if the caption must be shown above the widget
+	ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
+	// Sends the message silently. Users will receive a notification with no sound.
+	DisableNotification *bool `json:"disable_notification,omitempty"`
+	// Protects the contents of the sent message from forwarding and saving
+	ProtectContent *bool `json:"protect_content,omitempty"`
+	// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+	AllowPaidBroadcast *bool `json:"allow_paid_broadcast,omitempty"`
+	// Unique identifier of the message effect to be added to the message; for private chats only
+	MessageEffectID string `json:"message_effect_id,omitempty"`
+	// Description of the message to reply to
+	ReplyParameters *ReplyParameters `json:"reply_parameters,omitempty"`
+	// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+	ReplyMarkup any `json:"reply_markup,omitempty"`
+}
+
+// SendSharedWidget calls the sendSharedWidget Telegram Bot API method.
+//
+// Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
+func SendSharedWidget(ctx context.Context, b *client.Bot, p *SendSharedWidgetParams) (*Message, error) {
+	return client.Call[*SendSharedWidgetParams, *Message](ctx, b, "sendSharedWidget", p)
 }
 
 // SendPaidMediaParams is the parameter set for SendPaidMedia.
@@ -1554,7 +1662,7 @@ func SendVideoNote(ctx context.Context, b *client.Bot, p *SendVideoNoteParams) (
 type SendPaidMediaParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance.
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance.
 	ChatID ChatID `json:"chat_id"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
@@ -1564,7 +1672,7 @@ type SendPaidMediaParams struct {
 	StarCount int64 `json:"star_count"`
 	// A JSON-serialized Array describing the media to be sent; up to 10 items
 	Media []InputPaidMedia `json:"media"`
-	// Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your internal processes.
+	// Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user; use it for your internal processes.
 	Payload string `json:"payload,omitempty"`
 	// Media caption, 0-1024 characters after entities parsing
 	Caption string `json:"caption,omitempty"`
@@ -1669,11 +1777,11 @@ func SendPaidMedia(ctx context.Context, b *client.Bot, p *SendPaidMediaParams) (
 
 // SendMediaGroupParams is the parameter set for SendMediaGroup.
 //
-// Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
+// Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
 type SendMediaGroupParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
 	ChatID ChatID `json:"chat_id"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
@@ -1742,19 +1850,19 @@ func (p *SendMediaGroupParams) MultipartFiles() []client.MultipartFile {
 
 // SendMediaGroup calls the sendMediaGroup Telegram Bot API method.
 //
-// Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
+// Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
 func SendMediaGroup(ctx context.Context, b *client.Bot, p *SendMediaGroupParams) ([]Message, error) {
 	return client.Call[*SendMediaGroupParams, []Message](ctx, b, "sendMediaGroup", p)
 }
 
 // SendLocationParams is the parameter set for SendLocation.
 //
-// Use this method to send point on the map. On success, the sent Message is returned.
+// Use this method to send a point on the map. On success, the sent Message is returned.
 type SendLocationParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -1791,7 +1899,7 @@ type SendLocationParams struct {
 
 // SendLocation calls the sendLocation Telegram Bot API method.
 //
-// Use this method to send point on the map. On success, the sent Message is returned.
+// Use this method to send a point on the map. On success, the sent Message is returned.
 func SendLocation(ctx context.Context, b *client.Bot, p *SendLocationParams) (*Message, error) {
 	return client.Call[*SendLocationParams, *Message](ctx, b, "sendLocation", p)
 }
@@ -1802,8 +1910,8 @@ func SendLocation(ctx context.Context, b *client.Bot, p *SendLocationParams) (*M
 type SendVenueParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -1855,8 +1963,8 @@ func SendVenue(ctx context.Context, b *client.Bot, p *SendVenueParams) (*Message
 type SendContactParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -1900,7 +2008,7 @@ func SendContact(ctx context.Context, b *client.Bot, p *SendContactParams) (*Mes
 type SendPollParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username. Polls can't be sent to channel direct messages chats.
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username. Polls can't be sent to channel direct messages chats.
 	ChatID ChatID `json:"chat_id"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
@@ -1918,7 +2026,7 @@ type SendPollParams struct {
 	Type string `json:"type,omitempty"`
 	// Pass True if the poll allows multiple answers, defaults to False
 	AllowsMultipleAnswers *bool `json:"allows_multiple_answers,omitempty"`
-	// Pass True if the poll allows to change chosen answer options, defaults to False for quizzes and to True for regular polls
+	// Pass True if the poll allows changing the chosen answer options, defaults to False for quizzes and to True for regular polls
 	AllowsRevoting *bool `json:"allows_revoting,omitempty"`
 	// Pass True if the poll options must be shown in random order
 	ShuffleOptions *bool `json:"shuffle_options,omitempty"`
@@ -2010,7 +2118,7 @@ func SendChecklist(ctx context.Context, b *client.Bot, p *SendChecklistParams) (
 type SendDiceParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
 	ChatID ChatID `json:"chat_id"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
@@ -2099,7 +2207,7 @@ func SendChatAction(ctx context.Context, b *client.Bot, p *SendChatActionParams)
 //
 // Use this method to change the chosen reactions on a message. Service messages of some types can't be reacted to. Automatically forwarded messages from a channel to its discussion group have the same available reactions as messages in the channel. Bots can't use paid reactions. Returns True on success.
 type SetMessageReactionParams struct {
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
 	ChatID ChatID `json:"chat_id"`
 	// Identifier of the target message. If the message belongs to a media group, the reaction is set to the first non-deleted message in the group instead.
 	MessageID int64 `json:"message_id"`
@@ -2198,7 +2306,7 @@ type BanChatMemberParams struct {
 	ChatID ChatID `json:"chat_id"`
 	// Unique identifier of the target user
 	UserID int64 `json:"user_id"`
-	// Date when the user will be unbanned; Unix time. If user is banned for more than 366 days or less than 30 seconds from the current time they are considered to be banned forever. Applied for supergroups and channels only.
+	// Date when the user will be unbanned; Unix time. If the user is banned for more than 366 days or less than 30 seconds from the current time, they are considered to be banned forever. Applied for supergroups and channels only.
 	UntilDate *int64 `json:"until_date,omitempty"`
 	// Pass True to delete all messages from the chat for the user that is being removed. If False, the user will be able to see messages in the group that were sent before the user was removed. Always True for supergroups and channels.
 	RevokeMessages *bool `json:"revoke_messages,omitempty"`
@@ -2242,7 +2350,7 @@ type RestrictChatMemberParams struct {
 	Permissions ChatPermissions `json:"permissions"`
 	// Pass True if chat permissions are set independently. Otherwise, the can_send_other_messages and can_add_web_page_previews permissions will imply the can_send_messages, can_send_audios, can_send_documents, can_send_photos, can_send_videos, can_send_video_notes, and can_send_voice_notes permissions; the can_send_polls permission will imply the can_send_messages permission.
 	UseIndependentChatPermissions *bool `json:"use_independent_chat_permissions,omitempty"`
-	// Date when restrictions will be lifted for the user; Unix time. If user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever.
+	// Date when restrictions will be lifted for the user; Unix time. If the user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever.
 	UntilDate *int64 `json:"until_date,omitempty"`
 }
 
@@ -2273,7 +2381,7 @@ type PromoteChatMemberParams struct {
 	CanRestrictMembers *bool `json:"can_restrict_members,omitempty"`
 	// Pass True if the administrator can add new administrators with a subset of their own privileges or demote administrators that they have promoted, directly or indirectly (promoted by administrators that were appointed by him)
 	CanPromoteMembers *bool `json:"can_promote_members,omitempty"`
-	// Pass True if the administrator can change chat title, photo and other settings
+	// Pass True if the administrator can change the chat title, photo and other settings
 	CanChangeInfo *bool `json:"can_change_info,omitempty"`
 	// Pass True if the administrator can invite new users to the chat
 	CanInviteUsers *bool `json:"can_invite_users,omitempty"`
@@ -2380,7 +2488,7 @@ func UnbanChatSenderChat(ctx context.Context, b *client.Bot, p *UnbanChatSenderC
 
 // SetChatPermissionsParams is the parameter set for SetChatPermissions.
 //
-// Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can_restrict_members administrator rights. Returns True on success.
+// Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can_restrict_members administrator right. Returns True on success.
 type SetChatPermissionsParams struct {
 	// Unique identifier for the target chat or username of the target supergroup in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -2392,7 +2500,7 @@ type SetChatPermissionsParams struct {
 
 // SetChatPermissions calls the setChatPermissions Telegram Bot API method.
 //
-// Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can_restrict_members administrator rights. Returns True on success.
+// Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can_restrict_members administrator right. Returns True on success.
 func SetChatPermissions(ctx context.Context, b *client.Bot, p *SetChatPermissionsParams) (bool, error) {
 	return client.Call[*SetChatPermissionsParams, bool](ctx, b, "setChatPermissions", p)
 }
@@ -2416,7 +2524,7 @@ func ExportChatInviteLink(ctx context.Context, b *client.Bot, p *ExportChatInvit
 
 // CreateChatInviteLinkParams is the parameter set for CreateChatInviteLink.
 //
-// Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as ChatInviteLink object.
+// Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
 type CreateChatInviteLinkParams struct {
 	// Unique identifier for the target chat or username of the target channel in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -2432,7 +2540,7 @@ type CreateChatInviteLinkParams struct {
 
 // CreateChatInviteLink calls the createChatInviteLink Telegram Bot API method.
 //
-// Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as ChatInviteLink object.
+// Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
 func CreateChatInviteLink(ctx context.Context, b *client.Bot, p *CreateChatInviteLinkParams) (*ChatInviteLink, error) {
 	return client.Call[*CreateChatInviteLinkParams, *ChatInviteLink](ctx, b, "createChatInviteLink", p)
 }
@@ -2464,7 +2572,7 @@ func EditChatInviteLink(ctx context.Context, b *client.Bot, p *EditChatInviteLin
 
 // CreateChatSubscriptionInviteLinkParams is the parameter set for CreateChatSubscriptionInviteLink.
 //
-// Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users administrator rights. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
+// Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users administrator right. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
 type CreateChatSubscriptionInviteLinkParams struct {
 	// Unique identifier for the target channel chat or username of the target channel in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -2478,14 +2586,14 @@ type CreateChatSubscriptionInviteLinkParams struct {
 
 // CreateChatSubscriptionInviteLink calls the createChatSubscriptionInviteLink Telegram Bot API method.
 //
-// Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users administrator rights. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
+// Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users administrator right. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
 func CreateChatSubscriptionInviteLink(ctx context.Context, b *client.Bot, p *CreateChatSubscriptionInviteLinkParams) (*ChatInviteLink, error) {
 	return client.Call[*CreateChatSubscriptionInviteLinkParams, *ChatInviteLink](ctx, b, "createChatSubscriptionInviteLink", p)
 }
 
 // EditChatSubscriptionInviteLinkParams is the parameter set for EditChatSubscriptionInviteLink.
 //
-// Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users administrator rights. Returns the edited invite link as a ChatInviteLink object.
+// Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users administrator right. Returns the edited invite link as a ChatInviteLink object.
 type EditChatSubscriptionInviteLinkParams struct {
 	// Unique identifier for the target chat or username of the target channel in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -2497,14 +2605,14 @@ type EditChatSubscriptionInviteLinkParams struct {
 
 // EditChatSubscriptionInviteLink calls the editChatSubscriptionInviteLink Telegram Bot API method.
 //
-// Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users administrator rights. Returns the edited invite link as a ChatInviteLink object.
+// Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users administrator right. Returns the edited invite link as a ChatInviteLink object.
 func EditChatSubscriptionInviteLink(ctx context.Context, b *client.Bot, p *EditChatSubscriptionInviteLinkParams) (*ChatInviteLink, error) {
 	return client.Call[*EditChatSubscriptionInviteLinkParams, *ChatInviteLink](ctx, b, "editChatSubscriptionInviteLink", p)
 }
 
 // RevokeChatInviteLinkParams is the parameter set for RevokeChatInviteLink.
 //
-// Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as ChatInviteLink object.
+// Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as a ChatInviteLink object.
 type RevokeChatInviteLinkParams struct {
 	// Unique identifier of the target chat or username of the target channel in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -2514,7 +2622,7 @@ type RevokeChatInviteLinkParams struct {
 
 // RevokeChatInviteLink calls the revokeChatInviteLink Telegram Bot API method.
 //
-// Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as ChatInviteLink object.
+// Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as a ChatInviteLink object.
 func RevokeChatInviteLink(ctx context.Context, b *client.Bot, p *RevokeChatInviteLinkParams) (*ChatInviteLink, error) {
 	return client.Call[*RevokeChatInviteLinkParams, *ChatInviteLink](ctx, b, "revokeChatInviteLink", p)
 }
@@ -2835,6 +2943,19 @@ func GetChatMember(ctx context.Context, b *client.Bot, p *GetChatMemberParams) (
 	return UnmarshalChatMember(raw)
 }
 
+// GetChatShareThemeBackdropsParams is the parameter set for GetChatShareThemeBackdrops.
+//
+// Use this method to get the list of backdrops, which can be used as the background of a theme of the screen for sharing a link to a user or a chat. Requires no parameters. Returns a ChatShareThemeBackdrops object.
+type GetChatShareThemeBackdropsParams struct {
+}
+
+// GetChatShareThemeBackdrops calls the getChatShareThemeBackdrops Telegram Bot API method.
+//
+// Use this method to get the list of backdrops, which can be used as the background of a theme of the screen for sharing a link to a user or a chat. Requires no parameters. Returns a ChatShareThemeBackdrops object.
+func GetChatShareThemeBackdrops(ctx context.Context, b *client.Bot, p *GetChatShareThemeBackdropsParams) (*ChatShareThemeBackdrops, error) {
+	return client.Call[*GetChatShareThemeBackdropsParams, *ChatShareThemeBackdrops](ctx, b, "getChatShareThemeBackdrops", p)
+}
+
 // GetUserPersonalChatMessagesParams is the parameter set for GetUserPersonalChatMessages.
 //
 // Use this method to get the last messages from the personal chat (i.e., the chat currently added to their profile) of a given user. On success, an Array of Message objects is returned.
@@ -2899,7 +3020,7 @@ func GetForumTopicIconStickers(ctx context.Context, b *client.Bot, p *GetForumTo
 
 // CreateForumTopicParams is the parameter set for CreateForumTopic.
 //
-// Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns information about the created topic as a ForumTopic object.
+// Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. In the case of a private chat, a link to the topic can be created in the format https://t.me/<bot_username>/<message_thread_id>; the link opens the topic only for the user. Returns information about the created topic as a ForumTopic object.
 type CreateForumTopicParams struct {
 	// Unique identifier for the target chat or username of the target supergroup in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -2913,14 +3034,14 @@ type CreateForumTopicParams struct {
 
 // CreateForumTopic calls the createForumTopic Telegram Bot API method.
 //
-// Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns information about the created topic as a ForumTopic object.
+// Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. In the case of a private chat, a link to the topic can be created in the format https://t.me/<bot_username>/<message_thread_id>; the link opens the topic only for the user. Returns information about the created topic as a ForumTopic object.
 func CreateForumTopic(ctx context.Context, b *client.Bot, p *CreateForumTopicParams) (*ForumTopic, error) {
 	return client.Call[*CreateForumTopicParams, *ForumTopic](ctx, b, "createForumTopic", p)
 }
 
 // EditForumTopicParams is the parameter set for EditForumTopic.
 //
-// Use this method to edit name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the topic. Returns True on success.
+// Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
 type EditForumTopicParams struct {
 	// Unique identifier for the target chat or username of the target supergroup in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -2934,14 +3055,14 @@ type EditForumTopicParams struct {
 
 // EditForumTopic calls the editForumTopic Telegram Bot API method.
 //
-// Use this method to edit name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the topic. Returns True on success.
+// Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
 func EditForumTopic(ctx context.Context, b *client.Bot, p *EditForumTopicParams) (bool, error) {
 	return client.Call[*EditForumTopicParams, bool](ctx, b, "editForumTopic", p)
 }
 
 // CloseForumTopicParams is the parameter set for CloseForumTopic.
 //
-// Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the topic. Returns True on success.
+// Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
 type CloseForumTopicParams struct {
 	// Unique identifier for the target chat or username of the target supergroup in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -2951,14 +3072,14 @@ type CloseForumTopicParams struct {
 
 // CloseForumTopic calls the closeForumTopic Telegram Bot API method.
 //
-// Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the topic. Returns True on success.
+// Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
 func CloseForumTopic(ctx context.Context, b *client.Bot, p *CloseForumTopicParams) (bool, error) {
 	return client.Call[*CloseForumTopicParams, bool](ctx, b, "closeForumTopic", p)
 }
 
 // ReopenForumTopicParams is the parameter set for ReopenForumTopic.
 //
-// Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the topic. Returns True on success.
+// Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
 type ReopenForumTopicParams struct {
 	// Unique identifier for the target chat or username of the target supergroup in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -2968,14 +3089,14 @@ type ReopenForumTopicParams struct {
 
 // ReopenForumTopic calls the reopenForumTopic Telegram Bot API method.
 //
-// Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the topic. Returns True on success.
+// Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
 func ReopenForumTopic(ctx context.Context, b *client.Bot, p *ReopenForumTopicParams) (bool, error) {
 	return client.Call[*ReopenForumTopicParams, bool](ctx, b, "reopenForumTopic", p)
 }
 
 // DeleteForumTopicParams is the parameter set for DeleteForumTopic.
 //
-// Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_delete_messages administrator rights. Returns True on success.
+// Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_delete_messages administrator right. Returns True on success.
 type DeleteForumTopicParams struct {
 	// Unique identifier for the target chat or username of the target supergroup in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -2985,7 +3106,7 @@ type DeleteForumTopicParams struct {
 
 // DeleteForumTopic calls the deleteForumTopic Telegram Bot API method.
 //
-// Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_delete_messages administrator rights. Returns True on success.
+// Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_delete_messages administrator right. Returns True on success.
 func DeleteForumTopic(ctx context.Context, b *client.Bot, p *DeleteForumTopicParams) (bool, error) {
 	return client.Call[*DeleteForumTopicParams, bool](ctx, b, "deleteForumTopic", p)
 }
@@ -3009,7 +3130,7 @@ func UnpinAllForumTopicMessages(ctx context.Context, b *client.Bot, p *UnpinAllF
 
 // EditGeneralForumTopicParams is the parameter set for EditGeneralForumTopic.
 //
-// Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success.
+// Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
 type EditGeneralForumTopicParams struct {
 	// Unique identifier for the target chat or username of the target supergroup in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -3019,14 +3140,14 @@ type EditGeneralForumTopicParams struct {
 
 // EditGeneralForumTopic calls the editGeneralForumTopic Telegram Bot API method.
 //
-// Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success.
+// Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
 func EditGeneralForumTopic(ctx context.Context, b *client.Bot, p *EditGeneralForumTopicParams) (bool, error) {
 	return client.Call[*EditGeneralForumTopicParams, bool](ctx, b, "editGeneralForumTopic", p)
 }
 
 // CloseGeneralForumTopicParams is the parameter set for CloseGeneralForumTopic.
 //
-// Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success.
+// Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
 type CloseGeneralForumTopicParams struct {
 	// Unique identifier for the target chat or username of the target supergroup in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -3034,14 +3155,14 @@ type CloseGeneralForumTopicParams struct {
 
 // CloseGeneralForumTopic calls the closeGeneralForumTopic Telegram Bot API method.
 //
-// Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success.
+// Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
 func CloseGeneralForumTopic(ctx context.Context, b *client.Bot, p *CloseGeneralForumTopicParams) (bool, error) {
 	return client.Call[*CloseGeneralForumTopicParams, bool](ctx, b, "closeGeneralForumTopic", p)
 }
 
 // ReopenGeneralForumTopicParams is the parameter set for ReopenGeneralForumTopic.
 //
-// Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. The topic will be automatically unhidden if it was hidden. Returns True on success.
+// Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be automatically unhidden if it was hidden. Returns True on success.
 type ReopenGeneralForumTopicParams struct {
 	// Unique identifier for the target chat or username of the target supergroup in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -3049,14 +3170,14 @@ type ReopenGeneralForumTopicParams struct {
 
 // ReopenGeneralForumTopic calls the reopenGeneralForumTopic Telegram Bot API method.
 //
-// Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. The topic will be automatically unhidden if it was hidden. Returns True on success.
+// Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be automatically unhidden if it was hidden. Returns True on success.
 func ReopenGeneralForumTopic(ctx context.Context, b *client.Bot, p *ReopenGeneralForumTopicParams) (bool, error) {
 	return client.Call[*ReopenGeneralForumTopicParams, bool](ctx, b, "reopenGeneralForumTopic", p)
 }
 
 // HideGeneralForumTopicParams is the parameter set for HideGeneralForumTopic.
 //
-// Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. The topic will be automatically closed if it was open. Returns True on success.
+// Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be automatically closed if it was open. Returns True on success.
 type HideGeneralForumTopicParams struct {
 	// Unique identifier for the target chat or username of the target supergroup in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -3064,14 +3185,14 @@ type HideGeneralForumTopicParams struct {
 
 // HideGeneralForumTopic calls the hideGeneralForumTopic Telegram Bot API method.
 //
-// Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. The topic will be automatically closed if it was open. Returns True on success.
+// Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be automatically closed if it was open. Returns True on success.
 func HideGeneralForumTopic(ctx context.Context, b *client.Bot, p *HideGeneralForumTopicParams) (bool, error) {
 	return client.Call[*HideGeneralForumTopicParams, bool](ctx, b, "hideGeneralForumTopic", p)
 }
 
 // UnhideGeneralForumTopicParams is the parameter set for UnhideGeneralForumTopic.
 //
-// Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success.
+// Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
 type UnhideGeneralForumTopicParams struct {
 	// Unique identifier for the target chat or username of the target supergroup in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -3079,7 +3200,7 @@ type UnhideGeneralForumTopicParams struct {
 
 // UnhideGeneralForumTopic calls the unhideGeneralForumTopic Telegram Bot API method.
 //
-// Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success.
+// Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
 func UnhideGeneralForumTopic(ctx context.Context, b *client.Bot, p *UnhideGeneralForumTopicParams) (bool, error) {
 	return client.Call[*UnhideGeneralForumTopicParams, bool](ctx, b, "unhideGeneralForumTopic", p)
 }
@@ -3101,7 +3222,7 @@ func UnpinAllGeneralForumTopicMessages(ctx context.Context, b *client.Bot, p *Un
 
 // AnswerCallbackQueryParams is the parameter set for AnswerCallbackQuery.
 //
-// Use this method to send answers to callback queries sent from inline keyboards. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
+// Use this method to send answers to callback queries sent from inline keyboards or rich messages. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
 // Alternatively, the user can be redirected to the specified Game URL. For this option to work, you must first create a game for your bot via @BotFather and accept the terms. Otherwise, you may use links like t.me/your_bot?start=XXXX that open your bot with a parameter.
 type AnswerCallbackQueryParams struct {
 	// Unique identifier for the query to be answered
@@ -3118,10 +3239,27 @@ type AnswerCallbackQueryParams struct {
 
 // AnswerCallbackQuery calls the answerCallbackQuery Telegram Bot API method.
 //
-// Use this method to send answers to callback queries sent from inline keyboards. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
+// Use this method to send answers to callback queries sent from inline keyboards or rich messages. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
 // Alternatively, the user can be redirected to the specified Game URL. For this option to work, you must first create a game for your bot via @BotFather and accept the terms. Otherwise, you may use links like t.me/your_bot?start=XXXX that open your bot with a parameter.
 func AnswerCallbackQuery(ctx context.Context, b *client.Bot, p *AnswerCallbackQueryParams) (bool, error) {
 	return client.Call[*AnswerCallbackQueryParams, bool](ctx, b, "answerCallbackQuery", p)
+}
+
+// AnswerWidgetQueryParams is the parameter set for AnswerWidgetQuery.
+//
+// Use this method to send an answer to a query from a widget. The query must be answered within 15 seconds. The answer is received only by the widget that sent the query and doesn't change data of the widget; use editMessageWidgetData or editSharedWidgetData to change it. On success, True is returned.
+type AnswerWidgetQueryParams struct {
+	// Unique identifier for the query to be answered
+	WidgetQueryID string `json:"widget_query_id"`
+	// Data to be returned to the widget, 0-1024 bytes
+	Data string `json:"data,omitempty"`
+}
+
+// AnswerWidgetQuery calls the answerWidgetQuery Telegram Bot API method.
+//
+// Use this method to send an answer to a query from a widget. The query must be answered within 15 seconds. The answer is received only by the widget that sent the query and doesn't change data of the widget; use editMessageWidgetData or editSharedWidgetData to change it. On success, True is returned.
+func AnswerWidgetQuery(ctx context.Context, b *client.Bot, p *AnswerWidgetQueryParams) (bool, error) {
+	return client.Call[*AnswerWidgetQueryParams, bool](ctx, b, "answerWidgetQuery", p)
 }
 
 // AnswerGuestQueryParams is the parameter set for AnswerGuestQuery.
@@ -3235,6 +3373,49 @@ type SetManagedBotAccessSettingsParams struct {
 // Use this method to change the access settings of a managed bot. Returns True on success.
 func SetManagedBotAccessSettings(ctx context.Context, b *client.Bot, p *SetManagedBotAccessSettingsParams) (bool, error) {
 	return client.Call[*SetManagedBotAccessSettingsParams, bool](ctx, b, "setManagedBotAccessSettings", p)
+}
+
+// SetMySettingsParams is the parameter set for SetMySettings.
+//
+// Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns True on success.
+type SetMySettingsParams struct {
+	// Pass True to enable inline mode for the bot or False to disable it
+	SupportsInlineQueries *bool `json:"supports_inline_queries,omitempty"`
+	// New placeholder for inline queries, which is shown in the input field after the bot's username. Pass an empty string to use the default placeholder.
+	InlineQueryPlaceholder string `json:"inline_query_placeholder,omitempty"`
+	// Pass True to request the location of the user with every inline query to the bot or False to stop requesting it
+	NeedsInlineQueryLocation *bool `json:"needs_inline_query_location,omitempty"`
+	// Denominator of the share of chosen inline results received by the bot; the bot receives 1 out of inline_feedback_share_denominator chosen results. Must be one of 1, 10, 100, or 1000. Pass 0 to stop receiving chosen inline results.
+	InlineFeedbackShareDenominator *int64 `json:"inline_feedback_share_denominator,omitempty"`
+	// Pass True to allow adding the bot to groups or False to disallow it
+	CanJoinGroups *bool `json:"can_join_groups,omitempty"`
+	// Pass True to disable privacy mode for the bot or False to enable it
+	CanReadAllGroupMessages *bool `json:"can_read_all_group_messages,omitempty"`
+	// Pass True to allow connecting the bot to user accounts to manage them or False to disallow it
+	CanConnectToBusiness *bool `json:"can_connect_to_business,omitempty"`
+	// Pass True to allow creating other bots that will be controlled by the bot or False to disallow it
+	CanManageBots *bool `json:"can_manage_bots,omitempty"`
+	// Pass True to allow guest queries to the bot from chats it isn't a member of or False to disallow them
+	SupportsGuestQueries *bool `json:"supports_guest_queries,omitempty"`
+	// Pass True to allow assigning the bot to process join request queries or False to disallow it
+	SupportsJoinRequestQueries *bool `json:"supports_join_request_queries,omitempty"`
+	// Pass True to enable forum topic mode in private chats with the bot or False to disable it
+	HasTopicsEnabled *bool `json:"has_topics_enabled,omitempty"`
+	// Pass True to allow users to create and delete topics in private chats with the bot or False to disallow it
+	AllowsUsersToCreateTopics *bool `json:"allows_users_to_create_topics,omitempty"`
+	// Pass True to show topics in private chats with the bot in a sidebar or False to stop showing them in a sidebar
+	HasTopicSidebar *bool `json:"has_topic_sidebar,omitempty"`
+	// Pass True to allow the bot to communicate with other bots in groups, private chats, and through business accounts or False to disallow it
+	CanCommunicateWithBots *bool `json:"can_communicate_with_bots,omitempty"`
+	// Mode in which the bot receives callback queries from buttons in messages sent by the bot. Must be one of “default” (the field message is always used and contains an InaccessibleMessage if the message is inaccessible to the bot), “auto” (the field inline_message_id is used instead of the field message if the message is inaccessible to the bot; the field message can still contain an inaccessible message if the message has just been deleted), or “inline” (the field inline_message_id is always used instead of the field message).
+	CallbackQueryMode CallbackQueryMode `json:"callback_query_mode,omitempty"`
+}
+
+// SetMySettings calls the setMySettings Telegram Bot API method.
+//
+// Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns True on success.
+func SetMySettings(ctx context.Context, b *client.Bot, p *SetMySettingsParams) (bool, error) {
+	return client.Call[*SetMySettingsParams, bool](ctx, b, "setMySettings", p)
 }
 
 // SetMyCommandsParams is the parameter set for SetMyCommands.
@@ -3471,7 +3652,7 @@ func SetMyDefaultAdministratorRights(ctx context.Context, b *client.Bot, p *SetM
 //
 // Use this method to get the current default administrator rights of the bot. Returns ChatAdministratorRights on success.
 type GetMyDefaultAdministratorRightsParams struct {
-	// Pass True to get default administrator rights of the bot in channels. Otherwise, default administrator rights of the bot for groups and supergroups will be returned.
+	// Pass True to get the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be returned.
 	ForChannels *bool `json:"for_channels,omitempty"`
 }
 
@@ -3501,7 +3682,7 @@ func GetAvailableGifts(ctx context.Context, b *client.Bot, p *GetAvailableGiftsP
 type SendGiftParams struct {
 	// Required if chat_id is not specified. Unique identifier of the target user who will receive the gift.
 	UserID *int64 `json:"user_id,omitempty"`
-	// Required if user_id is not specified. Unique identifier for the chat or username of the channel (in the format @username) that will receive the gift.
+	// Required if user_id is not specified. Unique identifier for the chat that will receive the gift or username of the channel in the format @username.
 	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Identifier of the gift; limited gifts can't be sent to channel chats
 	GiftID string `json:"gift_id"`
@@ -3555,6 +3736,10 @@ type VerifyUserParams struct {
 	UserID int64 `json:"user_id"`
 	// Custom description for the verification; 0-70 characters. Must be empty if the organization isn't allowed to provide a custom verification description.
 	CustomDescription string `json:"custom_description,omitempty"`
+	// Mode for parsing entities in the custom description. See formatting options for more details. Only “text_link” entities are supported.
+	CustomDescriptionParseMode ParseMode `json:"custom_description_parse_mode,omitempty"`
+	// A JSON-serialized list of special entities that appear in the custom description, which can be specified instead of custom_description_parse_mode. Only “text_link” entities are supported.
+	CustomDescriptionEntities []MessageEntity `json:"custom_description_entities,omitempty"`
 }
 
 // VerifyUser calls the verifyUser Telegram Bot API method.
@@ -3568,10 +3753,14 @@ func VerifyUser(ctx context.Context, b *client.Bot, p *VerifyUserParams) (bool, 
 //
 // Verifies a chat on behalf of the organization which is represented by the bot. Returns True on success.
 type VerifyChatParams struct {
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username. Channel direct messages chats can't be verified.
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username. Channel direct messages chats can't be verified.
 	ChatID ChatID `json:"chat_id"`
 	// Custom description for the verification; 0-70 characters. Must be empty if the organization isn't allowed to provide a custom verification description.
 	CustomDescription string `json:"custom_description,omitempty"`
+	// Mode for parsing entities in the custom description. See formatting options for more details. Only “text_link” entities are supported.
+	CustomDescriptionParseMode ParseMode `json:"custom_description_parse_mode,omitempty"`
+	// A JSON-serialized list of special entities that appear in the custom description, which can be specified instead of custom_description_parse_mode. Only “text_link” entities are supported.
+	CustomDescriptionEntities []MessageEntity `json:"custom_description_entities,omitempty"`
 }
 
 // VerifyChat calls the verifyChat Telegram Bot API method.
@@ -3600,7 +3789,7 @@ func RemoveUserVerification(ctx context.Context, b *client.Bot, p *RemoveUserVer
 //
 // Removes verification from a chat that is currently verified on behalf of the organization represented by the bot. Returns True on success.
 type RemoveChatVerificationParams struct {
-	// Unique identifier for the target chat or username of the target bot or channel in the format @username
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
 	ChatID ChatID `json:"chat_id"`
 }
 
@@ -3613,7 +3802,7 @@ func RemoveChatVerification(ctx context.Context, b *client.Bot, p *RemoveChatVer
 
 // ReadBusinessMessageParams is the parameter set for ReadBusinessMessage.
 //
-// Marks incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.
+// Marks an incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.
 type ReadBusinessMessageParams struct {
 	// Unique identifier of the business connection on behalf of which to read the message
 	BusinessConnectionID string `json:"business_connection_id"`
@@ -3625,14 +3814,14 @@ type ReadBusinessMessageParams struct {
 
 // ReadBusinessMessage calls the readBusinessMessage Telegram Bot API method.
 //
-// Marks incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.
+// Marks an incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.
 func ReadBusinessMessage(ctx context.Context, b *client.Bot, p *ReadBusinessMessageParams) (bool, error) {
 	return client.Call[*ReadBusinessMessageParams, bool](ctx, b, "readBusinessMessage", p)
 }
 
 // DeleteBusinessMessagesParams is the parameter set for DeleteBusinessMessages.
 //
-// Delete messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete any message. Returns True on success.
+// Deletes messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete any message. Returns True on success.
 type DeleteBusinessMessagesParams struct {
 	// Unique identifier of the business connection on behalf of which to delete the messages
 	BusinessConnectionID string `json:"business_connection_id"`
@@ -3642,14 +3831,14 @@ type DeleteBusinessMessagesParams struct {
 
 // DeleteBusinessMessages calls the deleteBusinessMessages Telegram Bot API method.
 //
-// Delete messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete any message. Returns True on success.
+// Deletes messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete any message. Returns True on success.
 func DeleteBusinessMessages(ctx context.Context, b *client.Bot, p *DeleteBusinessMessagesParams) (bool, error) {
 	return client.Call[*DeleteBusinessMessagesParams, bool](ctx, b, "deleteBusinessMessages", p)
 }
 
 // SetBusinessAccountNameParams is the parameter set for SetBusinessAccountName.
 //
-// Changes the first and last name of a managed business account. Requires the can_change_name business bot right. Returns True on success.
+// Changes the first and last name of a managed business account. Requires the can_edit_name business bot right. Returns True on success.
 type SetBusinessAccountNameParams struct {
 	// Unique identifier of the business connection
 	BusinessConnectionID string `json:"business_connection_id"`
@@ -3661,14 +3850,14 @@ type SetBusinessAccountNameParams struct {
 
 // SetBusinessAccountName calls the setBusinessAccountName Telegram Bot API method.
 //
-// Changes the first and last name of a managed business account. Requires the can_change_name business bot right. Returns True on success.
+// Changes the first and last name of a managed business account. Requires the can_edit_name business bot right. Returns True on success.
 func SetBusinessAccountName(ctx context.Context, b *client.Bot, p *SetBusinessAccountNameParams) (bool, error) {
 	return client.Call[*SetBusinessAccountNameParams, bool](ctx, b, "setBusinessAccountName", p)
 }
 
 // SetBusinessAccountUsernameParams is the parameter set for SetBusinessAccountUsername.
 //
-// Changes the username of a managed business account. Requires the can_change_username business bot right. Returns True on success.
+// Changes the username of a managed business account. Requires the can_edit_username business bot right. Returns True on success.
 type SetBusinessAccountUsernameParams struct {
 	// Unique identifier of the business connection
 	BusinessConnectionID string `json:"business_connection_id"`
@@ -3678,14 +3867,14 @@ type SetBusinessAccountUsernameParams struct {
 
 // SetBusinessAccountUsername calls the setBusinessAccountUsername Telegram Bot API method.
 //
-// Changes the username of a managed business account. Requires the can_change_username business bot right. Returns True on success.
+// Changes the username of a managed business account. Requires the can_edit_username business bot right. Returns True on success.
 func SetBusinessAccountUsername(ctx context.Context, b *client.Bot, p *SetBusinessAccountUsernameParams) (bool, error) {
 	return client.Call[*SetBusinessAccountUsernameParams, bool](ctx, b, "setBusinessAccountUsername", p)
 }
 
 // SetBusinessAccountBioParams is the parameter set for SetBusinessAccountBio.
 //
-// Changes the bio of a managed business account. Requires the can_change_bio business bot right. Returns True on success.
+// Changes the bio of a managed business account. Requires the can_edit_bio business bot right. Returns True on success.
 type SetBusinessAccountBioParams struct {
 	// Unique identifier of the business connection
 	BusinessConnectionID string `json:"business_connection_id"`
@@ -3695,7 +3884,7 @@ type SetBusinessAccountBioParams struct {
 
 // SetBusinessAccountBio calls the setBusinessAccountBio Telegram Bot API method.
 //
-// Changes the bio of a managed business account. Requires the can_change_bio business bot right. Returns True on success.
+// Changes the bio of a managed business account. Requires the can_edit_bio business bot right. Returns True on success.
 func SetBusinessAccountBio(ctx context.Context, b *client.Bot, p *SetBusinessAccountBioParams) (bool, error) {
 	return client.Call[*SetBusinessAccountBioParams, bool](ctx, b, "setBusinessAccountBio", p)
 }
@@ -3809,7 +3998,7 @@ type GetBusinessAccountGiftsParams struct {
 	ExcludeFromBlockchain *bool `json:"exclude_from_blockchain,omitempty"`
 	// Pass True to sort results by gift price instead of send date. Sorting is applied before pagination.
 	SortByPrice *bool `json:"sort_by_price,omitempty"`
-	// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+	// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
 	Offset string `json:"offset,omitempty"`
 	// The maximum number of gifts to be returned; 1-100. Defaults to 100.
 	Limit *int64 `json:"limit,omitempty"`
@@ -3888,6 +4077,21 @@ func GetChatGifts(ctx context.Context, b *client.Bot, p *GetChatGiftsParams) (*O
 	return client.Call[*GetChatGiftsParams, *OwnedGifts](ctx, b, "getChatGifts", p)
 }
 
+// GetUniqueGiftParams is the parameter set for GetUniqueGift.
+//
+// Use this method to get information about a unique gift by its name. Returns a UniqueGift object on success.
+type GetUniqueGiftParams struct {
+	// Unique name of the gift
+	Name string `json:"name"`
+}
+
+// GetUniqueGift calls the getUniqueGift Telegram Bot API method.
+//
+// Use this method to get information about a unique gift by its name. Returns a UniqueGift object on success.
+func GetUniqueGift(ctx context.Context, b *client.Bot, p *GetUniqueGiftParams) (*UniqueGift, error) {
+	return client.Call[*GetUniqueGiftParams, *UniqueGift](ctx, b, "getUniqueGift", p)
+}
+
 // ConvertGiftToStarsParams is the parameter set for ConvertGiftToStars.
 //
 // Converts a given regular gift to Telegram Stars. Requires the can_convert_gifts_to_stars business bot right. Returns True on success.
@@ -3915,7 +4119,7 @@ type UpgradeGiftParams struct {
 	OwnedGiftID string `json:"owned_gift_id"`
 	// Pass True to keep the original gift text, sender and receiver in the upgraded gift
 	KeepOriginalDetails *bool `json:"keep_original_details,omitempty"`
-	// The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If gift.prepaid_upgrade_star_count > 0, then pass 0, otherwise, the can_transfer_stars business bot right is required and gift.upgrade_star_count must be passed.
+	// The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If gift.prepaid_upgrade_star_count > 0, then pass 0; otherwise, the can_transfer_stars business bot right is required and gift.upgrade_star_count must be passed.
 	StarCount *int64 `json:"star_count,omitempty"`
 }
 
@@ -3928,13 +4132,13 @@ func UpgradeGift(ctx context.Context, b *client.Bot, p *UpgradeGiftParams) (bool
 
 // TransferGiftParams is the parameter set for TransferGift.
 //
-// Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires can_transfer_stars business bot right if the transfer is paid. Returns True on success.
+// Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires the can_transfer_stars business bot right if the transfer is paid. Returns True on success.
 type TransferGiftParams struct {
 	// Unique identifier of the business connection
 	BusinessConnectionID string `json:"business_connection_id"`
-	// Unique identifier of the regular gift that should be transferred
+	// Unique identifier of the unique gift that should be transferred
 	OwnedGiftID string `json:"owned_gift_id"`
-	// Unique identifier of the chat which will own the gift. The chat must be active in the last 24 hours.
+	// Unique identifier of the chat which will own the gift. The chat must have been active in the last 24 hours.
 	NewOwnerChatID int64 `json:"new_owner_chat_id"`
 	// The amount of Telegram Stars that will be paid for the transfer from the business account balance. If positive, then the can_transfer_stars business bot right is required.
 	StarCount *int64 `json:"star_count,omitempty"`
@@ -3942,9 +4146,26 @@ type TransferGiftParams struct {
 
 // TransferGift calls the transferGift Telegram Bot API method.
 //
-// Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires can_transfer_stars business bot right if the transfer is paid. Returns True on success.
+// Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires the can_transfer_stars business bot right if the transfer is paid. Returns True on success.
 func TransferGift(ctx context.Context, b *client.Bot, p *TransferGiftParams) (bool, error) {
 	return client.Call[*TransferGiftParams, bool](ctx, b, "transferGift", p)
+}
+
+// DeleteBusinessAccountGiftParams is the parameter set for DeleteBusinessAccountGift.
+//
+// Deletes a regular gift owned by a managed business account without receiving Telegram Stars for it. Requires the can_convert_gifts_to_stars business bot right. The gift can be deleted only if it isn't limited (the field total_count of the Gift is omitted) and wasn't refunded. Returns True on success.
+type DeleteBusinessAccountGiftParams struct {
+	// Unique identifier of the business connection
+	BusinessConnectionID string `json:"business_connection_id"`
+	// Unique identifier of the regular gift that should be deleted
+	OwnedGiftID string `json:"owned_gift_id"`
+}
+
+// DeleteBusinessAccountGift calls the deleteBusinessAccountGift Telegram Bot API method.
+//
+// Deletes a regular gift owned by a managed business account without receiving Telegram Stars for it. Requires the can_convert_gifts_to_stars business bot right. The gift can be deleted only if it isn't limited (the field total_count of the Gift is omitted) and wasn't refunded. Returns True on success.
+func DeleteBusinessAccountGift(ctx context.Context, b *client.Bot, p *DeleteBusinessAccountGiftParams) (bool, error) {
+	return client.Call[*DeleteBusinessAccountGiftParams, bool](ctx, b, "deleteBusinessAccountGift", p)
 }
 
 // PostStoryParams is the parameter set for PostStory.
@@ -4108,11 +4329,11 @@ func SavePreparedKeyboardButton(ctx context.Context, b *client.Bot, p *SavePrepa
 
 // EditMessageTextParams is the parameter set for EditMessageText.
 //
-// Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+// Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
 type EditMessageTextParams struct {
 	// Unique identifier of the business connection on behalf of which the message to be edited was sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username.
+	// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
 	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Required if inline_message_id is not specified. Identifier of the message to edit.
 	MessageID *int64 `json:"message_id,omitempty"`
@@ -4126,7 +4347,7 @@ type EditMessageTextParams struct {
 	Entities []MessageEntity `json:"entities,omitempty"`
 	// Link preview generation options for the message
 	LinkPreviewOptions *LinkPreviewOptions `json:"link_preview_options,omitempty"`
-	// New rich content of the message; required if text isn't specified. Direct upload of new files and explicit upload of files by a URL isn't supported when an inline message is edited.
+	// New rich content of the message; required if text isn't specified. Direct upload of new files and explicit upload of files by a URL aren't supported when an inline message is edited.
 	RichMessage *InputRichMessage `json:"rich_message,omitempty"`
 	// A JSON-serialized object for an inline keyboard
 	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
@@ -4134,18 +4355,18 @@ type EditMessageTextParams struct {
 
 // EditMessageText calls the editMessageText Telegram Bot API method.
 //
-// Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-func EditMessageText(ctx context.Context, b *client.Bot, p *EditMessageTextParams) (*MessageOrBool, error) {
-	return client.Call[*EditMessageTextParams, *MessageOrBool](ctx, b, "editMessageText", p)
+// Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+func EditMessageText(ctx context.Context, b *client.Bot, p *EditMessageTextParams) (bool, error) {
+	return client.Call[*EditMessageTextParams, bool](ctx, b, "editMessageText", p)
 }
 
 // EditMessageCaptionParams is the parameter set for EditMessageCaption.
 //
-// Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+// Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
 type EditMessageCaptionParams struct {
 	// Unique identifier of the business connection on behalf of which the message to be edited was sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username.
+	// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
 	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Required if inline_message_id is not specified. Identifier of the message to edit.
 	MessageID *int64 `json:"message_id,omitempty"`
@@ -4157,7 +4378,7 @@ type EditMessageCaptionParams struct {
 	ParseMode ParseMode `json:"parse_mode,omitempty"`
 	// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
 	CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
-	// Pass True if the caption must be shown above the message media. Supported only for animation, photo and video messages.
+	// Pass True if the caption must be shown above the message media. Supported only for animation, live photo, paid media, photo, video and widget messages.
 	ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
 	// A JSON-serialized object for an inline keyboard
 	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
@@ -4165,18 +4386,18 @@ type EditMessageCaptionParams struct {
 
 // EditMessageCaption calls the editMessageCaption Telegram Bot API method.
 //
-// Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-func EditMessageCaption(ctx context.Context, b *client.Bot, p *EditMessageCaptionParams) (*MessageOrBool, error) {
-	return client.Call[*EditMessageCaptionParams, *MessageOrBool](ctx, b, "editMessageCaption", p)
+// Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+func EditMessageCaption(ctx context.Context, b *client.Bot, p *EditMessageCaptionParams) (bool, error) {
+	return client.Call[*EditMessageCaptionParams, bool](ctx, b, "editMessageCaption", p)
 }
 
 // EditMessageMediaParams is the parameter set for EditMessageMedia.
 //
-// Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with a media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+// Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
 type EditMessageMediaParams struct {
 	// Unique identifier of the business connection on behalf of which the message to be edited was sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username.
+	// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
 	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Required if inline_message_id is not specified. Identifier of the message to edit.
 	MessageID *int64 `json:"message_id,omitempty"`
@@ -4227,18 +4448,18 @@ func (p *EditMessageMediaParams) MultipartFiles() []client.MultipartFile {
 
 // EditMessageMedia calls the editMessageMedia Telegram Bot API method.
 //
-// Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with a media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-func EditMessageMedia(ctx context.Context, b *client.Bot, p *EditMessageMediaParams) (*MessageOrBool, error) {
-	return client.Call[*EditMessageMediaParams, *MessageOrBool](ctx, b, "editMessageMedia", p)
+// Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+func EditMessageMedia(ctx context.Context, b *client.Bot, p *EditMessageMediaParams) (bool, error) {
+	return client.Call[*EditMessageMediaParams, bool](ctx, b, "editMessageMedia", p)
 }
 
 // EditMessageLiveLocationParams is the parameter set for EditMessageLiveLocation.
 //
-// Use this method to edit live location messages. A location can be edited until its live_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned.
+// Use this method to edit live location messages. A location can be edited until its live_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned.
 type EditMessageLiveLocationParams struct {
 	// Unique identifier of the business connection on behalf of which the message to be edited was sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username.
+	// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
 	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Required if inline_message_id is not specified. Identifier of the message to edit.
 	MessageID *int64 `json:"message_id,omitempty"`
@@ -4262,18 +4483,18 @@ type EditMessageLiveLocationParams struct {
 
 // EditMessageLiveLocation calls the editMessageLiveLocation Telegram Bot API method.
 //
-// Use this method to edit live location messages. A location can be edited until its live_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned.
-func EditMessageLiveLocation(ctx context.Context, b *client.Bot, p *EditMessageLiveLocationParams) (*MessageOrBool, error) {
-	return client.Call[*EditMessageLiveLocationParams, *MessageOrBool](ctx, b, "editMessageLiveLocation", p)
+// Use this method to edit live location messages. A location can be edited until its live_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned.
+func EditMessageLiveLocation(ctx context.Context, b *client.Bot, p *EditMessageLiveLocationParams) (bool, error) {
+	return client.Call[*EditMessageLiveLocationParams, bool](ctx, b, "editMessageLiveLocation", p)
 }
 
 // StopMessageLiveLocationParams is the parameter set for StopMessageLiveLocation.
 //
-// Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned, otherwise True is returned.
+// Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned; otherwise, True is returned.
 type StopMessageLiveLocationParams struct {
 	// Unique identifier of the business connection on behalf of which the message to be edited was sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username.
+	// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
 	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Required if inline_message_id is not specified. Identifier of the message with live location to stop.
 	MessageID *int64 `json:"message_id,omitempty"`
@@ -4285,16 +4506,16 @@ type StopMessageLiveLocationParams struct {
 
 // StopMessageLiveLocation calls the stopMessageLiveLocation Telegram Bot API method.
 //
-// Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned, otherwise True is returned.
-func StopMessageLiveLocation(ctx context.Context, b *client.Bot, p *StopMessageLiveLocationParams) (*MessageOrBool, error) {
-	return client.Call[*StopMessageLiveLocationParams, *MessageOrBool](ctx, b, "stopMessageLiveLocation", p)
+// Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned; otherwise, True is returned.
+func StopMessageLiveLocation(ctx context.Context, b *client.Bot, p *StopMessageLiveLocationParams) (bool, error) {
+	return client.Call[*StopMessageLiveLocationParams, bool](ctx, b, "stopMessageLiveLocation", p)
 }
 
 // EditMessageChecklistParams is the parameter set for EditMessageChecklist.
 //
 // Use this method to edit a checklist on behalf of a connected business account. On success, the edited Message is returned.
 type EditMessageChecklistParams struct {
-	// Unique identifier of the business connection on behalf of which the message will be sent
+	// Unique identifier of the business connection on behalf of which the message to be edited was sent
 	BusinessConnectionID string `json:"business_connection_id"`
 	// Unique identifier for the target chat or username of the target bot in the format @username
 	ChatID ChatID `json:"chat_id"`
@@ -4313,13 +4534,55 @@ func EditMessageChecklist(ctx context.Context, b *client.Bot, p *EditMessageChec
 	return client.Call[*EditMessageChecklistParams, *Message](ctx, b, "editMessageChecklist", p)
 }
 
+// EditMessageWidgetDataParams is the parameter set for EditMessageWidgetData.
+//
+// Use this method to edit data of a widget in a message sent by the bot or via the bot (for inline bots). Public data of a shared widget can be changed at most once per second. On success, True is returned.
+type EditMessageWidgetDataParams struct {
+	// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target supergroup in the format @username.
+	ChatID *ChatID `json:"chat_id,omitempty"`
+	// Required if inline_message_id is not specified. Identifier of the message with the widget.
+	MessageID *int64 `json:"message_id,omitempty"`
+	// Required if chat_id and message_id are not specified. Identifier of the inline message.
+	InlineMessageID string `json:"inline_message_id,omitempty"`
+	// New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data. If omitted, then the public data isn't changed.
+	PublicData string `json:"public_data,omitempty"`
+	// New data of the widget, which is specific to the message, 0-1024 bytes; pass an empty string to remove the data. If omitted, then the data isn't changed.
+	ChatData string `json:"chat_data,omitempty"`
+}
+
+// EditMessageWidgetData calls the editMessageWidgetData Telegram Bot API method.
+//
+// Use this method to edit data of a widget in a message sent by the bot or via the bot (for inline bots). Public data of a shared widget can be changed at most once per second. On success, True is returned.
+func EditMessageWidgetData(ctx context.Context, b *client.Bot, p *EditMessageWidgetDataParams) (bool, error) {
+	return client.Call[*EditMessageWidgetDataParams, bool](ctx, b, "editMessageWidgetData", p)
+}
+
+// EditSharedWidgetDataParams is the parameter set for EditSharedWidgetData.
+//
+// Use this method to edit public data of a shared widget created by the bot. A shared widget can be edited at most once per second. On success, True is returned.
+type EditSharedWidgetDataParams struct {
+	// Unique identifier of the shared widget
+	WidgetID string `json:"widget_id"`
+	// New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data
+	PublicData string `json:"public_data"`
+	// The maximum amount of time in seconds that the public data of the widget may be cached client-side; 5-3600. If omitted, then the current value is kept, which is 30 by default.
+	CacheTime *int64 `json:"cache_time,omitempty"`
+}
+
+// EditSharedWidgetData calls the editSharedWidgetData Telegram Bot API method.
+//
+// Use this method to edit public data of a shared widget created by the bot. A shared widget can be edited at most once per second. On success, True is returned.
+func EditSharedWidgetData(ctx context.Context, b *client.Bot, p *EditSharedWidgetDataParams) (bool, error) {
+	return client.Call[*EditSharedWidgetDataParams, bool](ctx, b, "editSharedWidgetData", p)
+}
+
 // EditMessageReplyMarkupParams is the parameter set for EditMessageReplyMarkup.
 //
-// Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+// Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
 type EditMessageReplyMarkupParams struct {
 	// Unique identifier of the business connection on behalf of which the message to be edited was sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username.
+	// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
 	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Required if inline_message_id is not specified. Identifier of the message to edit.
 	MessageID *int64 `json:"message_id,omitempty"`
@@ -4331,9 +4594,9 @@ type EditMessageReplyMarkupParams struct {
 
 // EditMessageReplyMarkup calls the editMessageReplyMarkup Telegram Bot API method.
 //
-// Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-func EditMessageReplyMarkup(ctx context.Context, b *client.Bot, p *EditMessageReplyMarkupParams) (*MessageOrBool, error) {
-	return client.Call[*EditMessageReplyMarkupParams, *MessageOrBool](ctx, b, "editMessageReplyMarkup", p)
+// Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+func EditMessageReplyMarkup(ctx context.Context, b *client.Bot, p *EditMessageReplyMarkupParams) (bool, error) {
+	return client.Call[*EditMessageReplyMarkupParams, bool](ctx, b, "editMessageReplyMarkup", p)
 }
 
 // StopPollParams is the parameter set for StopPoll.
@@ -4342,7 +4605,7 @@ func EditMessageReplyMarkup(ctx context.Context, b *client.Bot, p *EditMessageRe
 type StopPollParams struct {
 	// Unique identifier of the business connection on behalf of which the message to be edited was sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
 	ChatID ChatID `json:"chat_id"`
 	// Identifier of the original message with the poll
 	MessageID int64 `json:"message_id"`
@@ -4455,7 +4718,7 @@ type EditEphemeralMessageCaptionParams struct {
 	ParseMode ParseMode `json:"parse_mode,omitempty"`
 	// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
 	CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
-	// Pass True if the caption must be shown above the message media. Supported only for animation, photo and video messages.
+	// Pass True if the caption must be shown above the message media. Supported only for animation, live photo, photo and video messages.
 	ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
 	// A JSON-serialized object for an inline keyboard
 	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
@@ -4497,7 +4760,7 @@ type ApproveSuggestedPostParams struct {
 	ChatID int64 `json:"chat_id"`
 	// Identifier of a suggested post message to approve
 	MessageID int64 `json:"message_id"`
-	// Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must be not more than 2678400 seconds (30 days) in the future.
+	// Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must not be more than 2678400 seconds (30 days) in the future.
 	SendDate *int64 `json:"send_date,omitempty"`
 }
 
@@ -4529,9 +4792,9 @@ func DeclineSuggestedPost(ctx context.Context, b *client.Bot, p *DeclineSuggeste
 
 // DeleteMessageParams is the parameter set for DeleteMessage.
 //
-// Use this method to delete a message, including service messages, with the following limitations:- A message can only be deleted if it was sent less than 48 hours ago.- Service messages about a supergroup, channel, or forum topic creation can't be deleted.- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.- Bots can delete outgoing messages in private chats, groups, and supergroups.- Bots can delete incoming messages in private chats.- Bots granted can_post_messages permissions can delete outgoing messages in channels.- If the bot is an administrator of a group, it can delete any message there.- If the bot has can_delete_messages administrator right in a supergroup or a channel, it can delete any message there.- If the bot has can_manage_direct_messages administrator right in a channel, it can delete any message in the corresponding direct messages chat.Returns True on success.
+// Use this method to delete a message, including service messages, with the following limitations:- A message can only be deleted if it was sent less than 48 hours ago.- Service messages about a supergroup, channel, or forum topic creation can't be deleted.- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.- Bots can delete outgoing messages in private chats, groups, and supergroups.- Bots can delete incoming messages in private chats.- Bots granted can_post_messages permissions can delete outgoing messages in channels.- If the bot is an administrator of a group, it can delete any message there.- If the bot has the can_delete_messages administrator right in a supergroup or a channel, it can delete any message there.- If the bot has the can_manage_direct_messages administrator right in a channel, it can delete any message in the corresponding direct messages chat.Returns True on success.
 type DeleteMessageParams struct {
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
 	ChatID ChatID `json:"chat_id"`
 	// Identifier of the message to delete
 	MessageID int64 `json:"message_id"`
@@ -4539,7 +4802,7 @@ type DeleteMessageParams struct {
 
 // DeleteMessage calls the deleteMessage Telegram Bot API method.
 //
-// Use this method to delete a message, including service messages, with the following limitations:- A message can only be deleted if it was sent less than 48 hours ago.- Service messages about a supergroup, channel, or forum topic creation can't be deleted.- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.- Bots can delete outgoing messages in private chats, groups, and supergroups.- Bots can delete incoming messages in private chats.- Bots granted can_post_messages permissions can delete outgoing messages in channels.- If the bot is an administrator of a group, it can delete any message there.- If the bot has can_delete_messages administrator right in a supergroup or a channel, it can delete any message there.- If the bot has can_manage_direct_messages administrator right in a channel, it can delete any message in the corresponding direct messages chat.Returns True on success.
+// Use this method to delete a message, including service messages, with the following limitations:- A message can only be deleted if it was sent less than 48 hours ago.- Service messages about a supergroup, channel, or forum topic creation can't be deleted.- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.- Bots can delete outgoing messages in private chats, groups, and supergroups.- Bots can delete incoming messages in private chats.- Bots granted can_post_messages permissions can delete outgoing messages in channels.- If the bot is an administrator of a group, it can delete any message there.- If the bot has the can_delete_messages administrator right in a supergroup or a channel, it can delete any message there.- If the bot has the can_manage_direct_messages administrator right in a channel, it can delete any message in the corresponding direct messages chat.Returns True on success.
 func DeleteMessage(ctx context.Context, b *client.Bot, p *DeleteMessageParams) (bool, error) {
 	return client.Call[*DeleteMessageParams, bool](ctx, b, "deleteMessage", p)
 }
@@ -4548,7 +4811,7 @@ func DeleteMessage(ctx context.Context, b *client.Bot, p *DeleteMessageParams) (
 //
 // Use this method to delete multiple messages simultaneously. If some of the specified messages can't be found, they are skipped. Returns True on success.
 type DeleteMessagesParams struct {
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
 	ChatID ChatID `json:"chat_id"`
 	// A JSON-serialized list of 1-100 identifiers of messages to delete. See deleteMessage for limitations on which messages can be deleted.
 	MessageIds []int64 `json:"message_ids"`
@@ -4626,8 +4889,8 @@ func DeleteAllMessageReactions(ctx context.Context, b *client.Bot, p *DeleteAllM
 type SendStickerParams struct {
 	// Unique identifier of the business connection on behalf of which the message will be sent
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -4668,7 +4931,9 @@ func (p *SendStickerParams) MultipartFields() map[string]string {
 	if p.BusinessConnectionID != "" {
 		out["business_connection_id"] = p.BusinessConnectionID
 	}
-	out["chat_id"] = p.ChatID.String()
+	if !p.ChatID.IsZero() {
+		out["chat_id"] = p.ChatID.String()
+	}
 	if p.MessageThreadID != nil {
 		out["message_thread_id"] = strconv.FormatInt(*p.MessageThreadID, 10)
 	}
@@ -4931,7 +5196,7 @@ func SetStickerEmojiList(ctx context.Context, b *client.Bot, p *SetStickerEmojiL
 type SetStickerKeywordsParams struct {
 	// File identifier of the sticker
 	Sticker string `json:"sticker"`
-	// A JSON-serialized list of 0-20 search keywords for the sticker with total length of up to 64 characters
+	// A JSON-serialized list of 0-20 search keywords for the sticker with a total length of up to 64 characters
 	Keywords []string `json:"keywords,omitempty"`
 }
 
@@ -5063,10 +5328,10 @@ func DeleteStickerSet(ctx context.Context, b *client.Bot, p *DeleteStickerSetPar
 //
 // Use this method to send rich messages. If the message contains a block with a media element, then the bot must have the right to send the media to the chat. On success, the sent Message is returned.
 type SendRichMessageParams struct {
-	// Unique identifier of the business connection on behalf of which the message will be sent. Bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages.
+	// Unique identifier of the business connection on behalf of which the message will be sent. The bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages.
 	BusinessConnectionID string `json:"business_connection_id,omitempty"`
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-	ChatID ChatID `json:"chat_id"`
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -5108,7 +5373,7 @@ type SendRichMessageDraftParams struct {
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
 	// Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated. Otherwise, the draft is replaced without animation.
 	DraftID int64 `json:"draft_id"`
-	// The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL isn't supported.
+	// The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL aren't supported.
 	RichMessage InputRichMessage `json:"rich_message"`
 	// Pass True to show the user a button to stop further drafts. The bot will receive an Update “stopped_message_generation” if the user presses the button.
 	CanStop *bool `json:"can_stop,omitempty"`
@@ -5152,7 +5417,7 @@ func AnswerInlineQuery(ctx context.Context, b *client.Bot, p *AnswerInlineQueryP
 //
 // Use this method to send invoices. On success, the sent Message is returned.
 type SendInvoiceParams struct {
-	// Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+	// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
 	ChatID ChatID `json:"chat_id"`
 	// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
 	MessageThreadID *int64 `json:"message_thread_id,omitempty"`
@@ -5162,7 +5427,7 @@ type SendInvoiceParams struct {
 	Title string `json:"title"`
 	// Product description, 1-255 characters
 	Description string `json:"description"`
-	// Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.
+	// Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
 	Payload string `json:"payload"`
 	// Payment provider token, obtained via @BotFather. Pass an empty string for payments in Telegram Stars.
 	ProviderToken string `json:"provider_token,omitempty"`
@@ -5170,13 +5435,13 @@ type SendInvoiceParams struct {
 	Currency string `json:"currency"`
 	// Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in Telegram Stars.
 	Prices []LabeledPrice `json:"prices"`
-	// The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
+	// The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
 	MaxTipAmount *int64 `json:"max_tip_amount,omitempty"`
-	// A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed max_tip_amount.
+	// A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed max_tip_amount.
 	SuggestedTipAmounts []int64 `json:"suggested_tip_amounts,omitempty"`
 	// Unique deep-linking parameter. If left empty, forwarded copies of the sent message will have a Pay button, allowing multiple users to pay directly from the forwarded message, using the same invoice. If non-empty, forwarded copies of the sent message will have a URL button with a deep link to the bot (instead of a Pay button), with the value used as the start parameter.
 	StartParameter string `json:"start_parameter,omitempty"`
-	// JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider.
+	// JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
 	ProviderData string `json:"provider_data,omitempty"`
 	// URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service. People like it better when they see what they are paying for.
 	PhotoURL string `json:"photo_url,omitempty"`
@@ -5233,7 +5498,7 @@ type CreateInvoiceLinkParams struct {
 	Title string `json:"title"`
 	// Product description, 1-255 characters
 	Description string `json:"description"`
-	// Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.
+	// Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
 	Payload string `json:"payload"`
 	// Payment provider token, obtained via @BotFather. Pass an empty string for payments in Telegram Stars.
 	ProviderToken string `json:"provider_token,omitempty"`
@@ -5241,13 +5506,13 @@ type CreateInvoiceLinkParams struct {
 	Currency string `json:"currency"`
 	// Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in Telegram Stars.
 	Prices []LabeledPrice `json:"prices"`
-	// The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must no exceed 10000 Telegram Stars.
+	// The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must not exceed 10000 Telegram Stars.
 	SubscriptionPeriod *int64 `json:"subscription_period,omitempty"`
-	// The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
+	// The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
 	MaxTipAmount *int64 `json:"max_tip_amount,omitempty"`
-	// A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed max_tip_amount.
+	// A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed max_tip_amount.
 	SuggestedTipAmounts []int64 `json:"suggested_tip_amounts,omitempty"`
-	// JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider.
+	// JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
 	ProviderData string `json:"provider_data,omitempty"`
 	// URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service.
 	PhotoURL string `json:"photo_url,omitempty"`
@@ -5290,7 +5555,7 @@ type AnswerShippingQueryParams struct {
 	Ok bool `json:"ok"`
 	// Required if ok is True. A JSON-serialized Array of available shipping options.
 	ShippingOptions []ShippingOption `json:"shipping_options,omitempty"`
-	// Required if ok is False. Error message in human readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user.
+	// Required if ok is False. Error message in human-readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user.
 	ErrorMessage string `json:"error_message,omitempty"`
 }
 
@@ -5309,7 +5574,7 @@ type AnswerPreCheckoutQueryParams struct {
 	PreCheckoutQueryID string `json:"pre_checkout_query_id"`
 	// Specify True if everything is alright (goods are available, etc.) and the bot is ready to proceed with the order. Use False if there are any problems.
 	Ok bool `json:"ok"`
-	// Required if ok is False. Error message in human readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user.
+	// Required if ok is False. Error message in human-readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user.
 	ErrorMessage string `json:"error_message,omitempty"`
 }
 
@@ -5388,7 +5653,7 @@ func EditUserStarSubscription(ctx context.Context, b *client.Bot, p *EditUserSta
 
 // SetPassportDataErrorsParams is the parameter set for SetPassportDataErrors.
 //
-// Informs a user that some of the Telegram Passport elements they provided contains errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns True on success.
+// Informs a user that some of the Telegram Passport elements they provided contain errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns True on success.
 // Use this if the data submitted by the user doesn't satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.
 type SetPassportDataErrorsParams struct {
 	// User identifier
@@ -5399,7 +5664,7 @@ type SetPassportDataErrorsParams struct {
 
 // SetPassportDataErrors calls the setPassportDataErrors Telegram Bot API method.
 //
-// Informs a user that some of the Telegram Passport elements they provided contains errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns True on success.
+// Informs a user that some of the Telegram Passport elements they provided contain errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns True on success.
 // Use this if the data submitted by the user doesn't satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.
 func SetPassportDataErrors(ctx context.Context, b *client.Bot, p *SetPassportDataErrorsParams) (bool, error) {
 	return client.Call[*SetPassportDataErrorsParams, bool](ctx, b, "setPassportDataErrors", p)
@@ -5440,7 +5705,7 @@ func SendGame(ctx context.Context, b *client.Bot, p *SendGameParams) (*Message, 
 
 // SetGameScoreParams is the parameter set for SetGameScore.
 //
-// Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned, otherwise True is returned. Returns an error, if the new score is not greater than the user's current score in the chat and force is False.
+// Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned; otherwise, True is returned. Returns an error if the new score is not greater than the user's current score in the chat and force is False.
 type SetGameScoreParams struct {
 	// User identifier
 	UserID int64 `json:"user_id"`
@@ -5460,9 +5725,9 @@ type SetGameScoreParams struct {
 
 // SetGameScore calls the setGameScore Telegram Bot API method.
 //
-// Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned, otherwise True is returned. Returns an error, if the new score is not greater than the user's current score in the chat and force is False.
-func SetGameScore(ctx context.Context, b *client.Bot, p *SetGameScoreParams) (*MessageOrBool, error) {
-	return client.Call[*SetGameScoreParams, *MessageOrBool](ctx, b, "setGameScore", p)
+// Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned; otherwise, True is returned. Returns an error if the new score is not greater than the user's current score in the chat and force is False.
+func SetGameScore(ctx context.Context, b *client.Bot, p *SetGameScoreParams) (bool, error) {
+	return client.Call[*SetGameScoreParams, bool](ctx, b, "setGameScore", p)
 }
 
 // GetGameHighScoresParams is the parameter set for GetGameHighScores.

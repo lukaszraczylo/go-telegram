@@ -41,6 +41,14 @@ const (
 	BotSubscriptionUpdatedStateFailed   BotSubscriptionUpdatedState = "failed"
 )
 
+type CallbackQueryMode string
+
+const (
+	CallbackQueryModeDefault CallbackQueryMode = "default"
+	CallbackQueryModeAuto    CallbackQueryMode = "auto"
+	CallbackQueryModeInline  CallbackQueryMode = "inline"
+)
+
 type ChatBoostSourceKind string
 
 const (
@@ -60,6 +68,13 @@ const (
 	ChatMemberStatusKicked        ChatMemberStatus = "kicked"
 )
 
+type ChatShareThemeType string
+
+const (
+	ChatShareThemeTypeEmoji      ChatShareThemeType = "emoji"
+	ChatShareThemeTypeUniqueGift ChatShareThemeType = "unique_gift"
+)
+
 type ChatType string
 
 const (
@@ -67,6 +82,13 @@ const (
 	ChatTypeGroup      ChatType = "group"
 	ChatTypeSupergroup ChatType = "supergroup"
 	ChatTypeChannel    ChatType = "channel"
+)
+
+type EmojiTypeKind string
+
+const (
+	EmojiTypeKindEmoji       EmojiTypeKind = "emoji"
+	EmojiTypeKindCustomEmoji EmojiTypeKind = "custom_emoji"
 )
 
 type EncryptedPassportElementType string
@@ -267,6 +289,8 @@ const (
 	MessageEntityTypeURL                  MessageEntityType = "url"
 	MessageEntityTypeEmail                MessageEntityType = "email"
 	MessageEntityTypePhoneNumber          MessageEntityType = "phone_number"
+	MessageEntityTypeBankCardNumber       MessageEntityType = "bank_card_number"
+	MessageEntityTypeTonAddress           MessageEntityType = "ton_address"
 	MessageEntityTypeBold                 MessageEntityType = "bold"
 	MessageEntityTypeItalic               MessageEntityType = "italic"
 	MessageEntityTypeUnderline            MessageEntityType = "underline"
@@ -501,6 +525,7 @@ const (
 	RichTextTypeEmailAddress           RichTextType = "email_address"
 	RichTextTypePhoneNumber            RichTextType = "phone_number"
 	RichTextTypeBankCardNumber         RichTextType = "bank_card_number"
+	RichTextTypeTonAddress             RichTextType = "ton_address"
 	RichTextTypeMention                RichTextType = "mention"
 	RichTextTypeHashtag                RichTextType = "hashtag"
 	RichTextTypeCashtag                RichTextType = "cashtag"
@@ -591,4 +616,12 @@ const (
 	UniqueGiftModelRarityRare      UniqueGiftModelRarity = "rare"
 	UniqueGiftModelRarityEpic      UniqueGiftModelRarity = "epic"
 	UniqueGiftModelRarityLegendary UniqueGiftModelRarity = "legendary"
+)
+
+type WidgetQueryTypeKind string
+
+const (
+	WidgetQueryTypeKindData            WidgetQueryTypeKind = "data"
+	WidgetQueryTypeKindSignData        WidgetQueryTypeKind = "sign_data"
+	WidgetQueryTypeKindSentTransaction WidgetQueryTypeKind = "sent_transaction"
 )

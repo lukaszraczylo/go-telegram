@@ -52,7 +52,7 @@ func main() {
 		}
 		n := store.inc(m.From.ID)
 		_, err := api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-			ChatID: api.ChatIDFromInt(m.Chat.ID),
+			ChatID: api.Ptr(api.ChatIDFromInt(m.Chat.ID)),
 			Text:   fmt.Sprintf("Your count: %d", n),
 		})
 		return err

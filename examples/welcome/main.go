@@ -45,7 +45,7 @@ func main() {
 					name += " " + u.LastName
 				}
 				_, err := api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-					ChatID: api.ChatIDFromInt(m.Chat.ID),
+					ChatID: api.Ptr(api.ChatIDFromInt(m.Chat.ID)),
 					Text:   fmt.Sprintf("Welcome, %s! Please read the pinned rules before posting.", name),
 				})
 				if err != nil {

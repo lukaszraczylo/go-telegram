@@ -12,7 +12,7 @@ func register(r *dispatch.Router) {
 
 func handlePing(c *dispatch.Context, m *api.Message) error {
 	_, err := api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-		ChatID: api.ChatIDFromInt(m.Chat.ID),
+		ChatID: api.Ptr(api.ChatIDFromInt(m.Chat.ID)),
 		Text:   "pong",
 	})
 	return err

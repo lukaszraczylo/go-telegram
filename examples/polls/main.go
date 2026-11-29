@@ -89,7 +89,7 @@ func main() {
 		}
 		if question == "" {
 			_, _ = api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-				ChatID: api.ChatIDFromInt(m.Chat.ID),
+				ChatID: api.Ptr(api.ChatIDFromInt(m.Chat.ID)),
 				Text:   "Usage: /poll <question>",
 			})
 			return nil
@@ -116,13 +116,13 @@ func main() {
 		}
 		if pollID == "" {
 			_, _ = api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-				ChatID: api.ChatIDFromInt(m.Chat.ID),
+				ChatID: api.Ptr(api.ChatIDFromInt(m.Chat.ID)),
 				Text:   "Usage: /tally <poll_id>",
 			})
 			return nil
 		}
 		_, _ = api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-			ChatID: api.ChatIDFromInt(m.Chat.ID),
+			ChatID: api.Ptr(api.ChatIDFromInt(m.Chat.ID)),
 			Text:   tally.summary(pollID),
 		})
 		return nil

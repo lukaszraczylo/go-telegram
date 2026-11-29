@@ -39,7 +39,7 @@ func main() {
 
 	router.OnCommand("/start", func(c *dispatch.Context, m *api.Message) error {
 		_, err := api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-			ChatID: api.ChatIDFromInt(m.Chat.ID),
+			ChatID: api.Ptr(api.ChatIDFromInt(m.Chat.ID)),
 			Text:   "Send me a document and I'll download then re-upload it.",
 		})
 		return err
@@ -88,7 +88,7 @@ func handleDocument(c *dispatch.Context, m *api.Message) error {
 		name = "file"
 	}
 	_, err = api.SendDocument(c.Ctx, c.Bot, &api.SendDocumentParams{
-		ChatID: api.ChatIDFromInt(m.Chat.ID),
+		ChatID: api.Ptr(api.ChatIDFromInt(m.Chat.ID)),
 		Document: &api.InputFile{
 			Reader:   bytes.NewReader(body),
 			Filename: name,
@@ -103,7 +103,7 @@ func handleDocument(c *dispatch.Context, m *api.Message) error {
 
 func reply(c *dispatch.Context, chatID int64, text string) error {
 	_, err := api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-		ChatID: api.ChatIDFromInt(chatID),
+		ChatID: api.Ptr(api.ChatIDFromInt(chatID)),
 		Text:   text,
 	})
 	return err

@@ -56,7 +56,7 @@ func handleCallback(c *dispatch.Context, q *api.CallbackQuery) error {
 
 func sendMenu(ctx context.Context, bot *client.Bot, chatID int64, value int) error {
 	_, err := api.SendMessage(ctx, bot, &api.SendMessageParams{
-		ChatID:      api.ChatIDFromInt(chatID),
+		ChatID:      api.Ptr(api.ChatIDFromInt(chatID)),
 		Text:        fmt.Sprintf("Counter: %d", value),
 		ReplyMarkup: counterKeyboard(value),
 	})

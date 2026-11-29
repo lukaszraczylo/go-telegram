@@ -16,7 +16,7 @@ func register(r *dispatch.Router) {
 
 func handleStart(c *dispatch.Context, m *api.Message) error {
 	_, err := api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-		ChatID: api.ChatIDFromInt(m.Chat.ID),
+		ChatID: api.Ptr(api.ChatIDFromInt(m.Chat.ID)),
 		Text:   fmt.Sprintf("hello %s, send me anything to echo", m.From.FirstName),
 	})
 	return err
@@ -24,7 +24,7 @@ func handleStart(c *dispatch.Context, m *api.Message) error {
 
 func handleEcho(c *dispatch.Context, m *api.Message) error {
 	_, err := api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-		ChatID:          api.ChatIDFromInt(m.Chat.ID),
+		ChatID:          api.Ptr(api.ChatIDFromInt(m.Chat.ID)),
 		Text:            m.Text,
 		ReplyParameters: &api.ReplyParameters{MessageID: &m.MessageID},
 	})

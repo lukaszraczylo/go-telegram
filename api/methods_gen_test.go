@@ -892,8 +892,7 @@ func Test_SendMessage_Success(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendMessageParams{
-		ChatID: ChatIDFromInt(123),
-		Text:   "test_value",
+		Text: "test_value",
 	}
 	_, err := SendMessage(context.Background(), bot, params)
 	require.NoError(t, err)
@@ -906,8 +905,7 @@ func Test_SendMessage_APIError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendMessageParams{
-		ChatID: ChatIDFromInt(123),
-		Text:   "test_value",
+		Text: "test_value",
 	}
 	_, err := SendMessage(context.Background(), bot, params)
 	require.Error(t, err)
@@ -923,8 +921,7 @@ func Test_SendMessage_NetworkError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendMessageParams{
-		ChatID: ChatIDFromInt(123),
-		Text:   "test_value",
+		Text: "test_value",
 	}
 	_, err := SendMessage(context.Background(), bot, params)
 	require.Error(t, err)
@@ -938,8 +935,7 @@ func Test_SendMessage_ParseError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendMessageParams{
-		ChatID: ChatIDFromInt(123),
-		Text:   "test_value",
+		Text: "test_value",
 	}
 	_, err := SendMessage(context.Background(), bot, params)
 	require.Error(t, err)
@@ -956,8 +952,7 @@ func Test_SendMessage_ContextCanceled(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendMessageParams{
-		ChatID: ChatIDFromInt(123),
-		Text:   "test_value",
+		Text: "test_value",
 	}
 	_, err := SendMessage(ctx, bot, params)
 	require.Error(t, err)
@@ -996,8 +991,7 @@ func Test_SendMessage_Forbidden(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendMessageParams{
-		ChatID: ChatIDFromInt(123),
-		Text:   "test_value",
+		Text: "test_value",
 	}
 	_, err := SendMessage(context.Background(), bot, params)
 	require.Error(t, err)
@@ -1017,8 +1011,7 @@ func Test_SendMessage_ServerError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendMessageParams{
-		ChatID: ChatIDFromInt(123),
-		Text:   "test_value",
+		Text: "test_value",
 	}
 	_, err := SendMessage(context.Background(), bot, params)
 	require.Error(t, err)
@@ -1640,8 +1633,7 @@ func Test_SendPhoto_Success(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendPhotoParams{
-		ChatID: ChatIDFromInt(123),
-		Photo:  &InputFile{PathOrID: "file_id_test"},
+		Photo: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendPhoto(context.Background(), bot, params)
 	require.NoError(t, err)
@@ -1654,8 +1646,7 @@ func Test_SendPhoto_APIError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendPhotoParams{
-		ChatID: ChatIDFromInt(123),
-		Photo:  &InputFile{PathOrID: "file_id_test"},
+		Photo: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendPhoto(context.Background(), bot, params)
 	require.Error(t, err)
@@ -1671,8 +1662,7 @@ func Test_SendPhoto_NetworkError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendPhotoParams{
-		ChatID: ChatIDFromInt(123),
-		Photo:  &InputFile{PathOrID: "file_id_test"},
+		Photo: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendPhoto(context.Background(), bot, params)
 	require.Error(t, err)
@@ -1686,8 +1676,7 @@ func Test_SendPhoto_ParseError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendPhotoParams{
-		ChatID: ChatIDFromInt(123),
-		Photo:  &InputFile{PathOrID: "file_id_test"},
+		Photo: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendPhoto(context.Background(), bot, params)
 	require.Error(t, err)
@@ -1704,8 +1693,7 @@ func Test_SendPhoto_ContextCanceled(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendPhotoParams{
-		ChatID: ChatIDFromInt(123),
-		Photo:  &InputFile{PathOrID: "file_id_test"},
+		Photo: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendPhoto(ctx, bot, params)
 	require.Error(t, err)
@@ -1744,8 +1732,7 @@ func Test_SendPhoto_Forbidden(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendPhotoParams{
-		ChatID: ChatIDFromInt(123),
-		Photo:  &InputFile{PathOrID: "file_id_test"},
+		Photo: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendPhoto(context.Background(), bot, params)
 	require.Error(t, err)
@@ -1765,8 +1752,7 @@ func Test_SendPhoto_ServerError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendPhotoParams{
-		ChatID: ChatIDFromInt(123),
-		Photo:  &InputFile{PathOrID: "file_id_test"},
+		Photo: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendPhoto(context.Background(), bot, params)
 	require.Error(t, err)
@@ -1784,7 +1770,6 @@ func Test_SendLivePhoto_Success(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendLivePhotoParams{
-		ChatID:    ChatIDFromInt(123),
 		LivePhoto: &InputFile{PathOrID: "file_id_test"},
 		Photo:     &InputFile{PathOrID: "file_id_test"},
 	}
@@ -1799,7 +1784,6 @@ func Test_SendLivePhoto_APIError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendLivePhotoParams{
-		ChatID:    ChatIDFromInt(123),
 		LivePhoto: &InputFile{PathOrID: "file_id_test"},
 		Photo:     &InputFile{PathOrID: "file_id_test"},
 	}
@@ -1817,7 +1801,6 @@ func Test_SendLivePhoto_NetworkError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendLivePhotoParams{
-		ChatID:    ChatIDFromInt(123),
 		LivePhoto: &InputFile{PathOrID: "file_id_test"},
 		Photo:     &InputFile{PathOrID: "file_id_test"},
 	}
@@ -1833,7 +1816,6 @@ func Test_SendLivePhoto_ParseError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendLivePhotoParams{
-		ChatID:    ChatIDFromInt(123),
 		LivePhoto: &InputFile{PathOrID: "file_id_test"},
 		Photo:     &InputFile{PathOrID: "file_id_test"},
 	}
@@ -1852,7 +1834,6 @@ func Test_SendLivePhoto_ContextCanceled(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendLivePhotoParams{
-		ChatID:    ChatIDFromInt(123),
 		LivePhoto: &InputFile{PathOrID: "file_id_test"},
 		Photo:     &InputFile{PathOrID: "file_id_test"},
 	}
@@ -1893,7 +1874,6 @@ func Test_SendLivePhoto_Forbidden(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendLivePhotoParams{
-		ChatID:    ChatIDFromInt(123),
 		LivePhoto: &InputFile{PathOrID: "file_id_test"},
 		Photo:     &InputFile{PathOrID: "file_id_test"},
 	}
@@ -1915,7 +1895,6 @@ func Test_SendLivePhoto_ServerError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendLivePhotoParams{
-		ChatID:    ChatIDFromInt(123),
 		LivePhoto: &InputFile{PathOrID: "file_id_test"},
 		Photo:     &InputFile{PathOrID: "file_id_test"},
 	}
@@ -1935,8 +1914,7 @@ func Test_SendAudio_Success(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendAudioParams{
-		ChatID: ChatIDFromInt(123),
-		Audio:  &InputFile{PathOrID: "file_id_test"},
+		Audio: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendAudio(context.Background(), bot, params)
 	require.NoError(t, err)
@@ -1949,8 +1927,7 @@ func Test_SendAudio_APIError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendAudioParams{
-		ChatID: ChatIDFromInt(123),
-		Audio:  &InputFile{PathOrID: "file_id_test"},
+		Audio: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendAudio(context.Background(), bot, params)
 	require.Error(t, err)
@@ -1966,8 +1943,7 @@ func Test_SendAudio_NetworkError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendAudioParams{
-		ChatID: ChatIDFromInt(123),
-		Audio:  &InputFile{PathOrID: "file_id_test"},
+		Audio: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendAudio(context.Background(), bot, params)
 	require.Error(t, err)
@@ -1981,8 +1957,7 @@ func Test_SendAudio_ParseError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendAudioParams{
-		ChatID: ChatIDFromInt(123),
-		Audio:  &InputFile{PathOrID: "file_id_test"},
+		Audio: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendAudio(context.Background(), bot, params)
 	require.Error(t, err)
@@ -1999,8 +1974,7 @@ func Test_SendAudio_ContextCanceled(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendAudioParams{
-		ChatID: ChatIDFromInt(123),
-		Audio:  &InputFile{PathOrID: "file_id_test"},
+		Audio: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendAudio(ctx, bot, params)
 	require.Error(t, err)
@@ -2039,8 +2013,7 @@ func Test_SendAudio_Forbidden(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendAudioParams{
-		ChatID: ChatIDFromInt(123),
-		Audio:  &InputFile{PathOrID: "file_id_test"},
+		Audio: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendAudio(context.Background(), bot, params)
 	require.Error(t, err)
@@ -2060,8 +2033,7 @@ func Test_SendAudio_ServerError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendAudioParams{
-		ChatID: ChatIDFromInt(123),
-		Audio:  &InputFile{PathOrID: "file_id_test"},
+		Audio: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendAudio(context.Background(), bot, params)
 	require.Error(t, err)
@@ -2079,7 +2051,6 @@ func Test_SendDocument_Success(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendDocumentParams{
-		ChatID:   ChatIDFromInt(123),
 		Document: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendDocument(context.Background(), bot, params)
@@ -2093,7 +2064,6 @@ func Test_SendDocument_APIError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendDocumentParams{
-		ChatID:   ChatIDFromInt(123),
 		Document: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendDocument(context.Background(), bot, params)
@@ -2110,7 +2080,6 @@ func Test_SendDocument_NetworkError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendDocumentParams{
-		ChatID:   ChatIDFromInt(123),
 		Document: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendDocument(context.Background(), bot, params)
@@ -2125,7 +2094,6 @@ func Test_SendDocument_ParseError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendDocumentParams{
-		ChatID:   ChatIDFromInt(123),
 		Document: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendDocument(context.Background(), bot, params)
@@ -2143,7 +2111,6 @@ func Test_SendDocument_ContextCanceled(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendDocumentParams{
-		ChatID:   ChatIDFromInt(123),
 		Document: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendDocument(ctx, bot, params)
@@ -2183,7 +2150,6 @@ func Test_SendDocument_Forbidden(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendDocumentParams{
-		ChatID:   ChatIDFromInt(123),
 		Document: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendDocument(context.Background(), bot, params)
@@ -2204,7 +2170,6 @@ func Test_SendDocument_ServerError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendDocumentParams{
-		ChatID:   ChatIDFromInt(123),
 		Document: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendDocument(context.Background(), bot, params)
@@ -2223,8 +2188,7 @@ func Test_SendVideo_Success(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVideoParams{
-		ChatID: ChatIDFromInt(123),
-		Video:  &InputFile{PathOrID: "file_id_test"},
+		Video: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVideo(context.Background(), bot, params)
 	require.NoError(t, err)
@@ -2237,8 +2201,7 @@ func Test_SendVideo_APIError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVideoParams{
-		ChatID: ChatIDFromInt(123),
-		Video:  &InputFile{PathOrID: "file_id_test"},
+		Video: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVideo(context.Background(), bot, params)
 	require.Error(t, err)
@@ -2254,8 +2217,7 @@ func Test_SendVideo_NetworkError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVideoParams{
-		ChatID: ChatIDFromInt(123),
-		Video:  &InputFile{PathOrID: "file_id_test"},
+		Video: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVideo(context.Background(), bot, params)
 	require.Error(t, err)
@@ -2269,8 +2231,7 @@ func Test_SendVideo_ParseError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVideoParams{
-		ChatID: ChatIDFromInt(123),
-		Video:  &InputFile{PathOrID: "file_id_test"},
+		Video: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVideo(context.Background(), bot, params)
 	require.Error(t, err)
@@ -2287,8 +2248,7 @@ func Test_SendVideo_ContextCanceled(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVideoParams{
-		ChatID: ChatIDFromInt(123),
-		Video:  &InputFile{PathOrID: "file_id_test"},
+		Video: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVideo(ctx, bot, params)
 	require.Error(t, err)
@@ -2327,8 +2287,7 @@ func Test_SendVideo_Forbidden(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVideoParams{
-		ChatID: ChatIDFromInt(123),
-		Video:  &InputFile{PathOrID: "file_id_test"},
+		Video: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVideo(context.Background(), bot, params)
 	require.Error(t, err)
@@ -2348,8 +2307,7 @@ func Test_SendVideo_ServerError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVideoParams{
-		ChatID: ChatIDFromInt(123),
-		Video:  &InputFile{PathOrID: "file_id_test"},
+		Video: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVideo(context.Background(), bot, params)
 	require.Error(t, err)
@@ -2367,7 +2325,6 @@ func Test_SendAnimation_Success(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendAnimationParams{
-		ChatID:    ChatIDFromInt(123),
 		Animation: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendAnimation(context.Background(), bot, params)
@@ -2381,7 +2338,6 @@ func Test_SendAnimation_APIError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendAnimationParams{
-		ChatID:    ChatIDFromInt(123),
 		Animation: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendAnimation(context.Background(), bot, params)
@@ -2398,7 +2354,6 @@ func Test_SendAnimation_NetworkError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendAnimationParams{
-		ChatID:    ChatIDFromInt(123),
 		Animation: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendAnimation(context.Background(), bot, params)
@@ -2413,7 +2368,6 @@ func Test_SendAnimation_ParseError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendAnimationParams{
-		ChatID:    ChatIDFromInt(123),
 		Animation: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendAnimation(context.Background(), bot, params)
@@ -2431,7 +2385,6 @@ func Test_SendAnimation_ContextCanceled(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendAnimationParams{
-		ChatID:    ChatIDFromInt(123),
 		Animation: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendAnimation(ctx, bot, params)
@@ -2471,7 +2424,6 @@ func Test_SendAnimation_Forbidden(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendAnimationParams{
-		ChatID:    ChatIDFromInt(123),
 		Animation: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendAnimation(context.Background(), bot, params)
@@ -2492,7 +2444,6 @@ func Test_SendAnimation_ServerError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendAnimationParams{
-		ChatID:    ChatIDFromInt(123),
 		Animation: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendAnimation(context.Background(), bot, params)
@@ -2511,8 +2462,7 @@ func Test_SendVoice_Success(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVoiceParams{
-		ChatID: ChatIDFromInt(123),
-		Voice:  &InputFile{PathOrID: "file_id_test"},
+		Voice: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVoice(context.Background(), bot, params)
 	require.NoError(t, err)
@@ -2525,8 +2475,7 @@ func Test_SendVoice_APIError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVoiceParams{
-		ChatID: ChatIDFromInt(123),
-		Voice:  &InputFile{PathOrID: "file_id_test"},
+		Voice: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVoice(context.Background(), bot, params)
 	require.Error(t, err)
@@ -2542,8 +2491,7 @@ func Test_SendVoice_NetworkError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVoiceParams{
-		ChatID: ChatIDFromInt(123),
-		Voice:  &InputFile{PathOrID: "file_id_test"},
+		Voice: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVoice(context.Background(), bot, params)
 	require.Error(t, err)
@@ -2557,8 +2505,7 @@ func Test_SendVoice_ParseError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVoiceParams{
-		ChatID: ChatIDFromInt(123),
-		Voice:  &InputFile{PathOrID: "file_id_test"},
+		Voice: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVoice(context.Background(), bot, params)
 	require.Error(t, err)
@@ -2575,8 +2522,7 @@ func Test_SendVoice_ContextCanceled(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVoiceParams{
-		ChatID: ChatIDFromInt(123),
-		Voice:  &InputFile{PathOrID: "file_id_test"},
+		Voice: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVoice(ctx, bot, params)
 	require.Error(t, err)
@@ -2615,8 +2561,7 @@ func Test_SendVoice_Forbidden(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVoiceParams{
-		ChatID: ChatIDFromInt(123),
-		Voice:  &InputFile{PathOrID: "file_id_test"},
+		Voice: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVoice(context.Background(), bot, params)
 	require.Error(t, err)
@@ -2636,8 +2581,7 @@ func Test_SendVoice_ServerError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVoiceParams{
-		ChatID: ChatIDFromInt(123),
-		Voice:  &InputFile{PathOrID: "file_id_test"},
+		Voice: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVoice(context.Background(), bot, params)
 	require.Error(t, err)
@@ -2655,7 +2599,6 @@ func Test_SendVideoNote_Success(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVideoNoteParams{
-		ChatID:    ChatIDFromInt(123),
 		VideoNote: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVideoNote(context.Background(), bot, params)
@@ -2669,7 +2612,6 @@ func Test_SendVideoNote_APIError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVideoNoteParams{
-		ChatID:    ChatIDFromInt(123),
 		VideoNote: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVideoNote(context.Background(), bot, params)
@@ -2686,7 +2628,6 @@ func Test_SendVideoNote_NetworkError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVideoNoteParams{
-		ChatID:    ChatIDFromInt(123),
 		VideoNote: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVideoNote(context.Background(), bot, params)
@@ -2701,7 +2642,6 @@ func Test_SendVideoNote_ParseError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVideoNoteParams{
-		ChatID:    ChatIDFromInt(123),
 		VideoNote: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVideoNote(context.Background(), bot, params)
@@ -2719,7 +2659,6 @@ func Test_SendVideoNote_ContextCanceled(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVideoNoteParams{
-		ChatID:    ChatIDFromInt(123),
 		VideoNote: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVideoNote(ctx, bot, params)
@@ -2759,7 +2698,6 @@ func Test_SendVideoNote_Forbidden(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVideoNoteParams{
-		ChatID:    ChatIDFromInt(123),
 		VideoNote: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVideoNote(context.Background(), bot, params)
@@ -2780,10 +2718,297 @@ func Test_SendVideoNote_ServerError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVideoNoteParams{
-		ChatID:    ChatIDFromInt(123),
 		VideoNote: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendVideoNote(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 500, ae.Code)
+	require.True(t, ae.IsRetryable(), "5xx must be retryable")
+}
+
+func Test_SendWidget_Success(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.MatchedBy(func(r *http.Request) bool {
+		return strings.HasSuffix(r.URL.Path, "/sendWidget")
+	})).Return(genTestResp(200, `{"ok":true,"result":{}}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SendWidgetParams{
+		ChatID: ChatIDFromInt(123),
+		HTML:   "test_value",
+	}
+	_, err := SendWidget(context.Background(), bot, params)
+	require.NoError(t, err)
+}
+
+func Test_SendWidget_APIError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":429,"description":"Too Many Requests","parameters":{"retry_after":1}}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SendWidgetParams{
+		ChatID: ChatIDFromInt(123),
+		HTML:   "test_value",
+	}
+	_, err := SendWidget(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 429, ae.Code)
+	require.True(t, ae.IsRetryable())
+}
+
+func Test_SendWidget_NetworkError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, errors.New("dial tcp: timeout"))
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SendWidgetParams{
+		ChatID: ChatIDFromInt(123),
+		HTML:   "test_value",
+	}
+	_, err := SendWidget(context.Background(), bot, params)
+	require.Error(t, err)
+	var ne *client.NetworkError
+	require.ErrorAs(t, err, &ne)
+}
+
+func Test_SendWidget_ParseError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(genTestResp(200, `not json`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SendWidgetParams{
+		ChatID: ChatIDFromInt(123),
+		HTML:   "test_value",
+	}
+	_, err := SendWidget(context.Background(), bot, params)
+	require.Error(t, err)
+	var pe *client.ParseError
+	require.ErrorAs(t, err, &pe)
+}
+
+func Test_SendWidget_ContextCanceled(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, context.Canceled).Maybe()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SendWidgetParams{
+		ChatID: ChatIDFromInt(123),
+		HTML:   "test_value",
+	}
+	_, err := SendWidget(ctx, bot, params)
+	require.Error(t, err)
+	require.ErrorIs(t, err, context.Canceled)
+}
+
+// Test_SendWidget_MissingRequiredFields exercises Telegram's server-side
+// validation: when a required field is omitted, Telegram returns 400 with
+// a description like "Bad Request: <field> is empty". The library must
+// surface this as *APIError with the ErrBadRequest sentinel.
+func Test_SendWidget_MissingRequiredFields(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":400,"description":"Bad Request: chat_id is empty"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	// Send a Params with all required fields zeroed — simulates a caller
+	// that forgot to populate them. The bot library marshals as-is and
+	// surfaces Telegram's 400 reply.
+	_, err := SendWidget(context.Background(), bot, &SendWidgetParams{})
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 400, ae.Code)
+	require.True(t, errors.Is(err, client.ErrBadRequest))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_SendWidget_Forbidden exercises the 403 path (bot blocked by user,
+// removed from chat, etc.). The library must surface the ErrForbidden
+// sentinel.
+func Test_SendWidget_Forbidden(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SendWidgetParams{
+		ChatID: ChatIDFromInt(123),
+		HTML:   "test_value",
+	}
+	_, err := SendWidget(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 403, ae.Code)
+	require.True(t, errors.Is(err, client.ErrForbidden))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_SendWidget_ServerError exercises the 5xx path. The library must
+// classify these as retryable so RetryDoer / user retry logic kicks in.
+func Test_SendWidget_ServerError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":500,"description":"Internal server error"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SendWidgetParams{
+		ChatID: ChatIDFromInt(123),
+		HTML:   "test_value",
+	}
+	_, err := SendWidget(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 500, ae.Code)
+	require.True(t, ae.IsRetryable(), "5xx must be retryable")
+}
+
+func Test_SendSharedWidget_Success(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.MatchedBy(func(r *http.Request) bool {
+		return strings.HasSuffix(r.URL.Path, "/sendSharedWidget")
+	})).Return(genTestResp(200, `{"ok":true,"result":{}}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SendSharedWidgetParams{
+		ChatID:   ChatIDFromInt(123),
+		WidgetID: "test_value",
+	}
+	_, err := SendSharedWidget(context.Background(), bot, params)
+	require.NoError(t, err)
+}
+
+func Test_SendSharedWidget_APIError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":429,"description":"Too Many Requests","parameters":{"retry_after":1}}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SendSharedWidgetParams{
+		ChatID:   ChatIDFromInt(123),
+		WidgetID: "test_value",
+	}
+	_, err := SendSharedWidget(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 429, ae.Code)
+	require.True(t, ae.IsRetryable())
+}
+
+func Test_SendSharedWidget_NetworkError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, errors.New("dial tcp: timeout"))
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SendSharedWidgetParams{
+		ChatID:   ChatIDFromInt(123),
+		WidgetID: "test_value",
+	}
+	_, err := SendSharedWidget(context.Background(), bot, params)
+	require.Error(t, err)
+	var ne *client.NetworkError
+	require.ErrorAs(t, err, &ne)
+}
+
+func Test_SendSharedWidget_ParseError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(genTestResp(200, `not json`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SendSharedWidgetParams{
+		ChatID:   ChatIDFromInt(123),
+		WidgetID: "test_value",
+	}
+	_, err := SendSharedWidget(context.Background(), bot, params)
+	require.Error(t, err)
+	var pe *client.ParseError
+	require.ErrorAs(t, err, &pe)
+}
+
+func Test_SendSharedWidget_ContextCanceled(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, context.Canceled).Maybe()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SendSharedWidgetParams{
+		ChatID:   ChatIDFromInt(123),
+		WidgetID: "test_value",
+	}
+	_, err := SendSharedWidget(ctx, bot, params)
+	require.Error(t, err)
+	require.ErrorIs(t, err, context.Canceled)
+}
+
+// Test_SendSharedWidget_MissingRequiredFields exercises Telegram's server-side
+// validation: when a required field is omitted, Telegram returns 400 with
+// a description like "Bad Request: <field> is empty". The library must
+// surface this as *APIError with the ErrBadRequest sentinel.
+func Test_SendSharedWidget_MissingRequiredFields(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":400,"description":"Bad Request: chat_id is empty"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	// Send a Params with all required fields zeroed — simulates a caller
+	// that forgot to populate them. The bot library marshals as-is and
+	// surfaces Telegram's 400 reply.
+	_, err := SendSharedWidget(context.Background(), bot, &SendSharedWidgetParams{})
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 400, ae.Code)
+	require.True(t, errors.Is(err, client.ErrBadRequest))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_SendSharedWidget_Forbidden exercises the 403 path (bot blocked by user,
+// removed from chat, etc.). The library must surface the ErrForbidden
+// sentinel.
+func Test_SendSharedWidget_Forbidden(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SendSharedWidgetParams{
+		ChatID:   ChatIDFromInt(123),
+		WidgetID: "test_value",
+	}
+	_, err := SendSharedWidget(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 403, ae.Code)
+	require.True(t, errors.Is(err, client.ErrForbidden))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_SendSharedWidget_ServerError exercises the 5xx path. The library must
+// classify these as retryable so RetryDoer / user retry logic kicks in.
+func Test_SendSharedWidget_ServerError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":500,"description":"Internal server error"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SendSharedWidgetParams{
+		ChatID:   ChatIDFromInt(123),
+		WidgetID: "test_value",
+	}
+	_, err := SendSharedWidget(context.Background(), bot, params)
 	require.Error(t, err)
 	var ae *client.APIError
 	require.ErrorAs(t, err, &ae)
@@ -3094,7 +3319,6 @@ func Test_SendLocation_Success(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendLocationParams{
-		ChatID:    ChatIDFromInt(123),
 		Latitude:  1.0,
 		Longitude: 1.0,
 	}
@@ -3109,7 +3333,6 @@ func Test_SendLocation_APIError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendLocationParams{
-		ChatID:    ChatIDFromInt(123),
 		Latitude:  1.0,
 		Longitude: 1.0,
 	}
@@ -3127,7 +3350,6 @@ func Test_SendLocation_NetworkError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendLocationParams{
-		ChatID:    ChatIDFromInt(123),
 		Latitude:  1.0,
 		Longitude: 1.0,
 	}
@@ -3143,7 +3365,6 @@ func Test_SendLocation_ParseError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendLocationParams{
-		ChatID:    ChatIDFromInt(123),
 		Latitude:  1.0,
 		Longitude: 1.0,
 	}
@@ -3162,7 +3383,6 @@ func Test_SendLocation_ContextCanceled(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendLocationParams{
-		ChatID:    ChatIDFromInt(123),
 		Latitude:  1.0,
 		Longitude: 1.0,
 	}
@@ -3203,7 +3423,6 @@ func Test_SendLocation_Forbidden(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendLocationParams{
-		ChatID:    ChatIDFromInt(123),
 		Latitude:  1.0,
 		Longitude: 1.0,
 	}
@@ -3225,7 +3444,6 @@ func Test_SendLocation_ServerError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendLocationParams{
-		ChatID:    ChatIDFromInt(123),
 		Latitude:  1.0,
 		Longitude: 1.0,
 	}
@@ -3245,7 +3463,6 @@ func Test_SendVenue_Success(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVenueParams{
-		ChatID:    ChatIDFromInt(123),
 		Latitude:  1.0,
 		Longitude: 1.0,
 		Title:     "test_value",
@@ -3262,7 +3479,6 @@ func Test_SendVenue_APIError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVenueParams{
-		ChatID:    ChatIDFromInt(123),
 		Latitude:  1.0,
 		Longitude: 1.0,
 		Title:     "test_value",
@@ -3282,7 +3498,6 @@ func Test_SendVenue_NetworkError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVenueParams{
-		ChatID:    ChatIDFromInt(123),
 		Latitude:  1.0,
 		Longitude: 1.0,
 		Title:     "test_value",
@@ -3300,7 +3515,6 @@ func Test_SendVenue_ParseError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVenueParams{
-		ChatID:    ChatIDFromInt(123),
 		Latitude:  1.0,
 		Longitude: 1.0,
 		Title:     "test_value",
@@ -3321,7 +3535,6 @@ func Test_SendVenue_ContextCanceled(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVenueParams{
-		ChatID:    ChatIDFromInt(123),
 		Latitude:  1.0,
 		Longitude: 1.0,
 		Title:     "test_value",
@@ -3364,7 +3577,6 @@ func Test_SendVenue_Forbidden(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVenueParams{
-		ChatID:    ChatIDFromInt(123),
 		Latitude:  1.0,
 		Longitude: 1.0,
 		Title:     "test_value",
@@ -3388,7 +3600,6 @@ func Test_SendVenue_ServerError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendVenueParams{
-		ChatID:    ChatIDFromInt(123),
 		Latitude:  1.0,
 		Longitude: 1.0,
 		Title:     "test_value",
@@ -3410,7 +3621,6 @@ func Test_SendContact_Success(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendContactParams{
-		ChatID:      ChatIDFromInt(123),
 		PhoneNumber: "test_value",
 		FirstName:   "test_value",
 	}
@@ -3425,7 +3635,6 @@ func Test_SendContact_APIError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendContactParams{
-		ChatID:      ChatIDFromInt(123),
 		PhoneNumber: "test_value",
 		FirstName:   "test_value",
 	}
@@ -3443,7 +3652,6 @@ func Test_SendContact_NetworkError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendContactParams{
-		ChatID:      ChatIDFromInt(123),
 		PhoneNumber: "test_value",
 		FirstName:   "test_value",
 	}
@@ -3459,7 +3667,6 @@ func Test_SendContact_ParseError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendContactParams{
-		ChatID:      ChatIDFromInt(123),
 		PhoneNumber: "test_value",
 		FirstName:   "test_value",
 	}
@@ -3478,7 +3685,6 @@ func Test_SendContact_ContextCanceled(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendContactParams{
-		ChatID:      ChatIDFromInt(123),
 		PhoneNumber: "test_value",
 		FirstName:   "test_value",
 	}
@@ -3519,7 +3725,6 @@ func Test_SendContact_Forbidden(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendContactParams{
-		ChatID:      ChatIDFromInt(123),
 		PhoneNumber: "test_value",
 		FirstName:   "test_value",
 	}
@@ -3541,7 +3746,6 @@ func Test_SendContact_ServerError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendContactParams{
-		ChatID:      ChatIDFromInt(123),
 		PhoneNumber: "test_value",
 		FirstName:   "test_value",
 	}
@@ -9387,6 +9591,122 @@ func Test_GetChatMember_ServerError(t *testing.T) {
 	require.True(t, ae.IsRetryable(), "5xx must be retryable")
 }
 
+func Test_GetChatShareThemeBackdrops_Success(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.MatchedBy(func(r *http.Request) bool {
+		return strings.HasSuffix(r.URL.Path, "/getChatShareThemeBackdrops")
+	})).Return(genTestResp(200, `{"ok":true,"result":{}}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	_, err := GetChatShareThemeBackdrops(context.Background(), bot, &GetChatShareThemeBackdropsParams{})
+	require.NoError(t, err)
+}
+
+func Test_GetChatShareThemeBackdrops_APIError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":429,"description":"Too Many Requests","parameters":{"retry_after":1}}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	_, err := GetChatShareThemeBackdrops(context.Background(), bot, &GetChatShareThemeBackdropsParams{})
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 429, ae.Code)
+	require.True(t, ae.IsRetryable())
+}
+
+func Test_GetChatShareThemeBackdrops_NetworkError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, errors.New("dial tcp: timeout"))
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	_, err := GetChatShareThemeBackdrops(context.Background(), bot, &GetChatShareThemeBackdropsParams{})
+	require.Error(t, err)
+	var ne *client.NetworkError
+	require.ErrorAs(t, err, &ne)
+}
+
+func Test_GetChatShareThemeBackdrops_ParseError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(genTestResp(200, `not json`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	_, err := GetChatShareThemeBackdrops(context.Background(), bot, &GetChatShareThemeBackdropsParams{})
+	require.Error(t, err)
+	var pe *client.ParseError
+	require.ErrorAs(t, err, &pe)
+}
+
+func Test_GetChatShareThemeBackdrops_ContextCanceled(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, context.Canceled).Maybe()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	_, err := GetChatShareThemeBackdrops(ctx, bot, &GetChatShareThemeBackdropsParams{})
+	require.Error(t, err)
+	require.ErrorIs(t, err, context.Canceled)
+}
+
+// Test_GetChatShareThemeBackdrops_MissingRequiredFields exercises Telegram's server-side
+// validation: when a required field is omitted, Telegram returns 400 with
+// a description like "Bad Request: <field> is empty". The library must
+// surface this as *APIError with the ErrBadRequest sentinel.
+func Test_GetChatShareThemeBackdrops_MissingRequiredFields(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":400,"description":"Bad Request: chat_id is empty"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	// Send a Params with all required fields zeroed — simulates a caller
+	// that forgot to populate them. The bot library marshals as-is and
+	// surfaces Telegram's 400 reply.
+	_, err := GetChatShareThemeBackdrops(context.Background(), bot, &GetChatShareThemeBackdropsParams{})
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 400, ae.Code)
+	require.True(t, errors.Is(err, client.ErrBadRequest))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_GetChatShareThemeBackdrops_Forbidden exercises the 403 path (bot blocked by user,
+// removed from chat, etc.). The library must surface the ErrForbidden
+// sentinel.
+func Test_GetChatShareThemeBackdrops_Forbidden(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	_, err := GetChatShareThemeBackdrops(context.Background(), bot, &GetChatShareThemeBackdropsParams{})
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 403, ae.Code)
+	require.True(t, errors.Is(err, client.ErrForbidden))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_GetChatShareThemeBackdrops_ServerError exercises the 5xx path. The library must
+// classify these as retryable so RetryDoer / user retry logic kicks in.
+func Test_GetChatShareThemeBackdrops_ServerError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":500,"description":"Internal server error"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	_, err := GetChatShareThemeBackdrops(context.Background(), bot, &GetChatShareThemeBackdropsParams{})
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 500, ae.Code)
+	require.True(t, ae.IsRetryable(), "5xx must be retryable")
+}
+
 func Test_GetUserPersonalChatMessages_Success(t *testing.T) {
 	m := &genTestMockDoer{}
 	m.On("Do", mock.MatchedBy(func(r *http.Request) bool {
@@ -11758,6 +12078,143 @@ func Test_AnswerCallbackQuery_ServerError(t *testing.T) {
 	require.True(t, ae.IsRetryable(), "5xx must be retryable")
 }
 
+func Test_AnswerWidgetQuery_Success(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.MatchedBy(func(r *http.Request) bool {
+		return strings.HasSuffix(r.URL.Path, "/answerWidgetQuery")
+	})).Return(genTestResp(200, `{"ok":true,"result":true}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &AnswerWidgetQueryParams{
+		WidgetQueryID: "test_value",
+	}
+	_, err := AnswerWidgetQuery(context.Background(), bot, params)
+	require.NoError(t, err)
+}
+
+func Test_AnswerWidgetQuery_APIError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":429,"description":"Too Many Requests","parameters":{"retry_after":1}}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &AnswerWidgetQueryParams{
+		WidgetQueryID: "test_value",
+	}
+	_, err := AnswerWidgetQuery(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 429, ae.Code)
+	require.True(t, ae.IsRetryable())
+}
+
+func Test_AnswerWidgetQuery_NetworkError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, errors.New("dial tcp: timeout"))
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &AnswerWidgetQueryParams{
+		WidgetQueryID: "test_value",
+	}
+	_, err := AnswerWidgetQuery(context.Background(), bot, params)
+	require.Error(t, err)
+	var ne *client.NetworkError
+	require.ErrorAs(t, err, &ne)
+}
+
+func Test_AnswerWidgetQuery_ParseError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(genTestResp(200, `not json`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &AnswerWidgetQueryParams{
+		WidgetQueryID: "test_value",
+	}
+	_, err := AnswerWidgetQuery(context.Background(), bot, params)
+	require.Error(t, err)
+	var pe *client.ParseError
+	require.ErrorAs(t, err, &pe)
+}
+
+func Test_AnswerWidgetQuery_ContextCanceled(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, context.Canceled).Maybe()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &AnswerWidgetQueryParams{
+		WidgetQueryID: "test_value",
+	}
+	_, err := AnswerWidgetQuery(ctx, bot, params)
+	require.Error(t, err)
+	require.ErrorIs(t, err, context.Canceled)
+}
+
+// Test_AnswerWidgetQuery_MissingRequiredFields exercises Telegram's server-side
+// validation: when a required field is omitted, Telegram returns 400 with
+// a description like "Bad Request: <field> is empty". The library must
+// surface this as *APIError with the ErrBadRequest sentinel.
+func Test_AnswerWidgetQuery_MissingRequiredFields(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":400,"description":"Bad Request: chat_id is empty"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	// Send a Params with all required fields zeroed — simulates a caller
+	// that forgot to populate them. The bot library marshals as-is and
+	// surfaces Telegram's 400 reply.
+	_, err := AnswerWidgetQuery(context.Background(), bot, &AnswerWidgetQueryParams{})
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 400, ae.Code)
+	require.True(t, errors.Is(err, client.ErrBadRequest))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_AnswerWidgetQuery_Forbidden exercises the 403 path (bot blocked by user,
+// removed from chat, etc.). The library must surface the ErrForbidden
+// sentinel.
+func Test_AnswerWidgetQuery_Forbidden(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &AnswerWidgetQueryParams{
+		WidgetQueryID: "test_value",
+	}
+	_, err := AnswerWidgetQuery(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 403, ae.Code)
+	require.True(t, errors.Is(err, client.ErrForbidden))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_AnswerWidgetQuery_ServerError exercises the 5xx path. The library must
+// classify these as retryable so RetryDoer / user retry logic kicks in.
+func Test_AnswerWidgetQuery_ServerError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":500,"description":"Internal server error"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &AnswerWidgetQueryParams{
+		WidgetQueryID: "test_value",
+	}
+	_, err := AnswerWidgetQuery(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 500, ae.Code)
+	require.True(t, ae.IsRetryable(), "5xx must be retryable")
+}
+
 func Test_AnswerGuestQuery_Success(t *testing.T) {
 	m := &genTestMockDoer{}
 	m.On("Do", mock.MatchedBy(func(r *http.Request) bool {
@@ -12731,6 +13188,129 @@ func Test_SetManagedBotAccessSettings_ServerError(t *testing.T) {
 		IsAccessRestricted: true,
 	}
 	_, err := SetManagedBotAccessSettings(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 500, ae.Code)
+	require.True(t, ae.IsRetryable(), "5xx must be retryable")
+}
+
+func Test_SetMySettings_Success(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.MatchedBy(func(r *http.Request) bool {
+		return strings.HasSuffix(r.URL.Path, "/setMySettings")
+	})).Return(genTestResp(200, `{"ok":true,"result":true}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SetMySettingsParams{}
+	_, err := SetMySettings(context.Background(), bot, params)
+	require.NoError(t, err)
+}
+
+func Test_SetMySettings_APIError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":429,"description":"Too Many Requests","parameters":{"retry_after":1}}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SetMySettingsParams{}
+	_, err := SetMySettings(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 429, ae.Code)
+	require.True(t, ae.IsRetryable())
+}
+
+func Test_SetMySettings_NetworkError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, errors.New("dial tcp: timeout"))
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SetMySettingsParams{}
+	_, err := SetMySettings(context.Background(), bot, params)
+	require.Error(t, err)
+	var ne *client.NetworkError
+	require.ErrorAs(t, err, &ne)
+}
+
+func Test_SetMySettings_ParseError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(genTestResp(200, `not json`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SetMySettingsParams{}
+	_, err := SetMySettings(context.Background(), bot, params)
+	require.Error(t, err)
+	var pe *client.ParseError
+	require.ErrorAs(t, err, &pe)
+}
+
+func Test_SetMySettings_ContextCanceled(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, context.Canceled).Maybe()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SetMySettingsParams{}
+	_, err := SetMySettings(ctx, bot, params)
+	require.Error(t, err)
+	require.ErrorIs(t, err, context.Canceled)
+}
+
+// Test_SetMySettings_MissingRequiredFields exercises Telegram's server-side
+// validation: when a required field is omitted, Telegram returns 400 with
+// a description like "Bad Request: <field> is empty". The library must
+// surface this as *APIError with the ErrBadRequest sentinel.
+func Test_SetMySettings_MissingRequiredFields(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":400,"description":"Bad Request: chat_id is empty"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	// Send a Params with all required fields zeroed — simulates a caller
+	// that forgot to populate them. The bot library marshals as-is and
+	// surfaces Telegram's 400 reply.
+	_, err := SetMySettings(context.Background(), bot, &SetMySettingsParams{})
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 400, ae.Code)
+	require.True(t, errors.Is(err, client.ErrBadRequest))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_SetMySettings_Forbidden exercises the 403 path (bot blocked by user,
+// removed from chat, etc.). The library must surface the ErrForbidden
+// sentinel.
+func Test_SetMySettings_Forbidden(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SetMySettingsParams{}
+	_, err := SetMySettings(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 403, ae.Code)
+	require.True(t, errors.Is(err, client.ErrForbidden))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_SetMySettings_ServerError exercises the 5xx path. The library must
+// classify these as retryable so RetryDoer / user retry logic kicks in.
+func Test_SetMySettings_ServerError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":500,"description":"Internal server error"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &SetMySettingsParams{}
+	_, err := SetMySettings(context.Background(), bot, params)
 	require.Error(t, err)
 	var ae *client.APIError
 	require.ErrorAs(t, err, &ae)
@@ -17393,6 +17973,143 @@ func Test_GetChatGifts_ServerError(t *testing.T) {
 	require.True(t, ae.IsRetryable(), "5xx must be retryable")
 }
 
+func Test_GetUniqueGift_Success(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.MatchedBy(func(r *http.Request) bool {
+		return strings.HasSuffix(r.URL.Path, "/getUniqueGift")
+	})).Return(genTestResp(200, `{"ok":true,"result":{}}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &GetUniqueGiftParams{
+		Name: "test_value",
+	}
+	_, err := GetUniqueGift(context.Background(), bot, params)
+	require.NoError(t, err)
+}
+
+func Test_GetUniqueGift_APIError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":429,"description":"Too Many Requests","parameters":{"retry_after":1}}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &GetUniqueGiftParams{
+		Name: "test_value",
+	}
+	_, err := GetUniqueGift(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 429, ae.Code)
+	require.True(t, ae.IsRetryable())
+}
+
+func Test_GetUniqueGift_NetworkError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, errors.New("dial tcp: timeout"))
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &GetUniqueGiftParams{
+		Name: "test_value",
+	}
+	_, err := GetUniqueGift(context.Background(), bot, params)
+	require.Error(t, err)
+	var ne *client.NetworkError
+	require.ErrorAs(t, err, &ne)
+}
+
+func Test_GetUniqueGift_ParseError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(genTestResp(200, `not json`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &GetUniqueGiftParams{
+		Name: "test_value",
+	}
+	_, err := GetUniqueGift(context.Background(), bot, params)
+	require.Error(t, err)
+	var pe *client.ParseError
+	require.ErrorAs(t, err, &pe)
+}
+
+func Test_GetUniqueGift_ContextCanceled(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, context.Canceled).Maybe()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &GetUniqueGiftParams{
+		Name: "test_value",
+	}
+	_, err := GetUniqueGift(ctx, bot, params)
+	require.Error(t, err)
+	require.ErrorIs(t, err, context.Canceled)
+}
+
+// Test_GetUniqueGift_MissingRequiredFields exercises Telegram's server-side
+// validation: when a required field is omitted, Telegram returns 400 with
+// a description like "Bad Request: <field> is empty". The library must
+// surface this as *APIError with the ErrBadRequest sentinel.
+func Test_GetUniqueGift_MissingRequiredFields(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":400,"description":"Bad Request: chat_id is empty"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	// Send a Params with all required fields zeroed — simulates a caller
+	// that forgot to populate them. The bot library marshals as-is and
+	// surfaces Telegram's 400 reply.
+	_, err := GetUniqueGift(context.Background(), bot, &GetUniqueGiftParams{})
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 400, ae.Code)
+	require.True(t, errors.Is(err, client.ErrBadRequest))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_GetUniqueGift_Forbidden exercises the 403 path (bot blocked by user,
+// removed from chat, etc.). The library must surface the ErrForbidden
+// sentinel.
+func Test_GetUniqueGift_Forbidden(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &GetUniqueGiftParams{
+		Name: "test_value",
+	}
+	_, err := GetUniqueGift(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 403, ae.Code)
+	require.True(t, errors.Is(err, client.ErrForbidden))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_GetUniqueGift_ServerError exercises the 5xx path. The library must
+// classify these as retryable so RetryDoer / user retry logic kicks in.
+func Test_GetUniqueGift_ServerError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":500,"description":"Internal server error"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &GetUniqueGiftParams{
+		Name: "test_value",
+	}
+	_, err := GetUniqueGift(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 500, ae.Code)
+	require.True(t, ae.IsRetryable(), "5xx must be retryable")
+}
+
 func Test_ConvertGiftToStars_Success(t *testing.T) {
 	m := &genTestMockDoer{}
 	m.On("Do", mock.MatchedBy(func(r *http.Request) bool {
@@ -17825,6 +18542,150 @@ func Test_TransferGift_ServerError(t *testing.T) {
 		NewOwnerChatID:       42,
 	}
 	_, err := TransferGift(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 500, ae.Code)
+	require.True(t, ae.IsRetryable(), "5xx must be retryable")
+}
+
+func Test_DeleteBusinessAccountGift_Success(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.MatchedBy(func(r *http.Request) bool {
+		return strings.HasSuffix(r.URL.Path, "/deleteBusinessAccountGift")
+	})).Return(genTestResp(200, `{"ok":true,"result":true}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &DeleteBusinessAccountGiftParams{
+		BusinessConnectionID: "test_value",
+		OwnedGiftID:          "test_value",
+	}
+	_, err := DeleteBusinessAccountGift(context.Background(), bot, params)
+	require.NoError(t, err)
+}
+
+func Test_DeleteBusinessAccountGift_APIError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":429,"description":"Too Many Requests","parameters":{"retry_after":1}}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &DeleteBusinessAccountGiftParams{
+		BusinessConnectionID: "test_value",
+		OwnedGiftID:          "test_value",
+	}
+	_, err := DeleteBusinessAccountGift(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 429, ae.Code)
+	require.True(t, ae.IsRetryable())
+}
+
+func Test_DeleteBusinessAccountGift_NetworkError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, errors.New("dial tcp: timeout"))
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &DeleteBusinessAccountGiftParams{
+		BusinessConnectionID: "test_value",
+		OwnedGiftID:          "test_value",
+	}
+	_, err := DeleteBusinessAccountGift(context.Background(), bot, params)
+	require.Error(t, err)
+	var ne *client.NetworkError
+	require.ErrorAs(t, err, &ne)
+}
+
+func Test_DeleteBusinessAccountGift_ParseError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(genTestResp(200, `not json`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &DeleteBusinessAccountGiftParams{
+		BusinessConnectionID: "test_value",
+		OwnedGiftID:          "test_value",
+	}
+	_, err := DeleteBusinessAccountGift(context.Background(), bot, params)
+	require.Error(t, err)
+	var pe *client.ParseError
+	require.ErrorAs(t, err, &pe)
+}
+
+func Test_DeleteBusinessAccountGift_ContextCanceled(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, context.Canceled).Maybe()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &DeleteBusinessAccountGiftParams{
+		BusinessConnectionID: "test_value",
+		OwnedGiftID:          "test_value",
+	}
+	_, err := DeleteBusinessAccountGift(ctx, bot, params)
+	require.Error(t, err)
+	require.ErrorIs(t, err, context.Canceled)
+}
+
+// Test_DeleteBusinessAccountGift_MissingRequiredFields exercises Telegram's server-side
+// validation: when a required field is omitted, Telegram returns 400 with
+// a description like "Bad Request: <field> is empty". The library must
+// surface this as *APIError with the ErrBadRequest sentinel.
+func Test_DeleteBusinessAccountGift_MissingRequiredFields(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":400,"description":"Bad Request: chat_id is empty"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	// Send a Params with all required fields zeroed — simulates a caller
+	// that forgot to populate them. The bot library marshals as-is and
+	// surfaces Telegram's 400 reply.
+	_, err := DeleteBusinessAccountGift(context.Background(), bot, &DeleteBusinessAccountGiftParams{})
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 400, ae.Code)
+	require.True(t, errors.Is(err, client.ErrBadRequest))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_DeleteBusinessAccountGift_Forbidden exercises the 403 path (bot blocked by user,
+// removed from chat, etc.). The library must surface the ErrForbidden
+// sentinel.
+func Test_DeleteBusinessAccountGift_Forbidden(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &DeleteBusinessAccountGiftParams{
+		BusinessConnectionID: "test_value",
+		OwnedGiftID:          "test_value",
+	}
+	_, err := DeleteBusinessAccountGift(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 403, ae.Code)
+	require.True(t, errors.Is(err, client.ErrForbidden))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_DeleteBusinessAccountGift_ServerError exercises the 5xx path. The library must
+// classify these as retryable so RetryDoer / user retry logic kicks in.
+func Test_DeleteBusinessAccountGift_ServerError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":500,"description":"Internal server error"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &DeleteBusinessAccountGiftParams{
+		BusinessConnectionID: "test_value",
+		OwnedGiftID:          "test_value",
+	}
+	_, err := DeleteBusinessAccountGift(context.Background(), bot, params)
 	require.Error(t, err)
 	var ae *client.APIError
 	require.ErrorAs(t, err, &ae)
@@ -19669,6 +20530,273 @@ func Test_EditMessageChecklist_ServerError(t *testing.T) {
 		Checklist:            InputChecklist{},
 	}
 	_, err := EditMessageChecklist(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 500, ae.Code)
+	require.True(t, ae.IsRetryable(), "5xx must be retryable")
+}
+
+func Test_EditMessageWidgetData_Success(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.MatchedBy(func(r *http.Request) bool {
+		return strings.HasSuffix(r.URL.Path, "/editMessageWidgetData")
+	})).Return(genTestResp(200, `{"ok":true,"result":true}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &EditMessageWidgetDataParams{}
+	_, err := EditMessageWidgetData(context.Background(), bot, params)
+	require.NoError(t, err)
+}
+
+func Test_EditMessageWidgetData_APIError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":429,"description":"Too Many Requests","parameters":{"retry_after":1}}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &EditMessageWidgetDataParams{}
+	_, err := EditMessageWidgetData(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 429, ae.Code)
+	require.True(t, ae.IsRetryable())
+}
+
+func Test_EditMessageWidgetData_NetworkError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, errors.New("dial tcp: timeout"))
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &EditMessageWidgetDataParams{}
+	_, err := EditMessageWidgetData(context.Background(), bot, params)
+	require.Error(t, err)
+	var ne *client.NetworkError
+	require.ErrorAs(t, err, &ne)
+}
+
+func Test_EditMessageWidgetData_ParseError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(genTestResp(200, `not json`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &EditMessageWidgetDataParams{}
+	_, err := EditMessageWidgetData(context.Background(), bot, params)
+	require.Error(t, err)
+	var pe *client.ParseError
+	require.ErrorAs(t, err, &pe)
+}
+
+func Test_EditMessageWidgetData_ContextCanceled(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, context.Canceled).Maybe()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &EditMessageWidgetDataParams{}
+	_, err := EditMessageWidgetData(ctx, bot, params)
+	require.Error(t, err)
+	require.ErrorIs(t, err, context.Canceled)
+}
+
+// Test_EditMessageWidgetData_MissingRequiredFields exercises Telegram's server-side
+// validation: when a required field is omitted, Telegram returns 400 with
+// a description like "Bad Request: <field> is empty". The library must
+// surface this as *APIError with the ErrBadRequest sentinel.
+func Test_EditMessageWidgetData_MissingRequiredFields(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":400,"description":"Bad Request: chat_id is empty"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	// Send a Params with all required fields zeroed — simulates a caller
+	// that forgot to populate them. The bot library marshals as-is and
+	// surfaces Telegram's 400 reply.
+	_, err := EditMessageWidgetData(context.Background(), bot, &EditMessageWidgetDataParams{})
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 400, ae.Code)
+	require.True(t, errors.Is(err, client.ErrBadRequest))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_EditMessageWidgetData_Forbidden exercises the 403 path (bot blocked by user,
+// removed from chat, etc.). The library must surface the ErrForbidden
+// sentinel.
+func Test_EditMessageWidgetData_Forbidden(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &EditMessageWidgetDataParams{}
+	_, err := EditMessageWidgetData(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 403, ae.Code)
+	require.True(t, errors.Is(err, client.ErrForbidden))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_EditMessageWidgetData_ServerError exercises the 5xx path. The library must
+// classify these as retryable so RetryDoer / user retry logic kicks in.
+func Test_EditMessageWidgetData_ServerError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":500,"description":"Internal server error"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &EditMessageWidgetDataParams{}
+	_, err := EditMessageWidgetData(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 500, ae.Code)
+	require.True(t, ae.IsRetryable(), "5xx must be retryable")
+}
+
+func Test_EditSharedWidgetData_Success(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.MatchedBy(func(r *http.Request) bool {
+		return strings.HasSuffix(r.URL.Path, "/editSharedWidgetData")
+	})).Return(genTestResp(200, `{"ok":true,"result":true}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &EditSharedWidgetDataParams{
+		WidgetID:   "test_value",
+		PublicData: "test_value",
+	}
+	_, err := EditSharedWidgetData(context.Background(), bot, params)
+	require.NoError(t, err)
+}
+
+func Test_EditSharedWidgetData_APIError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":429,"description":"Too Many Requests","parameters":{"retry_after":1}}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &EditSharedWidgetDataParams{
+		WidgetID:   "test_value",
+		PublicData: "test_value",
+	}
+	_, err := EditSharedWidgetData(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 429, ae.Code)
+	require.True(t, ae.IsRetryable())
+}
+
+func Test_EditSharedWidgetData_NetworkError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, errors.New("dial tcp: timeout"))
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &EditSharedWidgetDataParams{
+		WidgetID:   "test_value",
+		PublicData: "test_value",
+	}
+	_, err := EditSharedWidgetData(context.Background(), bot, params)
+	require.Error(t, err)
+	var ne *client.NetworkError
+	require.ErrorAs(t, err, &ne)
+}
+
+func Test_EditSharedWidgetData_ParseError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(genTestResp(200, `not json`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &EditSharedWidgetDataParams{
+		WidgetID:   "test_value",
+		PublicData: "test_value",
+	}
+	_, err := EditSharedWidgetData(context.Background(), bot, params)
+	require.Error(t, err)
+	var pe *client.ParseError
+	require.ErrorAs(t, err, &pe)
+}
+
+func Test_EditSharedWidgetData_ContextCanceled(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(nil, context.Canceled).Maybe()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &EditSharedWidgetDataParams{
+		WidgetID:   "test_value",
+		PublicData: "test_value",
+	}
+	_, err := EditSharedWidgetData(ctx, bot, params)
+	require.Error(t, err)
+	require.ErrorIs(t, err, context.Canceled)
+}
+
+// Test_EditSharedWidgetData_MissingRequiredFields exercises Telegram's server-side
+// validation: when a required field is omitted, Telegram returns 400 with
+// a description like "Bad Request: <field> is empty". The library must
+// surface this as *APIError with the ErrBadRequest sentinel.
+func Test_EditSharedWidgetData_MissingRequiredFields(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":400,"description":"Bad Request: chat_id is empty"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	// Send a Params with all required fields zeroed — simulates a caller
+	// that forgot to populate them. The bot library marshals as-is and
+	// surfaces Telegram's 400 reply.
+	_, err := EditSharedWidgetData(context.Background(), bot, &EditSharedWidgetDataParams{})
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 400, ae.Code)
+	require.True(t, errors.Is(err, client.ErrBadRequest))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_EditSharedWidgetData_Forbidden exercises the 403 path (bot blocked by user,
+// removed from chat, etc.). The library must surface the ErrForbidden
+// sentinel.
+func Test_EditSharedWidgetData_Forbidden(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":403,"description":"Forbidden: bot was blocked by the user"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &EditSharedWidgetDataParams{
+		WidgetID:   "test_value",
+		PublicData: "test_value",
+	}
+	_, err := EditSharedWidgetData(context.Background(), bot, params)
+	require.Error(t, err)
+	var ae *client.APIError
+	require.ErrorAs(t, err, &ae)
+	require.Equal(t, 403, ae.Code)
+	require.True(t, errors.Is(err, client.ErrForbidden))
+	require.False(t, ae.IsRetryable())
+}
+
+// Test_EditSharedWidgetData_ServerError exercises the 5xx path. The library must
+// classify these as retryable so RetryDoer / user retry logic kicks in.
+func Test_EditSharedWidgetData_ServerError(t *testing.T) {
+	m := &genTestMockDoer{}
+	m.On("Do", mock.Anything).Return(
+		genTestResp(200, `{"ok":false,"error_code":500,"description":"Internal server error"}`), nil)
+
+	bot := client.New("test:token", client.WithHTTPClient(m))
+	params := &EditSharedWidgetDataParams{
+		WidgetID:   "test_value",
+		PublicData: "test_value",
+	}
+	_, err := EditSharedWidgetData(context.Background(), bot, params)
 	require.Error(t, err)
 	var ae *client.APIError
 	require.ErrorAs(t, err, &ae)
@@ -21570,7 +22698,6 @@ func Test_SendSticker_Success(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendStickerParams{
-		ChatID:  ChatIDFromInt(123),
 		Sticker: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendSticker(context.Background(), bot, params)
@@ -21584,7 +22711,6 @@ func Test_SendSticker_APIError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendStickerParams{
-		ChatID:  ChatIDFromInt(123),
 		Sticker: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendSticker(context.Background(), bot, params)
@@ -21601,7 +22727,6 @@ func Test_SendSticker_NetworkError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendStickerParams{
-		ChatID:  ChatIDFromInt(123),
 		Sticker: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendSticker(context.Background(), bot, params)
@@ -21616,7 +22741,6 @@ func Test_SendSticker_ParseError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendStickerParams{
-		ChatID:  ChatIDFromInt(123),
 		Sticker: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendSticker(context.Background(), bot, params)
@@ -21634,7 +22758,6 @@ func Test_SendSticker_ContextCanceled(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendStickerParams{
-		ChatID:  ChatIDFromInt(123),
 		Sticker: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendSticker(ctx, bot, params)
@@ -21674,7 +22797,6 @@ func Test_SendSticker_Forbidden(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendStickerParams{
-		ChatID:  ChatIDFromInt(123),
 		Sticker: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendSticker(context.Background(), bot, params)
@@ -21695,7 +22817,6 @@ func Test_SendSticker_ServerError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendStickerParams{
-		ChatID:  ChatIDFromInt(123),
 		Sticker: &InputFile{PathOrID: "file_id_test"},
 	}
 	_, err := SendSticker(context.Background(), bot, params)
@@ -23874,7 +24995,6 @@ func Test_SendRichMessage_Success(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendRichMessageParams{
-		ChatID:      ChatIDFromInt(123),
 		RichMessage: InputRichMessage{},
 	}
 	_, err := SendRichMessage(context.Background(), bot, params)
@@ -23888,7 +25008,6 @@ func Test_SendRichMessage_APIError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendRichMessageParams{
-		ChatID:      ChatIDFromInt(123),
 		RichMessage: InputRichMessage{},
 	}
 	_, err := SendRichMessage(context.Background(), bot, params)
@@ -23905,7 +25024,6 @@ func Test_SendRichMessage_NetworkError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendRichMessageParams{
-		ChatID:      ChatIDFromInt(123),
 		RichMessage: InputRichMessage{},
 	}
 	_, err := SendRichMessage(context.Background(), bot, params)
@@ -23920,7 +25038,6 @@ func Test_SendRichMessage_ParseError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendRichMessageParams{
-		ChatID:      ChatIDFromInt(123),
 		RichMessage: InputRichMessage{},
 	}
 	_, err := SendRichMessage(context.Background(), bot, params)
@@ -23938,7 +25055,6 @@ func Test_SendRichMessage_ContextCanceled(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendRichMessageParams{
-		ChatID:      ChatIDFromInt(123),
 		RichMessage: InputRichMessage{},
 	}
 	_, err := SendRichMessage(ctx, bot, params)
@@ -23978,7 +25094,6 @@ func Test_SendRichMessage_Forbidden(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendRichMessageParams{
-		ChatID:      ChatIDFromInt(123),
 		RichMessage: InputRichMessage{},
 	}
 	_, err := SendRichMessage(context.Background(), bot, params)
@@ -23999,7 +25114,6 @@ func Test_SendRichMessage_ServerError(t *testing.T) {
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	params := &SendRichMessageParams{
-		ChatID:      ChatIDFromInt(123),
 		RichMessage: InputRichMessage{},
 	}
 	_, err := SendRichMessage(context.Background(), bot, params)

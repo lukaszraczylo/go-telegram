@@ -87,7 +87,7 @@ func main() {
 			log.Printf("payment success: charge_id=%s payload=%q amount=%d %s",
 				sp.TelegramPaymentChargeID, sp.InvoicePayload, sp.TotalAmount, sp.Currency)
 			_, err := api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-				ChatID: api.ChatIDFromInt(m.Chat.ID),
+				ChatID: api.Ptr(api.ChatIDFromInt(m.Chat.ID)),
 				Text:   "Payment received! Your widget is on its way.",
 			})
 			return err
