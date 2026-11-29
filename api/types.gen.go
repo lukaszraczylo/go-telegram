@@ -20,7 +20,7 @@ var _ = bytes.TrimLeft // keep import for shape-dispatching UnmarshalXxx helpers
 
 // This object represents an incoming update.At most one of the optional fields can be present in any given update.
 type Update struct {
-	// The update's unique identifier. Update identifiers start from a certain positive number and increase sequentially. This identifier becomes especially handy if you're using webhooks, since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then identifier of the next update will be chosen randomly instead of sequentially.
+	// The update's unique identifier. Update identifiers start from a certain positive number and increase sequentially. This identifier becomes especially handy if you're using webhooks, since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then the identifier of the next update will be chosen randomly instead of sequentially.
 	UpdateID int64 `json:"update_id"`
 	// Optional. New incoming message of any kind - text, photo, sticker, etc.
 	Message *Message `json:"message,omitempty"`
@@ -42,21 +42,25 @@ type Update struct {
 	GuestMessage *Message `json:"guest_message,omitempty"`
 	// Optional. A reaction to a message was changed by a user. The bot must be an administrator in the chat and must explicitly specify "message_reaction" in the list of allowed_updates to receive these updates. The update isn't received for reactions set by bots.
 	MessageReaction *MessageReactionUpdated `json:"message_reaction,omitempty"`
-	// Optional. Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify "message_reaction_count" in the list of allowed_updates to receive these updates. The updates are grouped and can be sent with delay up to a few minutes.
+	// Optional. Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify "message_reaction_count" in the list of allowed_updates to receive these updates. The updates are grouped and can be sent with a delay of up to a few minutes.
 	MessageReactionCount *MessageReactionCountUpdated `json:"message_reaction_count,omitempty"`
 	// Optional. New incoming inline query
 	InlineQuery *InlineQuery `json:"inline_query,omitempty"`
-	// Optional. The result of an inline query that was chosen by a user and sent to their chat partner. Please see our documentation on the feedback collecting for details on how to enable these updates for your bot.
+	// Optional. The result of an inline query that was chosen by a user and sent to their chat partner. Please see our documentation on the feedback collecting for details on how to enable these updates for your bot. The updates can also be enabled using the parameter inline_feedback_share_denominator of the method setMySettings.
 	ChosenInlineResult *ChosenInlineResult `json:"chosen_inline_result,omitempty"`
 	// Optional. New incoming callback query
 	CallbackQuery *CallbackQuery `json:"callback_query,omitempty"`
+	// Optional. New incoming query from a widget in a message sent by the bot or via the bot
+	WidgetQuery *WidgetQuery `json:"widget_query,omitempty"`
+	// Optional. New incoming query from a forwarded message with a shared widget
+	SharedWidgetQuery *SharedWidgetQuery `json:"shared_widget_query,omitempty"`
 	// Optional. New incoming shipping query. Only for invoices with flexible price.
 	ShippingQuery *ShippingQuery `json:"shipping_query,omitempty"`
 	// Optional. New incoming pre-checkout query. Contains full information about checkout.
 	PreCheckoutQuery *PreCheckoutQuery `json:"pre_checkout_query,omitempty"`
 	// Optional. A user purchased paid media with a non-empty payload sent by the bot in a non-channel chat
 	PurchasedPaidMedia *PaidMediaPurchased `json:"purchased_paid_media,omitempty"`
-	// Optional. New poll state. Bots receive only updates about manually stopped polls and polls, which are sent by the bot.
+	// Optional. New poll state. Bots receive only updates about manually stopped polls and polls which are sent by the bot.
 	Poll *Poll `json:"poll,omitempty"`
 	// Optional. A user changed their answer in a non-anonymous poll. Bots receive new votes only in polls that were sent by the bot itself.
 	PollAnswer *PollAnswer `json:"poll_answer,omitempty"`
@@ -70,7 +74,7 @@ type Update struct {
 	ChatBoost *ChatBoostUpdated `json:"chat_boost,omitempty"`
 	// Optional. A boost was removed from a chat. The bot must be an administrator in the chat to receive these updates.
 	RemovedChatBoost *ChatBoostRemoved `json:"removed_chat_boost,omitempty"`
-	// Optional. A new bot was created to be managed by the bot, or token or owner of a managed bot was changed
+	// Optional. A new bot was created to be managed by the bot, or the token or owner of a managed bot was changed
 	ManagedBot *ManagedBotUpdated `json:"managed_bot,omitempty"`
 	// Optional. User payment subscription has changed
 	Subscription *BotSubscriptionUpdated `json:"subscription,omitempty"`
@@ -100,9 +104,49 @@ type WebhookInfo struct {
 	AllowedUpdates []UpdateType `json:"allowed_updates,omitempty"`
 }
 
+// This object contains full information about the bot itself.
+type BotFullInfo struct {
+	// Unique identifier for this bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
+	ID int64 `json:"id"`
+	// Always True
+	IsBot bool `json:"is_bot"`
+	// Bot's first name
+	FirstName string `json:"first_name"`
+	// Optional. Bot's username
+	Username string `json:"username,omitempty"`
+	// Optional. If non-empty, the list of all active usernames of the bot
+	ActiveUsernames []string `json:"active_usernames,omitempty"`
+	// True, if the bot can be added to groups
+	CanJoinGroups bool `json:"can_join_groups"`
+	// True, if privacy mode is disabled for the bot
+	CanReadAllGroupMessages bool `json:"can_read_all_group_messages"`
+	// True, if the bot supports guest queries from chats it is not a member of
+	SupportsGuestQueries bool `json:"supports_guest_queries"`
+	// True, if the bot supports inline queries
+	SupportsInlineQueries bool `json:"supports_inline_queries"`
+	// Optional. Placeholder for inline queries, which is shown in the input field after the bot's username; omitted if the default placeholder is used
+	InlineQueryPlaceholder string `json:"inline_query_placeholder,omitempty"`
+	// True, if the bot requests the location of the user with every inline query
+	NeedsInlineQueryLocation bool `json:"needs_inline_query_location"`
+	// True, if the bot can be connected to a user account to manage it
+	CanConnectToBusiness bool `json:"can_connect_to_business"`
+	// True, if the bot has a main Web App
+	HasMainWebApp bool `json:"has_main_web_app"`
+	// True, if the bot has forum topic mode enabled in private chats
+	HasTopicsEnabled bool `json:"has_topics_enabled"`
+	// True, if the bot allows users to create and delete topics in private chats
+	AllowsUsersToCreateTopics bool `json:"allows_users_to_create_topics"`
+	// True, if topics in private chats with the bot are shown in a sidebar
+	HasTopicSidebar bool `json:"has_topic_sidebar"`
+	// True, if other bots can be created to be controlled by the bot
+	CanManageBots bool `json:"can_manage_bots"`
+	// True, if the bot supports join request queries and can be assigned to process them
+	SupportsJoinRequestQueries bool `json:"supports_join_request_queries"`
+}
+
 // This object represents a Telegram user or bot.
 type User struct {
-	// Unique identifier for this user or bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+	// Unique identifier for this user or bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
 	ID int64 `json:"id"`
 	// True, if this user is a bot
 	IsBot bool `json:"is_bot"`
@@ -118,31 +162,11 @@ type User struct {
 	IsPremium *bool `json:"is_premium,omitempty"`
 	// Optional. True, if this user added the bot to the attachment menu
 	AddedToAttachmentMenu *bool `json:"added_to_attachment_menu,omitempty"`
-	// Optional. True, if the bot can be invited to groups. Returned only in getMe.
-	CanJoinGroups *bool `json:"can_join_groups,omitempty"`
-	// Optional. True, if privacy mode is disabled for the bot. Returned only in getMe.
-	CanReadAllGroupMessages *bool `json:"can_read_all_group_messages,omitempty"`
-	// Optional. True, if the bot supports guest queries from chats it is not a member of. Returned only in getMe.
-	SupportsGuestQueries *bool `json:"supports_guest_queries,omitempty"`
-	// Optional. True, if the bot supports inline queries. Returned only in getMe.
-	SupportsInlineQueries *bool `json:"supports_inline_queries,omitempty"`
-	// Optional. True, if the bot can be connected to a user account to manage it. Returned only in getMe.
-	CanConnectToBusiness *bool `json:"can_connect_to_business,omitempty"`
-	// Optional. True, if the bot has a main Web App. Returned only in getMe.
-	HasMainWebApp *bool `json:"has_main_web_app,omitempty"`
-	// Optional. True, if the bot has forum topic mode enabled in private chats. Returned only in getMe.
-	HasTopicsEnabled *bool `json:"has_topics_enabled,omitempty"`
-	// Optional. True, if the bot allows users to create and delete topics in private chats. Returned only in getMe.
-	AllowsUsersToCreateTopics *bool `json:"allows_users_to_create_topics,omitempty"`
-	// Optional. True, if other bots can be created to be controlled by the bot. Returned only in getMe.
-	CanManageBots *bool `json:"can_manage_bots,omitempty"`
-	// Optional. True, if the bot supports join request queries and can be assigned to process them. Returned only in getMe.
-	SupportsJoinRequestQueries *bool `json:"supports_join_request_queries,omitempty"`
 }
 
 // This object represents a chat.
 type Chat struct {
-	// Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+	// Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
 	ID int64 `json:"id"`
 	// Type of the chat, can be either “private”, “group”, “supergroup” or “channel”
 	Type ChatType `json:"type"`
@@ -162,7 +186,7 @@ type Chat struct {
 
 // This object contains full information about a chat.
 type ChatFullInfo struct {
-	// Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+	// Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
 	ID int64 `json:"id"`
 	// Type of the chat, can be either “private”, “group”, “supergroup” or “channel”
 	Type ChatType `json:"type"`
@@ -212,7 +236,7 @@ type ChatFullInfo struct {
 	EmojiStatusExpirationDate *int64 `json:"emoji_status_expiration_date,omitempty"`
 	// Optional. Bio of the other party in a private chat
 	Bio string `json:"bio,omitempty"`
-	// Optional. True, if privacy settings of the other party in the private chat allows to use tg://user?id=<user_id> links only in chats with the user
+	// Optional. True, if the privacy settings of the other party in the private chat allow using tg://user?id=<user_id> links only in chats with the user
 	HasPrivateForwards *bool `json:"has_private_forwards,omitempty"`
 	// Optional. True, if the privacy settings of the other party restrict sending voice and video note messages in the private chat
 	HasRestrictedVoiceAndVideoMessages *bool `json:"has_restricted_voice_and_video_messages,omitempty"`
@@ -252,7 +276,7 @@ type ChatFullInfo struct {
 	CanSetStickerSet *bool `json:"can_set_sticker_set,omitempty"`
 	// Optional. For supergroups, the name of the group's custom emoji sticker set. Custom emoji from this set can be used by all users and bots in the group.
 	CustomEmojiStickerSetName string `json:"custom_emoji_sticker_set_name,omitempty"`
-	// Optional. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64 bit integer or double-precision float type are safe for storing this identifier.
+	// Optional. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
 	LinkedChatID *int64 `json:"linked_chat_id,omitempty"`
 	// Optional. For supergroups, the location to which the supergroup is connected
 	Location *ChatLocation `json:"location,omitempty"`
@@ -268,14 +292,19 @@ type ChatFullInfo struct {
 	GuardBot *User `json:"guard_bot,omitempty"`
 	// Optional. The Community to which the chat belongs
 	Community *Community `json:"community,omitempty"`
+	// Optional. For private chats, the TON wallet card of the user, which is shown on their profile page
+	TonWalletCard *TonWalletCard `json:"ton_wallet_card,omitempty"`
+	// Optional. For private chats, supergroups and channels, the theme of the screen for sharing a link to the user or the chat; omitted if the default theme is used
+	ShareTheme ChatShareTheme `json:"share_theme,omitempty"`
 }
 
 // UnmarshalJSON decodes ChatFullInfo by dispatching union-typed fields
-// (AvailableReactions) through their concrete UnmarshalXxx helpers.
+// (AvailableReactions, ShareTheme) through their concrete UnmarshalXxx helpers.
 func (m *ChatFullInfo) UnmarshalJSON(data []byte) error {
 	type Alias ChatFullInfo
 	aux := &struct {
 		AvailableReactions json.RawMessage `json:"available_reactions,omitempty"`
+		ShareTheme         json.RawMessage `json:"share_theme,omitempty"`
 		*Alias
 	}{Alias: (*Alias)(m)}
 	if err := json.Unmarshal(data, aux); err != nil {
@@ -296,6 +325,15 @@ func (m *ChatFullInfo) UnmarshalJSON(data []byte) error {
 			decoded = append(decoded, v)
 		}
 		m.AvailableReactions = decoded
+
+	}
+
+	if len(aux.ShareTheme) > 0 && string(aux.ShareTheme) != "null" {
+		v, err := UnmarshalChatShareTheme(aux.ShareTheme)
+		if err != nil {
+			return fmt.Errorf("decoding share_theme: %w", err)
+		}
+		m.ShareTheme = v
 
 	}
 
@@ -404,11 +442,13 @@ type Message struct {
 	VideoNote *VideoNote `json:"video_note,omitempty"`
 	// Optional. Message is a voice message, information about the file
 	Voice *Voice `json:"voice,omitempty"`
-	// Optional. Caption for the animation, audio, document, paid media, photo, video or voice
+	// Optional. Message is an HTML widget, information about the widget
+	Widget *Widget `json:"widget,omitempty"`
+	// Optional. Caption for the animation, audio, document, live photo, paid media, photo, video, voice, or widget
 	Caption string `json:"caption,omitempty"`
 	// Optional. For messages with a caption, special entities like usernames, URLs, bot commands, etc. that appear in the caption
 	CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
-	// Optional. True, if the caption must be shown above the message media
+	// Optional. True, if the caption must be shown above the message media or the widget
 	ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
 	// Optional. True, if the message media is covered by a spoiler animation
 	HasMediaSpoiler *bool `json:"has_media_spoiler,omitempty"`
@@ -436,21 +476,21 @@ type Message struct {
 	ChatOwnerChanged *ChatOwnerChanged `json:"chat_owner_changed,omitempty"`
 	// Optional. A chat title was changed to this value
 	NewChatTitle string `json:"new_chat_title,omitempty"`
-	// Optional. A chat photo was change to this value
+	// Optional. A chat photo was changed to this value
 	NewChatPhoto []PhotoSize `json:"new_chat_photo,omitempty"`
 	// Optional. Service message: the chat photo was deleted
 	DeleteChatPhoto *bool `json:"delete_chat_photo,omitempty"`
 	// Optional. Service message: the group has been created
 	GroupChatCreated *bool `json:"group_chat_created,omitempty"`
-	// Optional. Service message: the supergroup has been created. This field can't be received in a message coming through updates, because bot can't be a member of a supergroup when it is created. It can only be found in reply_to_message if someone replies to a very first message in a directly created supergroup.
+	// Optional. Service message: the supergroup has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a supergroup when it is created. It can only be found in reply_to_message if someone replies to the very first message in a directly created supergroup.
 	SupergroupChatCreated *bool `json:"supergroup_chat_created,omitempty"`
-	// Optional. Service message: the channel has been created. This field can't be received in a message coming through updates, because bot can't be a member of a channel when it is created. It can only be found in reply_to_message if someone replies to a very first message in a channel.
+	// Optional. Service message: the channel has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a channel when it is created. It can only be found in reply_to_message if someone replies to the very first message in a channel.
 	ChannelChatCreated *bool `json:"channel_chat_created,omitempty"`
 	// Optional. Service message: auto-delete timer settings changed in the chat
 	MessageAutoDeleteTimerChanged *MessageAutoDeleteTimerChanged `json:"message_auto_delete_timer_changed,omitempty"`
-	// Optional. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+	// Optional. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
 	MigrateToChatID *int64 `json:"migrate_to_chat_id,omitempty"`
-	// Optional. The supergroup has been migrated from a group with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+	// Optional. The supergroup has been migrated from a group with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
 	MigrateFromChatID *int64 `json:"migrate_from_chat_id,omitempty"`
 	// Optional. Specified message was pinned. Note that the Message object in this field will not contain further reply_to_message fields even if it itself is a reply.
 	PinnedMessage MaybeInaccessibleMessage `json:"pinned_message,omitempty"`
@@ -472,7 +512,7 @@ type Message struct {
 	GiftUpgradeSent *GiftInfo `json:"gift_upgrade_sent,omitempty"`
 	// Optional. The domain name of the website on which the user has logged in. More about Telegram Login »
 	ConnectedWebsite string `json:"connected_website,omitempty"`
-	// Optional. Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess
+	// Optional. Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess, or the user was invited to the private chat with the bot by the owner of the bot
 	WriteAccessAllowed *WriteAccessAllowed `json:"write_access_allowed,omitempty"`
 	// Optional. Telegram Passport data
 	PassportData *PassportData `json:"passport_data,omitempty"`
@@ -518,6 +558,8 @@ type Message struct {
 	ManagedBotCreated *ManagedBotCreated `json:"managed_bot_created,omitempty"`
 	// Optional. Service message: the price for paid messages has changed in the chat
 	PaidMessagePriceChanged *PaidMessagePriceChanged `json:"paid_message_price_changed,omitempty"`
+	// Optional. Service message: the sender of the message used a link of the other user, which allows sending messages to the user without paying Telegram Stars
+	PaidMessagesWaived *PaidMessagesWaived `json:"paid_messages_waived,omitempty"`
 	// Optional. Service message: answer option was added to a poll
 	PollOptionAdded *PollOptionAdded `json:"poll_option_added,omitempty"`
 	// Optional. Service message: answer option was deleted from a poll
@@ -532,6 +574,8 @@ type Message struct {
 	SuggestedPostPaid *SuggestedPostPaid `json:"suggested_post_paid,omitempty"`
 	// Optional. Service message: payment for a suggested post was refunded
 	SuggestedPostRefunded *SuggestedPostRefunded `json:"suggested_post_refunded,omitempty"`
+	// Optional. Service message: a transfer with a TON wallet
+	TonWalletTransfer *TonWalletTransfer `json:"ton_wallet_transfer,omitempty"`
 	// Optional. Service message: video chat scheduled
 	VideoChatScheduled *VideoChatScheduled `json:"video_chat_scheduled,omitempty"`
 	// Optional. Service message: video chat started
@@ -582,7 +626,7 @@ func (m *Message) UnmarshalJSON(data []byte) error {
 
 // This object represents a unique message identifier.
 type MessageId struct {
-	// Unique message identifier. In specific instances (e.g., message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent.
+	// Unique message identifier. In specific instances (e.g., a message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent.
 	MessageID int64 `json:"message_id"`
 }
 
@@ -637,13 +681,13 @@ func UnmarshalMaybeInaccessibleMessage(data []byte) (MaybeInaccessibleMessage, e
 
 // This object represents one special entity in a text message. For example, hashtags, usernames, URLs, etc.
 type MessageEntity struct {
-	// Type of the entity. Currently, can be “mention” (@username), “hashtag” (#hashtag or #hashtag@chatusername), “cashtag” ($USD or $USD@chatusername), “bot_command” (/start@jobs_bot), “url” (https://telegram.org), “email” (do-not-reply@telegram.org), “phone_number” (+1-212-555-0123), “bold” (bold text), “italic” (italic text), “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler” (spoiler message), “blockquote” (block quotation), “expandable_blockquote” (collapsed-by-default block quotation), “code” (monowidth string), “pre” (monowidth block), “text_link” (for clickable text URLs), “text_mention” (for users without usernames), “custom_emoji” (for inline custom emoji stickers), or “date_time” (for formatted date and time).
+	// Type of the entity. Currently, can be “mention” (@username), “hashtag” (#hashtag or #hashtag@chatusername), “cashtag” ($USD or $USD@chatusername), “bot_command” (/start@jobs_bot), “url” (https://telegram.org), “email” (do-not-reply@telegram.org), “phone_number” (+1-212-555-0123), “bank_card_number” (bank card number), “ton_address” (address in the TON blockchain), “bold” (bold text), “italic” (italic text), “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler” (spoiler message), “blockquote” (block quotation), “expandable_blockquote” (collapsed-by-default block quotation), “code” (monowidth string), “pre” (monowidth block), “text_link” (for clickable text URLs), “text_mention” (for users without usernames), “custom_emoji” (for inline custom emoji stickers), or “date_time” (for formatted date and time).
 	Type MessageEntityType `json:"type"`
 	// Offset in UTF-16 code units to the start of the entity
 	Offset int64 `json:"offset"`
 	// Length of the entity in UTF-16 code units
 	Length int64 `json:"length"`
-	// Optional. For “text_link” only, URL that will be opened after user taps on the text
+	// Optional. For “text_link” only, URL that will be opened after the user taps on the text
 	URL string `json:"url,omitempty"`
 	// Optional. For “text_mention” only, the mentioned user
 	User *User `json:"user,omitempty"`
@@ -659,14 +703,48 @@ type MessageEntity struct {
 
 // This object contains information about the quoted part of a message that is replied to by the given message.
 type TextQuote struct {
-	// Text of the quoted part of a message that is replied to by the given message
+	// Text of the quoted part of a message that is replied to by the given message; may be empty if the quote was chosen from a rich message
 	Text string `json:"text"`
 	// Optional. Special entities that appear in the quote. Currently, only bold, italic, underline, strikethrough, spoiler, custom_emoji, and date_time entities are kept in quotes.
 	Entities []MessageEntity `json:"entities,omitempty"`
-	// Approximate quote position in the original message in UTF-16 code units as specified by the sender
+	// Optional. Rich text of the quote if it was chosen from a rich message. May contain only plain text, RichTextBold, RichTextItalic, RichTextUnderline, RichTextStrikethrough, RichTextSpoiler, RichTextSubscript, RichTextSuperscript, RichTextDateTime, RichTextCustomEmoji, RichTextMathematicalExpression, and arrays of them.
+	RichTexts []RichText `json:"rich_texts,omitempty"`
+	// Approximate quote position in the original message in UTF-16 code units as specified by the sender. For quotes from rich messages, it is the position in the text formed by joining plain texts of all quotable texts of the message, separated by line feeds.
 	Position int64 `json:"position"`
 	// Optional. True, if the quote was chosen manually by the message sender. Otherwise, the quote was added automatically by the server.
 	IsManual *bool `json:"is_manual,omitempty"`
+}
+
+// UnmarshalJSON decodes TextQuote by dispatching union-typed fields
+// (RichTexts) through their concrete UnmarshalXxx helpers.
+func (m *TextQuote) UnmarshalJSON(data []byte) error {
+	type Alias TextQuote
+	aux := &struct {
+		RichTexts json.RawMessage `json:"rich_texts,omitempty"`
+		*Alias
+	}{Alias: (*Alias)(m)}
+	if err := json.Unmarshal(data, aux); err != nil {
+		return err
+	}
+
+	if len(aux.RichTexts) > 0 && string(aux.RichTexts) != "null" {
+		var raws []json.RawMessage
+		if err := json.Unmarshal(aux.RichTexts, &raws); err != nil {
+			return fmt.Errorf("decoding rich_texts: %w", err)
+		}
+		decoded := make([]RichText, 0, len(raws))
+		for i, r := range raws {
+			v, err := UnmarshalRichText(r)
+			if err != nil {
+				return fmt.Errorf("decoding rich_texts[%d]: %w", i, err)
+			}
+			decoded = append(decoded, v)
+		}
+		m.RichTexts = decoded
+
+	}
+
+	return nil
 }
 
 // This object contains information about a message that is being replied to, which may come from another chat or forum topic.
@@ -701,6 +779,8 @@ type ExternalReplyInfo struct {
 	VideoNote *VideoNote `json:"video_note,omitempty"`
 	// Optional. Message is a voice message, information about the file
 	Voice *Voice `json:"voice,omitempty"`
+	// Optional. Message is an HTML widget, information about the widget
+	Widget *Widget `json:"widget,omitempty"`
 	// Optional. True, if the message media is covered by a spoiler animation
 	HasMediaSpoiler *bool `json:"has_media_spoiler,omitempty"`
 	// Optional. Message is a checklist
@@ -753,7 +833,7 @@ func (m *ExternalReplyInfo) UnmarshalJSON(data []byte) error {
 type ReplyParameters struct {
 	// Optional. Identifier of the message that will be replied to in the current chat, or in the chat chat_id if it is specified. Required if ephemeral_message_id isn't specified.
 	MessageID *int64 `json:"message_id,omitempty"`
-	// Optional. If the message to be replied to is from a different chat, unique identifier for the chat or username of the bot, supergroup or channel in the format @username. Not supported for messages sent on behalf of a business account, messages from channel direct messages chats and ephemeral messages.
+	// Optional. If the message to be replied to is from a different chat, unique identifier for the chat or username of the bot, supergroup, or channel in the format @username. Not supported for messages sent on behalf of a business account, messages from channel direct messages chats and ephemeral messages.
 	ChatID *ChatID `json:"chat_id,omitempty"`
 	// Optional. Identifier of the incoming ephemeral message that will be replied to in the current chat. A reply to an ephemeral message must itself be an ephemeral message. An ephemeral message may only be replied to within 15 seconds of being sent. Required if message_id isn't specified.
 	EphemeralMessageID *int64 `json:"ephemeral_message_id,omitempty"`
@@ -765,7 +845,9 @@ type ReplyParameters struct {
 	QuoteParseMode ParseMode `json:"quote_parse_mode,omitempty"`
 	// Optional. A JSON-serialized list of special entities that appear in the quote. It can be specified instead of quote_parse_mode.
 	QuoteEntities []MessageEntity `json:"quote_entities,omitempty"`
-	// Optional. Position of the quote in the original message in UTF-16 code units
+	// Optional. A JSON-serialized list of quoted parts of the rich message to be replied to. Must contain one element for each quoted text of the message in the order of their appearance. Each of the following is a separate quoted text: the text of a paragraph, a heading, a preformatted block, a footer, or a mathematical expression; the text and the credit of a block quotation or a pull quotation; the summary of a details block; the caption and each cell of a table; the text and the credit of a caption of a media block, a collage, a slideshow, or a map. Texts of blocks nested in lists, block quotations, details, collages, and slideshows are separate quoted texts too. The first and the last elements can contain only a part of the corresponding text; all other elements must contain the whole text. Formatting of the quoted parts must be kept, and rich texts must be nested in the same way as in the message received from the server. Mathematical expressions must be quoted entirely. Buttons in RichBlockButtons, anchors and dividers can't be quoted. Up to 32 quoted texts with a total length of up to 1024 characters can be specified. Only plain text, RichTextBold, RichTextItalic, RichTextUnderline, RichTextStrikethrough, RichTextSpoiler, RichTextSubscript, RichTextSuperscript, RichTextDateTime, RichTextCustomEmoji, RichTextMathematicalExpression, and arrays of them are kept in the quote; other rich text types are replaced with their text. If non-empty, then quote, quote_parse_mode and quote_entities are ignored.
+	QuoteRichTexts []RichText `json:"quote_rich_texts,omitempty"`
+	// Optional. Position of the quote in the original message in UTF-16 code units. For quotes from rich messages, it is the position in the text formed by joining plain texts of all quotable texts of the message, separated by line feeds.
 	QuotePosition *int64 `json:"quote_position,omitempty"`
 	// Optional. Identifier of the specific checklist task to be replied to
 	ChecklistTaskID *int64 `json:"checklist_task_id,omitempty"`
@@ -773,10 +855,43 @@ type ReplyParameters struct {
 	PollOptionID string `json:"poll_option_id,omitempty"`
 }
 
+// UnmarshalJSON decodes ReplyParameters by dispatching union-typed fields
+// (QuoteRichTexts) through their concrete UnmarshalXxx helpers.
+func (m *ReplyParameters) UnmarshalJSON(data []byte) error {
+	type Alias ReplyParameters
+	aux := &struct {
+		QuoteRichTexts json.RawMessage `json:"quote_rich_texts,omitempty"`
+		*Alias
+	}{Alias: (*Alias)(m)}
+	if err := json.Unmarshal(data, aux); err != nil {
+		return err
+	}
+
+	if len(aux.QuoteRichTexts) > 0 && string(aux.QuoteRichTexts) != "null" {
+		var raws []json.RawMessage
+		if err := json.Unmarshal(aux.QuoteRichTexts, &raws); err != nil {
+			return fmt.Errorf("decoding quote_rich_texts: %w", err)
+		}
+		decoded := make([]RichText, 0, len(raws))
+		for i, r := range raws {
+			v, err := UnmarshalRichText(r)
+			if err != nil {
+				return fmt.Errorf("decoding quote_rich_texts[%d]: %w", i, err)
+			}
+			decoded = append(decoded, v)
+		}
+		m.QuoteRichTexts = decoded
+
+	}
+
+	return nil
+}
+
+// Describes the parameters of an ephemeral message to be sent.
 type EphemeralMessageParameters struct {
-	// Identifier of the user who will receive the message. It is not guaranteed that the user will receive the message, especially if they are offline. See here for more details.
-	ReceiverUserID int64 `json:"receiver_user_id"`
-	// Optional. Identifier of the callback query which triggered the message, if any
+	// Optional. Identifier of the user who will receive the message; required unless the message is sent as an ephemeral reply to a callback query. If omitted, then the parameter chat_id of the method is ignored. If specified together with callback_query_id, then it must be the identifier of the user who pressed the button. Must be omitted for messages sent in chats where the bot isn't a member, unless the message is a reply to an ephemeral message. It is not guaranteed that the user will receive the message, especially if they are offline. See here for more details.
+	ReceiverUserID *int64 `json:"receiver_user_id,omitempty"`
+	// Optional. Identifier of the callback query which triggered the message, if any. If specified and receiver_user_id is omitted, then the message is sent as an ephemeral reply to the callback query and will be shown only to the user who pressed the button. Ephemeral replies can't be sent to callback queries from messages in channel direct messages chats. The bot must still answer the callback query using answerCallbackQuery.
 	CallbackQueryID string `json:"callback_query_id,omitempty"`
 	// Optional. Pass True if the ephemeral message must be shown in place of the original message. Must be False for callback queries from ephemeral messages, which must be edited using regular editEphemeralMessage… methods.
 	ReplaceCallbackQueryMessage *bool `json:"replace_callback_query_message,omitempty"`
@@ -974,7 +1089,7 @@ type Animation struct {
 	FileName string `json:"file_name,omitempty"`
 	// Optional. MIME type of the file as defined by the sender
 	MimeType string `json:"mime_type,omitempty"`
-	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
 	FileSize *int64 `json:"file_size,omitempty"`
 }
 
@@ -994,7 +1109,7 @@ type Audio struct {
 	FileName string `json:"file_name,omitempty"`
 	// Optional. MIME type of the file as defined by the sender
 	MimeType string `json:"mime_type,omitempty"`
-	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
 	FileSize *int64 `json:"file_size,omitempty"`
 	// Optional. Thumbnail of the album cover to which the music file belongs
 	Thumbnail *PhotoSize `json:"thumbnail,omitempty"`
@@ -1012,7 +1127,7 @@ type Document struct {
 	FileName string `json:"file_name,omitempty"`
 	// Optional. MIME type of the file as defined by the sender
 	MimeType string `json:"mime_type,omitempty"`
-	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
 	FileSize *int64 `json:"file_size,omitempty"`
 }
 
@@ -1020,9 +1135,9 @@ type Document struct {
 type LivePhoto struct {
 	// Optional. Available sizes of the corresponding static photo
 	Photo []PhotoSize `json:"photo,omitempty"`
-	// Identifier for the video file which can be used to download or reuse the file
+	// Identifier for the video file, which can be used to download or reuse the file
 	FileID string `json:"file_id"`
-	// Unique identifier for the video file which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
+	// Unique identifier for the video file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
 	FileUniqueID string `json:"file_unique_id"`
 	// Video width as defined by the sender
 	Width int64 `json:"width"`
@@ -1032,7 +1147,7 @@ type LivePhoto struct {
 	Duration int64 `json:"duration"`
 	// Optional. MIME type of the file as defined by the sender
 	MimeType string `json:"mime_type,omitempty"`
-	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
 	FileSize *int64 `json:"file_size,omitempty"`
 }
 
@@ -1056,7 +1171,7 @@ type VideoQuality struct {
 	Height int64 `json:"height"`
 	// Codec that was used to encode the video, for example, “h264”, “h265”, or “av01”
 	Codec string `json:"codec"`
-	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
 	FileSize *int64 `json:"file_size,omitempty"`
 }
 
@@ -1084,7 +1199,7 @@ type Video struct {
 	FileName string `json:"file_name,omitempty"`
 	// Optional. MIME type of the file as defined by the sender
 	MimeType string `json:"mime_type,omitempty"`
-	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
 	FileSize *int64 `json:"file_size,omitempty"`
 }
 
@@ -1114,8 +1229,24 @@ type Voice struct {
 	Duration int64 `json:"duration"`
 	// Optional. MIME type of the file as defined by the sender
 	MimeType string `json:"mime_type,omitempty"`
-	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
 	FileSize *int64 `json:"file_size,omitempty"`
+}
+
+// This object describes an HTML widget.
+type Widget struct {
+	// Optional. Unique identifier of the shared widget, which can be used to send the widget again using the method sendSharedWidget; omitted if the widget isn't shared
+	ID string `json:"id,omitempty"`
+	// Optional. Width of the widget in logical pixels; omitted if the widget must occupy the whole width of the message bubble
+	Width *int64 `json:"width,omitempty"`
+	// Optional. Height of the widget in logical pixels; omitted if the height of the widget isn't fixed
+	Height *int64 `json:"height,omitempty"`
+	// HTML code of the widget
+	HTML string `json:"html"`
+	// Optional. Public data of the widget, which is available wherever the widget is shown. All messages with a shared widget have the same public data.
+	PublicData string `json:"public_data,omitempty"`
+	// Optional. Data of the widget, which is specific to the message
+	ChatData string `json:"chat_data,omitempty"`
 }
 
 // Describes the paid media added to a message.
@@ -1314,7 +1445,7 @@ type Contact struct {
 	FirstName string `json:"first_name"`
 	// Optional. Contact's last name
 	LastName string `json:"last_name,omitempty"`
-	// Optional. Contact's user identifier in Telegram. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+	// Optional. Contact's user identifier in Telegram. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
 	UserID *int64 `json:"user_id,omitempty"`
 	// Optional. Additional data about the contact in the form of a vCard
 	Vcard string `json:"vcard,omitempty"`
@@ -1596,9 +1727,9 @@ type Poll struct {
 	Type PollType `json:"type"`
 	// True, if the poll allows multiple answers
 	AllowsMultipleAnswers bool `json:"allows_multiple_answers"`
-	// True, if the poll allows to change the chosen answer options
+	// True, if the poll allows changing the chosen answer options
 	AllowsRevoting bool `json:"allows_revoting"`
-	// True if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours
+	// True, if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours
 	MembersOnly bool `json:"members_only"`
 	// Optional. A list of two-letter ISO 3166-1 alpha-2 country codes indicating the countries from which users can vote in the poll. The country code “FT” is used for users with anonymous numbers. If omitted, then users from any country can participate in the poll.
 	CountryCodes []string `json:"country_codes,omitempty"`
@@ -1690,7 +1821,7 @@ type Location struct {
 	HorizontalAccuracy *float64 `json:"horizontal_accuracy,omitempty"`
 	// Optional. Time relative to the message sending date, during which the location can be updated; in seconds. For active live locations only.
 	LivePeriod *int64 `json:"live_period,omitempty"`
-	// Optional. The direction in which user is moving, in degrees; 1-360. For active live locations only.
+	// Optional. The direction in which the user is moving, in degrees; 1-360. For active live locations only.
 	Heading *int64 `json:"heading,omitempty"`
 	// Optional. The maximum distance for proximity alerts about approaching another chat member, in meters. For sent live locations only.
 	ProximityAlertRadius *int64 `json:"proximity_alert_radius,omitempty"`
@@ -1748,7 +1879,7 @@ type ManagedBotCreated struct {
 type ManagedBotUpdated struct {
 	// User that created the bot
 	User User `json:"user"`
-	// Information about the bot. Token of the bot can be fetched using the method getManagedBotToken.
+	// Information about the bot. The token of the bot can be fetched using the method getManagedBotToken.
 	Bot User `json:"bot"`
 }
 
@@ -2272,11 +2403,11 @@ type ForumTopicEdited struct {
 type ForumTopicReopened struct {
 }
 
-// This object represents a service message about General forum topic hidden in the chat. Currently holds no information.
+// This object represents a service message about the General forum topic hidden in the chat. Currently holds no information.
 type GeneralForumTopicHidden struct {
 }
 
-// This object represents a service message about General forum topic unhidden in the chat. Currently holds no information.
+// This object represents a service message about the General forum topic unhidden in the chat. Currently holds no information.
 type GeneralForumTopicUnhidden struct {
 }
 
@@ -2306,7 +2437,7 @@ type UsersShared struct {
 type ChatShared struct {
 	// Identifier of the request
 	RequestID int64 `json:"request_id"`
-	// Identifier of the shared chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. The bot may not have access to the chat and could be unable to use this identifier, unless the chat is already known to the bot by some other means.
+	// Identifier of the shared chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. The bot may not have access to the chat and could be unable to use this identifier, unless the chat is already known to the bot by some other means.
 	ChatID int64 `json:"chat_id"`
 	// Optional. Title of the chat, if the title was requested by the bot
 	Title string `json:"title,omitempty"`
@@ -2316,7 +2447,7 @@ type ChatShared struct {
 	Photo []PhotoSize `json:"photo,omitempty"`
 }
 
-// This object represents a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess.
+// This object represents a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess, or about a user being invited to the private chat with the bot by the owner of the bot.
 type WriteAccessAllowed struct {
 	// Optional. True, if the access was granted after the user accepted an explicit request from a Web App sent by the method requestWriteAccess
 	FromRequest *bool `json:"from_request,omitempty"`
@@ -2324,6 +2455,8 @@ type WriteAccessAllowed struct {
 	WebAppName string `json:"web_app_name,omitempty"`
 	// Optional. True, if the access was granted when the bot was added to the attachment or side menu
 	FromAttachmentMenu *bool `json:"from_attachment_menu,omitempty"`
+	// Optional. The owner of the bot, if the access was granted when the owner invited the user to the private chat with the bot. Bot owners can invite up to 10 users at once by pressing the link https://t.me/botinvite/<bot_username>.
+	Inviter *User `json:"inviter,omitempty"`
 }
 
 // This object represents a service message about a video chat scheduled in the chat.
@@ -2408,6 +2541,22 @@ type SuggestedPostRefunded struct {
 	Reason SuggestedPostRefundedReason `json:"reason"`
 }
 
+// Describes a service message about the sender of the message using a link of the other user, which allows sending messages to the user without paying Telegram Stars. Currently holds no information.
+type PaidMessagesWaived struct {
+}
+
+// Describes a service message about a transfer with a TON wallet.
+type TonWalletTransfer struct {
+	// Unique identifier of the transaction; may be empty if the transfer hasn't been sent yet
+	TransactionID string `json:"transaction_id"`
+	// Address of the transfer peer in the TON blockchain
+	PeerAddress string `json:"peer_address"`
+	// The amount of transferred cryptocurrency, in the smallest units of the cryptocurrency, as a decimal number; negative for outgoing transfers
+	Amount string `json:"amount"`
+	// Optional. Comment added to the transfer; omitted if the comment is encrypted
+	Comment string `json:"comment,omitempty"`
+}
+
 // This object represents a service message about the creation of a scheduled giveaway.
 type GiveawayCreated struct {
 	// Optional. The number of Telegram Stars to be split between giveaway winners; for Telegram Star giveaways only
@@ -2420,13 +2569,13 @@ type Giveaway struct {
 	Chats []Chat `json:"chats"`
 	// Point in time (Unix timestamp) when winners of the giveaway will be selected
 	WinnersSelectionDate int64 `json:"winners_selection_date"`
-	// The number of users which are supposed to be selected as winners of the giveaway
+	// The number of users who are supposed to be selected as winners of the giveaway
 	WinnerCount int64 `json:"winner_count"`
 	// Optional. True, if only users who join the chats after the giveaway started should be eligible to win
 	OnlyNewMembers *bool `json:"only_new_members,omitempty"`
 	// Optional. True, if the list of giveaway winners will be visible to everyone
 	HasPublicWinners *bool `json:"has_public_winners,omitempty"`
-	// Optional. Description of additional giveaway prize
+	// Optional. Description of an additional giveaway prize
 	PrizeDescription string `json:"prize_description,omitempty"`
 	// Optional. A list of two-letter ISO 3166-1 alpha-2 country codes indicating the countries from which eligible users for the giveaway must come. If empty, then all users can participate in the giveaway. Users with a phone number that was bought on Fragment can always participate in giveaways.
 	CountryCodes []string `json:"country_codes,omitempty"`
@@ -2460,7 +2609,7 @@ type GiveawayWinners struct {
 	OnlyNewMembers *bool `json:"only_new_members,omitempty"`
 	// Optional. True, if the giveaway was canceled because the payment for it was refunded
 	WasRefunded *bool `json:"was_refunded,omitempty"`
-	// Optional. Description of additional giveaway prize
+	// Optional. Description of an additional giveaway prize
 	PrizeDescription string `json:"prize_description,omitempty"`
 }
 
@@ -2512,19 +2661,19 @@ type SuggestedPostInfo struct {
 type SuggestedPostParameters struct {
 	// Optional. Proposed price for the post. If the field is omitted, then the post is unpaid.
 	Price *SuggestedPostPrice `json:"price,omitempty"`
-	// Optional. Proposed send date of the post. If specified, then the date must be between 300 second and 2678400 seconds (30 days) in the future. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user who approves it.
+	// Optional. Proposed send date of the post. If specified, then the date must be between 300 seconds and 2678400 seconds (30 days) in the future. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user who approves it.
 	SendDate *int64 `json:"send_date,omitempty"`
 }
 
 // Describes a topic of a direct messages chat.
 type DirectMessagesTopic struct {
-	// Unique identifier of the topic. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+	// Unique identifier of the topic. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
 	TopicID int64 `json:"topic_id"`
 	// Optional. Information about the user that created the topic. Currently, it is always present.
 	User *User `json:"user,omitempty"`
 }
 
-// This object represent a user's profile pictures.
+// This object represents a user's profile pictures.
 type UserProfilePhotos struct {
 	// Total number of profile pictures the target user has
 	TotalCount int64 `json:"total_count"`
@@ -2547,7 +2696,7 @@ type File struct {
 	FileID string `json:"file_id"`
 	// Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
 	FileUniqueID string `json:"file_unique_id"`
-	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+	// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
 	FileSize *int64 `json:"file_size,omitempty"`
 	// Optional. File path. Use https://api.telegram.org/file/bot<token>/<file_path> to get the file.
 	FilePath string `json:"file_path,omitempty"`
@@ -2571,7 +2720,7 @@ type ReplyKeyboardMarkup struct {
 	OneTimeKeyboard *bool `json:"one_time_keyboard,omitempty"`
 	// Optional. The placeholder to be shown in the input field when the keyboard is active; 1-64 characters
 	InputFieldPlaceholder string `json:"input_field_placeholder,omitempty"`
-	// Optional. Use this parameter if you want to show the keyboard to specific users only. Targets: 1) users that are @mentioned in the text of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.Example: A user requests to change the bot's language, bot replies to the request with a keyboard to select the new language. Other users in the group don't see the keyboard.
+	// Optional. Use this parameter if you want to show the keyboard to specific users only. Targets: 1) users that are @mentioned in the text of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.Example: A user requests to change the bot's language, and the bot replies to the request with a keyboard to select the new language. Other users in the group don't see the keyboard.
 	Selective *bool `json:"selective,omitempty"`
 	// Optional. Pass True if the reply interface must be shown to the user, as if they had manually selected the bot's message and tapped 'Reply'
 	ForceReply *bool `json:"force_reply,omitempty"`
@@ -2589,7 +2738,7 @@ type KeyboardButton struct {
 	RequestUsers *KeyboardButtonRequestUsers `json:"request_users,omitempty"`
 	// Optional. If specified, pressing the button will open a list of suitable chats. Tapping on a chat will send its identifier to the bot in a “chat_shared” service message. Available in private chats only.
 	RequestChat *KeyboardButtonRequestChat `json:"request_chat,omitempty"`
-	// Optional. If specified, pressing the button will ask the user to create and share a bot that will be managed by the current bot. Available for bots that enabled management of other bots in the @BotFather Mini App. Available in private chats only.
+	// Optional. If specified, pressing the button will ask the user to create and share a bot that will be managed by the current bot. Available for bots that enabled management of other bots in the @BotFather Mini App or using the parameter can_manage_bots of the method setMySettings. Available in private chats only.
 	RequestManagedBot *KeyboardButtonRequestManagedBot `json:"request_managed_bot,omitempty"`
 	// Optional. If True, the user's phone number will be sent as a contact when the button is pressed. Available in private chats only.
 	RequestContact *bool `json:"request_contact,omitempty"`
@@ -2619,7 +2768,7 @@ type KeyboardButtonRequestUsers struct {
 	RequestPhoto *bool `json:"request_photo,omitempty"`
 }
 
-// This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted requested rights in the chat if appropriate. More about requesting chats ».
+// This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted the requested rights in the chat if appropriate. More about requesting chats ».
 type KeyboardButtonRequestChat struct {
 	// Signed 32-bit identifier of the request, which will be received back in the ChatShared object. Must be unique within the message.
 	RequestID int64 `json:"request_id"`
@@ -2651,11 +2800,11 @@ type KeyboardButtonRequestManagedBot struct {
 	RequestID int64 `json:"request_id"`
 	// Optional. Suggested name for the bot
 	SuggestedName string `json:"suggested_name,omitempty"`
-	// Optional. Suggested username for the bot
+	// Optional. Suggested username for the bot. The username must end with “bot”. If the user creating the bot has a Telegram Premium subscription, then the username can also end with “agent”, “ai”, “app”, “game”, or “gay”; in this case, the username will be assigned to the bot as a secondary username, and a regular username ending with “bot” will be assigned to the bot automatically.
 	SuggestedUsername string `json:"suggested_username,omitempty"`
 }
 
-// This object represents type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
+// This object represents the type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
 type KeyboardButtonPollType struct {
 	// Optional. If quiz is passed, the user will be allowed to create only polls in the quiz mode. If regular is passed, only regular polls will be allowed. Otherwise, the user will be allowed to create a poll of any type.
 	Type string `json:"type,omitempty"`
@@ -2663,9 +2812,9 @@ type KeyboardButtonPollType struct {
 
 // Upon receiving a message with this object, Telegram clients will remove the current custom keyboard and display the default letter-keyboard. By default, custom keyboards are displayed until a new keyboard is sent by a bot. An exception is made for one-time keyboards that are hidden immediately after the user presses a button (see ReplyKeyboardMarkup). Not supported in channels and for messages sent on behalf of a business account.
 type ReplyKeyboardRemove struct {
-	// Requests clients to remove the custom keyboard (user will not be able to summon this keyboard; if you want to hide the keyboard from sight but keep it accessible, use one_time_keyboard in ReplyKeyboardMarkup)
+	// Requests clients to remove the custom keyboard (the user will not be able to summon this keyboard; if you want to hide the keyboard from sight but keep it accessible, use one_time_keyboard in ReplyKeyboardMarkup)
 	RemoveKeyboard bool `json:"remove_keyboard"`
-	// Optional. Use this parameter if you want to remove the keyboard for specific users only. Targets: 1) users that are @mentioned in the text of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.Example: A user votes in a poll, bot returns confirmation message in reply to the vote and removes the keyboard for that user, while still showing the keyboard with poll options to users who haven't voted yet.
+	// Optional. Use this parameter if you want to remove the keyboard for specific users only. Targets: 1) users that are @mentioned in the text of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.Example: A user votes in a poll, and the bot returns a confirmation message in reply to the vote and removes the keyboard for that user, while still showing the keyboard with poll options to users who haven't voted yet.
 	Selective *bool `json:"selective,omitempty"`
 }
 
@@ -2689,7 +2838,7 @@ type InlineKeyboardButton struct {
 	URL string `json:"url,omitempty"`
 	// Optional. Data to be sent in a callback query to the bot when the button is pressed, 1-64 bytes
 	CallbackData string `json:"callback_data,omitempty"`
-	// Optional. Description of the Web App that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method answerWebAppQuery. Available only in private chats between a user and the bot. Not supported for messages sent on behalf of a business account.
+	// Optional. Description of the Web App that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method answerWebAppQuery. Available only in private chats between a user and the bot. Not supported for messages sent on behalf of a business account and ephemeral messages.
 	WebApp *WebAppInfo `json:"web_app,omitempty"`
 	// Optional. An HTTPS URL used to automatically authorize the user. Can be used as a replacement for the Telegram Login Widget. Not supported for ephemeral messages.
 	LoginURL *LoginUrl `json:"login_url,omitempty"`
@@ -2703,7 +2852,7 @@ type InlineKeyboardButton struct {
 	CopyText *CopyTextButton `json:"copy_text,omitempty"`
 	// Optional. Description of the game that will be launched when the user presses the button.NOTE: This type of button must always be the first button in the first row.
 	CallbackGame *CallbackGame `json:"callback_game,omitempty"`
-	// Optional. Specify True, to send a Pay button. Substrings “” and “XTR” in the buttons's text will be replaced with a Telegram Star icon.NOTE: This type of button must always be the first button in the first row and can only be used in invoice messages.
+	// Optional. Specify True to send a Pay button. Substrings “” and “XTR” in the button's text will be replaced with a Telegram Star icon.NOTE: This type of button must always be the first button in the first row and can only be used in invoice messages.
 	Pay *bool `json:"pay,omitempty"`
 	// Optional. If set, then the button is disabled and does nothing
 	Disabled *DisabledButton `json:"disabled,omitempty"`
@@ -2746,7 +2895,7 @@ type CopyTextButton struct {
 type DisabledButton struct {
 }
 
-// This object represents an incoming callback query from a callback button in an inline keyboard. If the button that originated the query was attached to a message sent by the bot, the field message will be present. If the button was attached to a message sent via the bot (in inline mode), the field inline_message_id will be present. Exactly one of the fields data or game_short_name will be present.
+// This object represents an incoming callback query from a callback button in an inline keyboard or in a rich message. If the button that originated the query belongs to a message sent by the bot, the field message will be present, unless the field inline_message_id is used instead as specified by the parameter callback_query_mode of the method setMySettings. If the button belongs to a message sent via the bot (in inline mode), the field inline_message_id will be present. Exactly one of the fields data or game_short_name will be present.
 // NOTE: After the user presses a callback button, Telegram clients will display a progress bar until you call answerCallbackQuery. It is, therefore, necessary to react by calling answerCallbackQuery even if no notification to the user is needed (e.g., without specifying any of the optional parameters).
 type CallbackQuery struct {
 	// Unique identifier for this query
@@ -2755,11 +2904,11 @@ type CallbackQuery struct {
 	From User `json:"from"`
 	// Optional. Message sent by the bot with the callback button that originated the query
 	Message MaybeInaccessibleMessage `json:"message,omitempty"`
-	// Optional. Identifier of the message sent via the bot in inline mode, that originated the query
+	// Optional. Identifier of the message sent via the bot in inline mode, that originated the query. Can also be present for messages sent by the bot, depending on the parameter callback_query_mode of the method setMySettings.
 	InlineMessageID string `json:"inline_message_id,omitempty"`
 	// Global identifier, uniquely corresponding to the chat to which the message with the callback button was sent. Useful for high scores in games.
 	ChatInstance string `json:"chat_instance"`
-	// Optional. Data associated with the callback button. Be aware that the message originated the query can contain no callback buttons with this data.
+	// Optional. Data associated with the callback button. Be aware that the message that originated the query can contain no callback buttons with this data.
 	Data string `json:"data,omitempty"`
 	// Optional. Short name of a Game to be returned, serves as the unique identifier for the game
 	GameShortName string `json:"game_short_name,omitempty"`
@@ -2789,7 +2938,225 @@ func (m *CallbackQuery) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot's message and tapped 'Reply'). This can be extremely useful if you want to create user-friendly step-by-step interfaces without having to sacrifice privacy mode. Not supported in channels and for messages sent on behalf of a user account.
+// WidgetQueryType is a union type. The following concrete variants implement
+// it:
+//   - WidgetQueryTypeData
+//   - WidgetQueryTypeSignData
+//   - WidgetQueryTypeSentTransaction
+//
+// This object describes the type of a query from a widget. Currently, it can be one of
+type WidgetQueryType interface{ isWidgetQueryType() }
+
+// isWidgetQueryType is the marker method that makes WidgetQueryTypeData implement WidgetQueryType.
+func (*WidgetQueryTypeData) isWidgetQueryType() {}
+
+// isWidgetQueryType is the marker method that makes WidgetQueryTypeSignData implement WidgetQueryType.
+func (*WidgetQueryTypeSignData) isWidgetQueryType() {}
+
+// isWidgetQueryType is the marker method that makes WidgetQueryTypeSentTransaction implement WidgetQueryType.
+func (*WidgetQueryTypeSentTransaction) isWidgetQueryType() {}
+
+// UnmarshalWidgetQueryType decodes a WidgetQueryType from JSON by inspecting the
+// "type" field and dispatching to the correct concrete type.
+func UnmarshalWidgetQueryType(data []byte) (WidgetQueryType, error) {
+	var probe struct {
+		V string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &probe); err != nil {
+		return nil, err
+	}
+	var v WidgetQueryType
+	switch probe.V {
+	case "data":
+		v = &WidgetQueryTypeData{}
+	case "sent_transaction":
+		v = &WidgetQueryTypeSentTransaction{}
+	case "sign_data":
+		v = &WidgetQueryTypeSignData{}
+	default:
+		return nil, fmt.Errorf("WidgetQueryType: unknown type %q", probe.V)
+	}
+	if err := json.Unmarshal(data, v); err != nil {
+		return nil, err
+	}
+	return v, nil
+}
+
+// The query contains data for the bot.
+type WidgetQueryTypeData struct {
+	// Type of the query, always “data”
+	Type WidgetQueryTypeKind `json:"type"`
+	// Optional. TON wallet card of the user who sent the query, if it was sent to the bot along with the query
+	WalletCard *TonWalletCard `json:"wallet_card,omitempty"`
+}
+
+// MarshalJSON encodes WidgetQueryTypeData with the discriminator field
+// "type" forced to "data".
+// The hardcoded value frees callers from setting Type by hand —
+// any user-supplied value on the struct literal is overridden so a typo
+// can't slip through to Telegram.
+func (v *WidgetQueryTypeData) MarshalJSON() ([]byte, error) {
+	type alias WidgetQueryTypeData
+	return json.Marshal(&struct {
+		Type string `json:"type"`
+		*alias
+	}{
+		Type:  "data",
+		alias: (*alias)(v),
+	})
+}
+
+// The query contains data signed by a TON wallet of the user who sent the query. The data is signed for the domain bot<bot_id>, where <bot_id> is the identifier of the bot.
+type WidgetQueryTypeSignData struct {
+	// Type of the query, always “sign_data”
+	Type WidgetQueryTypeKind `json:"type"`
+	// The wallet that signed the data
+	Wallet WidgetQueryWallet `json:"wallet"`
+	// JSON-serialized signed data
+	SignData string `json:"sign_data"`
+}
+
+// MarshalJSON encodes WidgetQueryTypeSignData with the discriminator field
+// "type" forced to "sign_data".
+// The hardcoded value frees callers from setting Type by hand —
+// any user-supplied value on the struct literal is overridden so a typo
+// can't slip through to Telegram.
+func (v *WidgetQueryTypeSignData) MarshalJSON() ([]byte, error) {
+	type alias WidgetQueryTypeSignData
+	return json.Marshal(&struct {
+		Type string `json:"type"`
+		*alias
+	}{
+		Type:  "sign_data",
+		alias: (*alias)(v),
+	})
+}
+
+// The query notifies the bot about a transaction sent from a TON wallet of the user who sent the query.
+type WidgetQueryTypeSentTransaction struct {
+	// Type of the query, always “sent_transaction”
+	Type WidgetQueryTypeKind `json:"type"`
+	// The wallet from which the transaction was sent
+	Wallet WidgetQueryWallet `json:"wallet"`
+	// Value of msg_hash of the transaction
+	MsgHash string `json:"msg_hash"`
+}
+
+// MarshalJSON encodes WidgetQueryTypeSentTransaction with the discriminator field
+// "type" forced to "sent_transaction".
+// The hardcoded value frees callers from setting Type by hand —
+// any user-supplied value on the struct literal is overridden so a typo
+// can't slip through to Telegram.
+func (v *WidgetQueryTypeSentTransaction) MarshalJSON() ([]byte, error) {
+	type alias WidgetQueryTypeSentTransaction
+	return json.Marshal(&struct {
+		Type string `json:"type"`
+		*alias
+	}{
+		Type:  "sent_transaction",
+		alias: (*alias)(v),
+	})
+}
+
+// This object describes a TON wallet of the user, which is used in a query from a widget.
+type WidgetQueryWallet struct {
+	// Address of the wallet
+	Address string `json:"address"`
+	// Balance of the wallet, in the smallest units of the cryptocurrency, as a decimal number
+	Amount string `json:"amount"`
+	// Optional. Hex-encoded public key of the wallet; omitted if unknown
+	PublicKey string `json:"public_key,omitempty"`
+	// Optional. Base64-encoded serialized StateInit of the wallet contract; omitted if and only if public_key is omitted
+	StateInit string `json:"state_init,omitempty"`
+}
+
+// This object represents an incoming query from a widget in a message sent by the bot or via the bot. Use answerWidgetQuery to answer the query. Each user can send at most 5 queries per 5 seconds to the bot from all its widgets.
+type WidgetQuery struct {
+	// Unique identifier for this query
+	ID string `json:"id"`
+	// Sender
+	From User `json:"from"`
+	// Optional. Chat with the message containing the widget; omitted if the widget is in an inline message
+	Chat *Chat `json:"chat,omitempty"`
+	// Optional. Identifier of the message containing the widget; omitted if the widget is in an inline message
+	MessageID *int64 `json:"message_id,omitempty"`
+	// Optional. Identifier of the inline message containing the widget
+	InlineMessageID string `json:"inline_message_id,omitempty"`
+	// Global identifier, uniquely corresponding to the chat to which the message with the widget was sent
+	ChatInstance string `json:"chat_instance"`
+	// Optional. For widgets in inline messages, type of the chat to which the message was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”.
+	ChatType InlineQueryChatType `json:"chat_type,omitempty"`
+	// Type of the query
+	Type WidgetQueryType `json:"type"`
+	// Data of the query, 1-64 bytes
+	Data string `json:"data"`
+	// Optional. Unique identifier of the shared widget, which sent the query; omitted if the widget isn't shared
+	WidgetID string `json:"widget_id,omitempty"`
+}
+
+// UnmarshalJSON decodes WidgetQuery by dispatching union-typed fields
+// (Type) through their concrete UnmarshalXxx helpers.
+func (m *WidgetQuery) UnmarshalJSON(data []byte) error {
+	type Alias WidgetQuery
+	aux := &struct {
+		Type json.RawMessage `json:"type,omitempty"`
+		*Alias
+	}{Alias: (*Alias)(m)}
+	if err := json.Unmarshal(data, aux); err != nil {
+		return err
+	}
+
+	if len(aux.Type) > 0 && string(aux.Type) != "null" {
+		v, err := UnmarshalWidgetQueryType(aux.Type)
+		if err != nil {
+			return fmt.Errorf("decoding type: %w", err)
+		}
+		m.Type = v
+
+	}
+
+	return nil
+}
+
+// This object represents an incoming query from a forwarded message with a shared widget created by the bot. Use answerWidgetQuery to answer the query. Each user can send at most 5 queries per 5 seconds to the bot from all its widgets.
+type SharedWidgetQuery struct {
+	// Unique identifier for this query
+	ID string `json:"id"`
+	// Sender
+	From User `json:"from"`
+	// Type of the query
+	Type WidgetQueryType `json:"type"`
+	// Data of the query, 1-64 bytes
+	Data string `json:"data"`
+	// Unique identifier of the shared widget, which sent the query
+	WidgetID string `json:"widget_id"`
+}
+
+// UnmarshalJSON decodes SharedWidgetQuery by dispatching union-typed fields
+// (Type) through their concrete UnmarshalXxx helpers.
+func (m *SharedWidgetQuery) UnmarshalJSON(data []byte) error {
+	type Alias SharedWidgetQuery
+	aux := &struct {
+		Type json.RawMessage `json:"type,omitempty"`
+		*Alias
+	}{Alias: (*Alias)(m)}
+	if err := json.Unmarshal(data, aux); err != nil {
+		return err
+	}
+
+	if len(aux.Type) > 0 && string(aux.Type) != "null" {
+		v, err := UnmarshalWidgetQueryType(aux.Type)
+		if err != nil {
+			return fmt.Errorf("decoding type: %w", err)
+		}
+		m.Type = v
+
+	}
+
+	return nil
+}
+
+// Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot's message and tapped 'Reply'). This can be extremely useful if you want to create user-friendly step-by-step interfaces without having to sacrifice privacy mode. Not supported in channels and for messages sent on behalf of a business account.
 // Example: A poll bot for groups runs in privacy mode (only receives commands, replies to its messages and mentions). There could be two ways to create a new poll:
 // The last option is definitely more attractive. And if you use ForceReply in your bot's questions, it will receive the user's answers even if it only receives replies, commands and mentions - without any extra work for the user.
 type ForceReply struct {
@@ -2803,7 +3170,7 @@ type ForceReply struct {
 
 // Represents a community (a group of chats).
 type Community struct {
-	// Unique identifier for this community. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+	// Unique identifier for this community. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
 	ID int64 `json:"id"`
 	// Name of the community
 	Name string `json:"name"`
@@ -2835,7 +3202,7 @@ type ChatInviteLink struct {
 	IsRevoked bool `json:"is_revoked"`
 	// Optional. Invite link name
 	Name string `json:"name,omitempty"`
-	// Optional. Point in time (Unix timestamp) when the link will expire or has been expired
+	// Optional. Point in time (Unix timestamp) when the link will expire or has expired
 	ExpireDate *int64 `json:"expire_date,omitempty"`
 	// Optional. The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999
 	MemberLimit *int64 `json:"member_limit,omitempty"`
@@ -3149,7 +3516,7 @@ type ChatMemberRestricted struct {
 	CanSendVoiceNotes bool `json:"can_send_voice_notes"`
 	// True, if the user is allowed to send polls and checklists
 	CanSendPolls bool `json:"can_send_polls"`
-	// True, if the user is allowed to send animations, games, stickers and use inline bots
+	// True, if the user is allowed to send animations, games, stickers, widgets and use inline bots
 	CanSendOtherMessages bool `json:"can_send_other_messages"`
 	// True, if the user is allowed to add web page previews to their messages
 	CanAddWebPagePreviews bool `json:"can_add_web_page_previews"`
@@ -3241,7 +3608,7 @@ type ChatJoinRequest struct {
 	Chat Chat `json:"chat"`
 	// User that sent the join request
 	From User `json:"from"`
-	// Identifier of a private chat with the user who sent the join request. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. The bot can use this identifier for 5 minutes to send messages until the join request is processed, assuming no other administrator contacted the user.
+	// Identifier of a private chat with the user who sent the join request. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. The bot can use this identifier for 5 minutes to send messages until the join request is processed, assuming no other administrator contacted the user.
 	UserChatID int64 `json:"user_chat_id"`
 	// Date the request was sent in Unix time
 	Date int64 `json:"date"`
@@ -3271,7 +3638,7 @@ type ChatPermissions struct {
 	CanSendVoiceNotes *bool `json:"can_send_voice_notes,omitempty"`
 	// Optional. True, if the user is allowed to send polls and checklists
 	CanSendPolls *bool `json:"can_send_polls,omitempty"`
-	// Optional. True, if the user is allowed to send animations, games, stickers and use inline bots
+	// Optional. True, if the user is allowed to send animations, games, stickers, widgets and use inline bots
 	CanSendOtherMessages *bool `json:"can_send_other_messages,omitempty"`
 	// Optional. True, if the user is allowed to add web page previews to their messages
 	CanAddWebPagePreviews *bool `json:"can_add_web_page_previews,omitempty"`
@@ -3333,9 +3700,9 @@ type BusinessOpeningHours struct {
 	OpeningHours []BusinessOpeningHoursInterval `json:"opening_hours"`
 }
 
-// This object describes the rating of a user based on their Telegram Star spendings.
+// This object describes the rating of a user based on their Telegram Star spending.
 type UserRating struct {
-	// Current level of the user, indicating their reliability when purchasing digital goods and services. A higher level suggests a more trustworthy customer; a negative level is likely reason for concern.
+	// Current level of the user, indicating their reliability when purchasing digital goods and services. A higher level suggests a more trustworthy customer; a negative level is likely a reason for concern.
 	Level int64 `json:"level"`
 	// Numerical value of the user's rating; the higher the rating, the better
 	Rating int64 `json:"rating"`
@@ -3345,20 +3712,288 @@ type UserRating struct {
 	NextLevelRating *int64 `json:"next_level_rating,omitempty"`
 }
 
-// Describes the position of a clickable area within a story.
-type StoryAreaPosition struct {
-	// The abscissa of the area's center, as a percentage of the media width
+// Describes the position of a rectangle area on a story media or a TON wallet card.
+type AreaPosition struct {
+	// The abscissa of the area's center, as a percentage of the media or the card width
 	XPercentage float64 `json:"x_percentage"`
-	// The ordinate of the area's center, as a percentage of the media height
+	// The ordinate of the area's center, as a percentage of the media or the card height
 	YPercentage float64 `json:"y_percentage"`
-	// The width of the area's rectangle, as a percentage of the media width
+	// The width of the area's rectangle, as a percentage of the media or the card width
 	WidthPercentage float64 `json:"width_percentage"`
-	// The height of the area's rectangle, as a percentage of the media height
+	// The height of the area's rectangle, as a percentage of the media or the card height
 	HeightPercentage float64 `json:"height_percentage"`
 	// The clockwise rotation angle of the rectangle, in degrees; 0-360
 	RotationAngle float64 `json:"rotation_angle"`
-	// The radius of the rectangle corner rounding, as a percentage of the media width
+	// The radius of the rectangle corner rounding, as a percentage of the media or the card width
 	CornerRadiusPercentage float64 `json:"corner_radius_percentage"`
+}
+
+// This object represents an NFT in the TON blockchain.
+type TonNft struct {
+	// Address of the NFT
+	Address string `json:"address"`
+	// Optional. Address of the collection to which the NFT belongs; omitted if unknown
+	CollectionAddress string `json:"collection_address,omitempty"`
+	// Index of the NFT among all NFTs from the collection as a decimal number
+	Index string `json:"index"`
+	// Name of the NFT
+	Name string `json:"name"`
+	// Description of the NFT
+	Description string `json:"description"`
+	// Optional. Attributes of the NFT
+	Attributes []TonNftAttribute `json:"attributes,omitempty"`
+	// Optional. The unique gift corresponding to the NFT
+	Gift *UniqueGift `json:"gift,omitempty"`
+}
+
+// This object represents an attribute of an NFT in the TON blockchain.
+type TonNftAttribute struct {
+	// Trait type of the attribute
+	TraitType string `json:"trait_type"`
+	// Value of the attribute
+	Value string `json:"value"`
+}
+
+// This object describes a sticker on a TON wallet card.
+type TonWalletCardSticker struct {
+	// Position of the sticker on the card
+	Position AreaPosition `json:"position"`
+	// The NFT shown as the sticker
+	Nft TonNft `json:"nft"`
+}
+
+// This object describes a TON wallet card, which is shown on the profile page of a user to everyone.
+type TonWalletCard struct {
+	// Address of the wallet
+	Address string `json:"address"`
+	// Balance of the wallet, in the smallest units of the cryptocurrency, as a decimal number
+	Amount string `json:"amount"`
+	// Stickers placed on the card
+	Stickers []TonWalletCardSticker `json:"stickers"`
+	// Optional. Address of the NFT of one of the stickers, whose colors must be used for the card background; omitted if the default background must be used
+	BackgroundNftAddress string `json:"background_nft_address,omitempty"`
+}
+
+// EmojiType is a union type. The following concrete variants implement
+// it:
+//   - EmojiTypeEmoji
+//   - EmojiTypeCustomEmoji
+//
+// This object describes an emoji. Currently, it can be one of
+type EmojiType interface{ isEmojiType() }
+
+// isEmojiType is the marker method that makes EmojiTypeEmoji implement EmojiType.
+func (*EmojiTypeEmoji) isEmojiType() {}
+
+// isEmojiType is the marker method that makes EmojiTypeCustomEmoji implement EmojiType.
+func (*EmojiTypeCustomEmoji) isEmojiType() {}
+
+// UnmarshalEmojiType decodes a EmojiType from JSON by inspecting the
+// "type" field and dispatching to the correct concrete type.
+func UnmarshalEmojiType(data []byte) (EmojiType, error) {
+	var probe struct {
+		V string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &probe); err != nil {
+		return nil, err
+	}
+	var v EmojiType
+	switch probe.V {
+	case "custom_emoji":
+		v = &EmojiTypeCustomEmoji{}
+	case "emoji":
+		v = &EmojiTypeEmoji{}
+	default:
+		return nil, fmt.Errorf("EmojiType: unknown type %q", probe.V)
+	}
+	if err := json.Unmarshal(data, v); err != nil {
+		return nil, err
+	}
+	return v, nil
+}
+
+// A regular emoji.
+type EmojiTypeEmoji struct {
+	// Type of the emoji, always “emoji”
+	Type EmojiTypeKind `json:"type"`
+	// The emoji
+	Emoji string `json:"emoji"`
+}
+
+// MarshalJSON encodes EmojiTypeEmoji with the discriminator field
+// "type" forced to "emoji".
+// The hardcoded value frees callers from setting Type by hand —
+// any user-supplied value on the struct literal is overridden so a typo
+// can't slip through to Telegram.
+func (v *EmojiTypeEmoji) MarshalJSON() ([]byte, error) {
+	type alias EmojiTypeEmoji
+	return json.Marshal(&struct {
+		Type string `json:"type"`
+		*alias
+	}{
+		Type:  "emoji",
+		alias: (*alias)(v),
+	})
+}
+
+// A custom emoji.
+type EmojiTypeCustomEmoji struct {
+	// Type of the emoji, always “custom_emoji”
+	Type EmojiTypeKind `json:"type"`
+	// Identifier of the custom emoji. Use getCustomEmojiStickers to get full information about the sticker.
+	CustomEmojiID string `json:"custom_emoji_id"`
+}
+
+// MarshalJSON encodes EmojiTypeCustomEmoji with the discriminator field
+// "type" forced to "custom_emoji".
+// The hardcoded value frees callers from setting Type by hand —
+// any user-supplied value on the struct literal is overridden so a typo
+// can't slip through to Telegram.
+func (v *EmojiTypeCustomEmoji) MarshalJSON() ([]byte, error) {
+	type alias EmojiTypeCustomEmoji
+	return json.Marshal(&struct {
+		Type string `json:"type"`
+		*alias
+	}{
+		Type:  "custom_emoji",
+		alias: (*alias)(v),
+	})
+}
+
+// ChatShareTheme is a union type. The following concrete variants implement
+// it:
+//   - ChatShareThemeEmoji
+//   - ChatShareThemeUniqueGift
+//
+// This object describes the theme of the screen for sharing a link to a user or a chat. Currently, it can be one of
+type ChatShareTheme interface{ isChatShareTheme() }
+
+// isChatShareTheme is the marker method that makes ChatShareThemeEmoji implement ChatShareTheme.
+func (*ChatShareThemeEmoji) isChatShareTheme() {}
+
+// isChatShareTheme is the marker method that makes ChatShareThemeUniqueGift implement ChatShareTheme.
+func (*ChatShareThemeUniqueGift) isChatShareTheme() {}
+
+// UnmarshalChatShareTheme decodes a ChatShareTheme from JSON by inspecting the
+// "type" field and dispatching to the correct concrete type.
+func UnmarshalChatShareTheme(data []byte) (ChatShareTheme, error) {
+	var probe struct {
+		V string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &probe); err != nil {
+		return nil, err
+	}
+	var v ChatShareTheme
+	switch probe.V {
+	case "emoji":
+		v = &ChatShareThemeEmoji{}
+	case "unique_gift":
+		v = &ChatShareThemeUniqueGift{}
+	default:
+		return nil, fmt.Errorf("ChatShareTheme: unknown type %q", probe.V)
+	}
+	if err := json.Unmarshal(data, v); err != nil {
+		return nil, err
+	}
+	return v, nil
+}
+
+// The theme with emoji placed on a background.
+type ChatShareThemeEmoji struct {
+	// Type of the theme, always “emoji”
+	Type ChatShareThemeType `json:"type"`
+	// The emoji; 0-6 regular or custom emoji
+	Emojis []EmojiType `json:"emojis"`
+	// Optional. Identifier of the backdrop used as the background; omitted if the default background is used. Use getChatShareThemeBackdrops to get details about the backdrop.
+	BackgroundBackdropID *int64 `json:"background_backdrop_id,omitempty"`
+}
+
+// MarshalJSON encodes ChatShareThemeEmoji with the discriminator field
+// "type" forced to "emoji".
+// The hardcoded value frees callers from setting Type by hand —
+// any user-supplied value on the struct literal is overridden so a typo
+// can't slip through to Telegram.
+func (v *ChatShareThemeEmoji) MarshalJSON() ([]byte, error) {
+	type alias ChatShareThemeEmoji
+	return json.Marshal(&struct {
+		Type string `json:"type"`
+		*alias
+	}{
+		Type:  "emoji",
+		alias: (*alias)(v),
+	})
+}
+
+// UnmarshalJSON decodes ChatShareThemeEmoji by dispatching union-typed fields
+// (Emojis) through their concrete UnmarshalXxx helpers.
+func (m *ChatShareThemeEmoji) UnmarshalJSON(data []byte) error {
+	type Alias ChatShareThemeEmoji
+	aux := &struct {
+		Emojis json.RawMessage `json:"emojis,omitempty"`
+		*Alias
+	}{Alias: (*Alias)(m)}
+	if err := json.Unmarshal(data, aux); err != nil {
+		return err
+	}
+
+	if len(aux.Emojis) > 0 && string(aux.Emojis) != "null" {
+		var raws []json.RawMessage
+		if err := json.Unmarshal(aux.Emojis, &raws); err != nil {
+			return fmt.Errorf("decoding emojis: %w", err)
+		}
+		decoded := make([]EmojiType, 0, len(raws))
+		for i, r := range raws {
+			v, err := UnmarshalEmojiType(r)
+			if err != nil {
+				return fmt.Errorf("decoding emojis[%d]: %w", i, err)
+			}
+			decoded = append(decoded, v)
+		}
+		m.Emojis = decoded
+
+	}
+
+	return nil
+}
+
+// The theme based on a unique gift owned by the user or the chat.
+type ChatShareThemeUniqueGift struct {
+	// Type of the theme, always “unique_gift”
+	Type ChatShareThemeType `json:"type"`
+	// The gift
+	Gift UniqueGift `json:"gift"`
+}
+
+// MarshalJSON encodes ChatShareThemeUniqueGift with the discriminator field
+// "type" forced to "unique_gift".
+// The hardcoded value frees callers from setting Type by hand —
+// any user-supplied value on the struct literal is overridden so a typo
+// can't slip through to Telegram.
+func (v *ChatShareThemeUniqueGift) MarshalJSON() ([]byte, error) {
+	type alias ChatShareThemeUniqueGift
+	return json.Marshal(&struct {
+		Type string `json:"type"`
+		*alias
+	}{
+		Type:  "unique_gift",
+		alias: (*alias)(v),
+	})
+}
+
+// This object contains a list of backdrops, which can be used as the background of a theme of the screen for sharing a link to a user or a chat.
+type ChatShareThemeBackdrops struct {
+	// The list of backdrops
+	Backdrops []ChatShareThemeBackdrop `json:"backdrops"`
+}
+
+// This object describes a backdrop, which can be used as the background of a theme of the screen for sharing a link to a user or a chat.
+type ChatShareThemeBackdrop struct {
+	// Unique identifier of the backdrop
+	ID int64 `json:"id"`
+	// Name of the backdrop
+	Name string `json:"name"`
+	// Colors of the backdrop
+	Colors UniqueGiftBackdropColors `json:"colors"`
 }
 
 // Describes the physical address of a location.
@@ -3465,7 +4100,7 @@ type StoryAreaTypeSuggestedReaction struct {
 	ReactionType ReactionType `json:"reaction_type"`
 	// Optional. Pass True if the reaction area has a dark background
 	IsDark *bool `json:"is_dark,omitempty"`
-	// Optional. Pass True if reaction area corner is flipped
+	// Optional. Pass True if the reaction area corner is flipped
 	IsFlipped *bool `json:"is_flipped,omitempty"`
 }
 
@@ -3537,7 +4172,7 @@ func (v *StoryAreaTypeLink) MarshalJSON() ([]byte, error) {
 type StoryAreaTypeWeather struct {
 	// Type of the area, always “weather”
 	Type StoryAreaTypeKind `json:"type"`
-	// Temperature, in degree Celsius
+	// Temperature, in degrees Celsius
 	Temperature float64 `json:"temperature"`
 	// Emoji representing the weather
 	Emoji string `json:"emoji"`
@@ -3588,7 +4223,7 @@ func (v *StoryAreaTypeUniqueGift) MarshalJSON() ([]byte, error) {
 // Describes a clickable area on a story media.
 type StoryArea struct {
 	// Position of the area
-	Position StoryAreaPosition `json:"position"`
+	Position AreaPosition `json:"position"`
 	// Type of the area
 	Type StoryAreaType `json:"type"`
 }
@@ -3905,7 +4540,7 @@ type Gift struct {
 	PublisherChat *Chat `json:"publisher_chat,omitempty"`
 }
 
-// This object represent a list of gifts.
+// This object represents a list of gifts.
 type Gifts struct {
 	// The list of gifts
 	Gifts []Gift `json:"gifts"`
@@ -3929,7 +4564,7 @@ type UniqueGiftSymbol struct {
 	Name string `json:"name"`
 	// The sticker that represents the unique gift
 	Sticker Sticker `json:"sticker"`
-	// The number of unique gifts that receive this model for every 1000 gifts upgraded
+	// The number of unique gifts that receive this symbol for every 1000 gifts upgraded
 	RarityPerMille int64 `json:"rarity_per_mille"`
 }
 
@@ -3987,7 +4622,7 @@ type UniqueGift struct {
 	Symbol UniqueGiftSymbol `json:"symbol"`
 	// Backdrop of the gift
 	Backdrop UniqueGiftBackdrop `json:"backdrop"`
-	// Optional. True, if the original regular gift was exclusively purchaseable by Telegram Premium subscribers
+	// Optional. True, if the original regular gift was exclusively purchasable by Telegram Premium subscribers
 	IsPremium *bool `json:"is_premium,omitempty"`
 	// Optional. True, if the gift was used to craft another gift and isn't available anymore
 	IsBurned *bool `json:"is_burned,omitempty"`
@@ -4690,7 +5325,7 @@ func (v *ChatBoostSourcePremium) MarshalJSON() ([]byte, error) {
 type ChatBoostSourceGiftCode struct {
 	// Source of the boost, always “gift_code”
 	Source ChatBoostSourceKind `json:"source"`
-	// User for which the gift code was created
+	// User for whom the gift code was created
 	User User `json:"user"`
 }
 
@@ -4876,7 +5511,7 @@ type BusinessConnection struct {
 	ID string `json:"id"`
 	// Business account user that created the business connection
 	User User `json:"user"`
-	// Identifier of a private chat with the user who created the business connection. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+	// Identifier of a private chat with the user who created the business connection. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
 	UserChatID int64 `json:"user_chat_id"`
 	// Date the connection was established in Unix time
 	Date int64 `json:"date"`
@@ -4990,7 +5625,7 @@ type InputMediaAnimation struct {
 	Type InputMediaType `json:"type"`
 	// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
 	Media string `json:"media"`
-	// Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+	// Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 	Thumbnail string `json:"thumbnail,omitempty"`
 	// Optional. Caption of the animation to be sent, 0-1024 characters after entities parsing
 	Caption string `json:"caption,omitempty"`
@@ -5032,7 +5667,7 @@ type InputMediaAudio struct {
 	Type InputMediaType `json:"type"`
 	// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
 	Media string `json:"media"`
-	// Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+	// Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 	Thumbnail string `json:"thumbnail,omitempty"`
 	// Optional. Caption of the audio to be sent, 0-1024 characters after entities parsing
 	Caption string `json:"caption,omitempty"`
@@ -5070,7 +5705,7 @@ type InputMediaDocument struct {
 	Type InputMediaType `json:"type"`
 	// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
 	Media string `json:"media"`
-	// Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+	// Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 	Thumbnail string `json:"thumbnail,omitempty"`
 	// Optional. Caption of the document to be sent, 0-1024 characters after entities parsing
 	Caption string `json:"caption,omitempty"`
@@ -5290,7 +5925,7 @@ type InputMediaVideo struct {
 	Type InputMediaType `json:"type"`
 	// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
 	Media string `json:"media"`
-	// Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+	// Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 	Thumbnail string `json:"thumbnail,omitempty"`
 	// Optional. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
 	Cover string `json:"cover,omitempty"`
@@ -5336,7 +5971,7 @@ func (v *InputMediaVideo) MarshalJSON() ([]byte, error) {
 type InputMediaVoiceNote struct {
 	// Type of the media, must be voice_note
 	Type InputMediaVoiceNoteType `json:"type"`
-	// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://<file_attach_name>" to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
+	// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
 	Media string `json:"media"`
 	// Optional. Caption of the voice message to be sent, 0-1024 characters after entities parsing
 	Caption string `json:"caption,omitempty"`
@@ -5448,7 +6083,7 @@ type InputPaidMediaVideo struct {
 	Type InputPaidMediaType `json:"type"`
 	// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
 	Media string `json:"media"`
-	// Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+	// Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 	Thumbnail string `json:"thumbnail,omitempty"`
 	// Optional. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
 	Cover string `json:"cover,omitempty"`
@@ -5712,7 +6347,7 @@ type StickerSet struct {
 type MaskPosition struct {
 	// The part of the face relative to which the mask should be placed. One of “forehead”, “eyes”, “mouth”, or “chin”.
 	Point MaskPositionPoint `json:"point"`
-	// Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example, choosing -1.0 will place mask just to the left of the default mask position.
+	// Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example, choosing -1.0 will place the mask just to the left of the default mask position.
 	XShift float64 `json:"x_shift"`
 	// Shift by Y-axis measured in heights of the mask scaled to the face size, from top to bottom. For example, 1.0 will place the mask just below the default mask position.
 	YShift float64 `json:"y_shift"`
@@ -5730,7 +6365,7 @@ type InputSticker struct {
 	EmojiList []string `json:"emoji_list"`
 	// Optional. Position where the mask should be placed on faces. For “mask” stickers only.
 	MaskPosition *MaskPosition `json:"mask_position,omitempty"`
-	// Optional. List of 0-20 search keywords for the sticker with total length of up to 64 characters. For “regular” and “custom_emoji” stickers only.
+	// Optional. List of 0-20 search keywords for the sticker with a total length of up to 64 characters. For “regular” and “custom_emoji” stickers only.
 	Keywords []string `json:"keywords,omitempty"`
 }
 
@@ -5778,9 +6413,9 @@ func (m *RichMessage) UnmarshalJSON(data []byte) error {
 type InputRichMessage struct {
 	// Optional. Content of the rich message to send described as a list of blocks
 	Blocks []InputRichBlock `json:"blocks,omitempty"`
-	// Optional. Content of the rich message to send described using HTML formatting. See rich message formatting options for more details. Use media field to specify the media used in the message.
+	// Optional. Content of the rich message to send described using HTML formatting. See rich message formatting options for more details. Use the media field to specify the media used in the message.
 	HTML string `json:"html,omitempty"`
-	// Optional. Content of the rich message to send described using Markdown formatting. See rich message formatting options for more details. Use media field to specify the media used in the message.
+	// Optional. Content of the rich message to send described using Markdown formatting. See rich message formatting options for more details. Use the media field to specify the media used in the message.
 	Markdown string `json:"markdown,omitempty"`
 	// Optional. List of media that are specified in the markdown or html fields using tg://photo?id=, tg://video?id=, tg://document?id=, and tg://audio?id= links
 	Media []InputRichMessageMedia `json:"media,omitempty"`
@@ -5899,6 +6534,7 @@ func (m *RichMessageButton) UnmarshalJSON(data []byte) error {
 //   - RichTextEmailAddress
 //   - RichTextPhoneNumber
 //   - RichTextBankCardNumber
+//   - RichTextTonAddress
 //   - RichTextMention
 //   - RichTextHashtag
 //   - RichTextCashtag
@@ -5964,6 +6600,9 @@ func (*RichTextPhoneNumber) isRichText() {}
 
 // isRichText is the marker method that makes RichTextBankCardNumber implement RichText.
 func (*RichTextBankCardNumber) isRichText() {}
+
+// isRichText is the marker method that makes RichTextTonAddress implement RichText.
+func (*RichTextTonAddress) isRichText() {}
 
 // isRichText is the marker method that makes RichTextMention implement RichText.
 func (*RichTextMention) isRichText() {}
@@ -6112,6 +6751,8 @@ func UnmarshalRichText(data []byte) (RichText, error) {
 		v = &RichTextSuperscript{}
 	case "text_mention":
 		v = &RichTextTextMention{}
+	case "ton_address":
+		v = &RichTextTonAddress{}
 	case "underline":
 		v = &RichTextUnderline{}
 	case "url":
@@ -6909,6 +7550,56 @@ func (m *RichTextBankCardNumber) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// An address in the TON blockchain.
+type RichTextTonAddress struct {
+	// Type of the rich text, always “ton_address”
+	Type RichTextType `json:"type"`
+	// Text of the address
+	Text RichText `json:"text"`
+	// The address
+	Address string `json:"address"`
+}
+
+// MarshalJSON encodes RichTextTonAddress with the discriminator field
+// "type" forced to "ton_address".
+// The hardcoded value frees callers from setting Type by hand —
+// any user-supplied value on the struct literal is overridden so a typo
+// can't slip through to Telegram.
+func (v *RichTextTonAddress) MarshalJSON() ([]byte, error) {
+	type alias RichTextTonAddress
+	return json.Marshal(&struct {
+		Type string `json:"type"`
+		*alias
+	}{
+		Type:  "ton_address",
+		alias: (*alias)(v),
+	})
+}
+
+// UnmarshalJSON decodes RichTextTonAddress by dispatching union-typed fields
+// (Text) through their concrete UnmarshalXxx helpers.
+func (m *RichTextTonAddress) UnmarshalJSON(data []byte) error {
+	type Alias RichTextTonAddress
+	aux := &struct {
+		Text json.RawMessage `json:"text,omitempty"`
+		*Alias
+	}{Alias: (*Alias)(m)}
+	if err := json.Unmarshal(data, aux); err != nil {
+		return err
+	}
+
+	if len(aux.Text) > 0 && string(aux.Text) != "null" {
+		v, err := UnmarshalRichText(aux.Text)
+		if err != nil {
+			return fmt.Errorf("decoding text: %w", err)
+		}
+		m.Text = v
+
+	}
+
+	return nil
+}
+
 // A mention by a username.
 type RichTextMention struct {
 	// Type of the rich text, always “mention”
@@ -7163,7 +7854,7 @@ type RichTextAnchorLink struct {
 	Type RichTextType `json:"type"`
 	// The link text
 	Text RichText `json:"text"`
-	// The name of the anchor. If the name is empty, then the link brings back to the top of the message.
+	// The name of the anchor. If the name is empty, then the link brings the user back to the top of the message.
 	AnchorName string `json:"anchor_name"`
 }
 
@@ -7965,12 +8656,12 @@ func (m *RichBlockBlockQuotation) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// A block quotation, corresponding to the HTML tag <blockquote> with custom attribute "expandable".
+// A block quotation, corresponding to the HTML tag <blockquote> with the custom attribute "expandable".
 type RichBlockExpandableBlockQuotation struct {
 	// Type of the block, always “expandable_blockquote”
 	Type RichBlockType `json:"type"`
 	// Content of the block
-	Text RichText `json:"text"`
+	Blocks []RichBlock `json:"blocks"`
 	// Optional. Credit of the block
 	Credit RichText `json:"credit,omitempty"`
 }
@@ -7992,11 +8683,11 @@ func (v *RichBlockExpandableBlockQuotation) MarshalJSON() ([]byte, error) {
 }
 
 // UnmarshalJSON decodes RichBlockExpandableBlockQuotation by dispatching union-typed fields
-// (Text, Credit) through their concrete UnmarshalXxx helpers.
+// (Blocks, Credit) through their concrete UnmarshalXxx helpers.
 func (m *RichBlockExpandableBlockQuotation) UnmarshalJSON(data []byte) error {
 	type Alias RichBlockExpandableBlockQuotation
 	aux := &struct {
-		Text   json.RawMessage `json:"text,omitempty"`
+		Blocks json.RawMessage `json:"blocks,omitempty"`
 		Credit json.RawMessage `json:"credit,omitempty"`
 		*Alias
 	}{Alias: (*Alias)(m)}
@@ -8004,12 +8695,20 @@ func (m *RichBlockExpandableBlockQuotation) UnmarshalJSON(data []byte) error {
 		return err
 	}
 
-	if len(aux.Text) > 0 && string(aux.Text) != "null" {
-		v, err := UnmarshalRichText(aux.Text)
-		if err != nil {
-			return fmt.Errorf("decoding text: %w", err)
+	if len(aux.Blocks) > 0 && string(aux.Blocks) != "null" {
+		var raws []json.RawMessage
+		if err := json.Unmarshal(aux.Blocks, &raws); err != nil {
+			return fmt.Errorf("decoding blocks: %w", err)
 		}
-		m.Text = v
+		decoded := make([]RichBlock, 0, len(raws))
+		for i, r := range raws {
+			v, err := UnmarshalRichBlock(r)
+			if err != nil {
+				return fmt.Errorf("decoding blocks[%d]: %w", i, err)
+			}
+			decoded = append(decoded, v)
+		}
+		m.Blocks = decoded
 
 	}
 
@@ -8547,7 +9246,7 @@ func (v *RichBlockVoiceNote) MarshalJSON() ([]byte, error) {
 	})
 }
 
-// A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft, therefore it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
+// A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft; therefore, it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
 type RichBlockThinking struct {
 	// Type of the block, always “thinking”
 	Type RichBlockType `json:"type"`
@@ -9169,12 +9868,12 @@ func (m *InputRichBlockBlockQuotation) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// A block quotation, corresponding to the HTML tag <blockquote> with custom attribute "expandable".
+// A block quotation, corresponding to the HTML tag <blockquote> with the custom attribute "expandable".
 type InputRichBlockExpandableBlockQuotation struct {
 	// Type of the block, always “expandable_blockquote”
 	Type InputRichBlockType `json:"type"`
 	// Content of the block
-	Text RichText `json:"text"`
+	Blocks []InputRichBlock `json:"blocks"`
 	// Optional. Credit of the block
 	Credit RichText `json:"credit,omitempty"`
 }
@@ -9196,11 +9895,11 @@ func (v *InputRichBlockExpandableBlockQuotation) MarshalJSON() ([]byte, error) {
 }
 
 // UnmarshalJSON decodes InputRichBlockExpandableBlockQuotation by dispatching union-typed fields
-// (Text, Credit) through their concrete UnmarshalXxx helpers.
+// (Blocks, Credit) through their concrete UnmarshalXxx helpers.
 func (m *InputRichBlockExpandableBlockQuotation) UnmarshalJSON(data []byte) error {
 	type Alias InputRichBlockExpandableBlockQuotation
 	aux := &struct {
-		Text   json.RawMessage `json:"text,omitempty"`
+		Blocks json.RawMessage `json:"blocks,omitempty"`
 		Credit json.RawMessage `json:"credit,omitempty"`
 		*Alias
 	}{Alias: (*Alias)(m)}
@@ -9208,12 +9907,20 @@ func (m *InputRichBlockExpandableBlockQuotation) UnmarshalJSON(data []byte) erro
 		return err
 	}
 
-	if len(aux.Text) > 0 && string(aux.Text) != "null" {
-		v, err := UnmarshalRichText(aux.Text)
-		if err != nil {
-			return fmt.Errorf("decoding text: %w", err)
+	if len(aux.Blocks) > 0 && string(aux.Blocks) != "null" {
+		var raws []json.RawMessage
+		if err := json.Unmarshal(aux.Blocks, &raws); err != nil {
+			return fmt.Errorf("decoding blocks: %w", err)
 		}
-		m.Text = v
+		decoded := make([]InputRichBlock, 0, len(raws))
+		for i, r := range raws {
+			v, err := UnmarshalInputRichBlock(r)
+			if err != nil {
+				return fmt.Errorf("decoding blocks[%d]: %w", i, err)
+			}
+			decoded = append(decoded, v)
+		}
+		m.Blocks = decoded
 
 	}
 
@@ -9745,7 +10452,7 @@ func (v *InputRichBlockVoiceNote) MarshalJSON() ([]byte, error) {
 	})
 }
 
-// A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft, therefore it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
+// A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft; therefore, it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
 type InputRichBlockThinking struct {
 	// Type of the block, always “thinking”
 	Type InputRichBlockType `json:"type"`
@@ -9803,9 +10510,9 @@ type InlineQuery struct {
 	Query string `json:"query"`
 	// Offset of the results to be returned, can be controlled by the bot
 	Offset string `json:"offset"`
-	// Optional. Type of the chat from which the inline query was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”. The chat type should be always known for requests sent from official clients and most third-party clients, unless the request was sent from a secret chat.
+	// Optional. Type of the chat from which the inline query was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”. The chat type should always be known for requests sent from official clients and most third-party clients, unless the request was sent from a secret chat.
 	ChatType InlineQueryChatType `json:"chat_type,omitempty"`
-	// Optional. Sender location, only for bots that request user location
+	// Optional. Sender location, only for bots that enabled user location requests via @BotFather or using the parameter needs_inline_query_location of the method setMySettings
 	Location *Location `json:"location,omitempty"`
 }
 
@@ -9946,7 +10653,7 @@ func (v *InlineQueryResultArticle) MarshalJSON() ([]byte, error) {
 	})
 }
 
-// Represents a link to a photo. By default, this photo will be sent by the user with optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the photo.
+// Represents a link to a photo. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the photo.
 type InlineQueryResultPhoto struct {
 	// Type of the result, must be photo
 	Type InlineQueryResultType `json:"type"`
@@ -9994,7 +10701,7 @@ func (v *InlineQueryResultPhoto) MarshalJSON() ([]byte, error) {
 	})
 }
 
-// Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
+// Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
 type InlineQueryResultGif struct {
 	// Type of the result, must be gif
 	Type InlineQueryResultType `json:"type"`
@@ -10044,7 +10751,7 @@ func (v *InlineQueryResultGif) MarshalJSON() ([]byte, error) {
 	})
 }
 
-// Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
+// Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
 type InlineQueryResultMpeg4Gif struct {
 	// Type of the result, must be mpeg4_gif
 	Type InlineQueryResultType `json:"type"`
@@ -10127,7 +10834,7 @@ type InlineQueryResultVideo struct {
 	Description string `json:"description,omitempty"`
 	// Optional. Inline keyboard attached to the message
 	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
-	// Optional. Content of the message to be sent instead of the video. This field is required if InlineQueryResultVideo is used to send an HTML-page as a result (e.g., a YouTube video).
+	// Optional. Content of the message to be sent instead of the video. This field is required if InlineQueryResultVideo is used to send an HTML page as a result (e.g., a YouTube video).
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
 
@@ -10189,7 +10896,7 @@ func (v *InlineQueryResultAudio) MarshalJSON() ([]byte, error) {
 	})
 }
 
-// Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the the voice message.
+// Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the voice message.
 type InlineQueryResultVoice struct {
 	// Type of the result, must be voice
 	Type InlineQueryResultType `json:"type"`
@@ -10487,7 +11194,7 @@ func (v *InlineQueryResultCachedPhoto) MarshalJSON() ([]byte, error) {
 	})
 }
 
-// Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with specified content instead of the animation.
+// Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
 type InlineQueryResultCachedGif struct {
 	// Type of the result, must be gif
 	Type InlineQueryResultType `json:"type"`
@@ -10761,6 +11468,8 @@ func (v *InlineQueryResultCachedAudio) MarshalJSON() ([]byte, error) {
 //   - InputVenueMessageContent
 //   - InputContactMessageContent
 //   - InputInvoiceMessageContent
+//   - InputWidgetMessageContent
+//   - InputSharedWidgetMessageContent
 //
 // This object represents the content of a message to be sent as a result of an inline query. Telegram clients currently support the following types:
 type InputMessageContent interface{ isInputMessageContent() }
@@ -10782,6 +11491,12 @@ func (*InputContactMessageContent) isInputMessageContent() {}
 
 // isInputMessageContent is the marker method that makes InputInvoiceMessageContent implement InputMessageContent.
 func (*InputInvoiceMessageContent) isInputMessageContent() {}
+
+// isInputMessageContent is the marker method that makes InputWidgetMessageContent implement InputMessageContent.
+func (*InputWidgetMessageContent) isInputMessageContent() {}
+
+// isInputMessageContent is the marker method that makes InputSharedWidgetMessageContent implement InputMessageContent.
+func (*InputSharedWidgetMessageContent) isInputMessageContent() {}
 
 // Represents the content of a text message to be sent as the result of an inline query.
 type InputTextMessageContent struct {
@@ -10855,7 +11570,7 @@ type InputInvoiceMessageContent struct {
 	Title string `json:"title"`
 	// Product description, 1-255 characters
 	Description string `json:"description"`
-	// Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.
+	// Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
 	Payload string `json:"payload"`
 	// Optional. Payment provider token, obtained via @BotFather. Pass an empty string for payments in Telegram Stars.
 	ProviderToken string `json:"provider_token,omitempty"`
@@ -10863,9 +11578,9 @@ type InputInvoiceMessageContent struct {
 	Currency string `json:"currency"`
 	// Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in Telegram Stars.
 	Prices []LabeledPrice `json:"prices"`
-	// Optional. The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
+	// Optional. The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
 	MaxTipAmount *int64 `json:"max_tip_amount,omitempty"`
-	// Optional. A JSON-serialized Array of suggested amounts of tip in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed max_tip_amount.
+	// Optional. A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed max_tip_amount.
 	SuggestedTipAmounts []int64 `json:"suggested_tip_amounts,omitempty"`
 	// Optional. A JSON-serialized object for data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
 	ProviderData string `json:"provider_data,omitempty"`
@@ -10893,16 +11608,58 @@ type InputInvoiceMessageContent struct {
 	IsFlexible *bool `json:"is_flexible,omitempty"`
 }
 
+// Represents the content of a message with an HTML widget to be sent as the result of an inline query. Currently, widgets can't be sent in response to inline queries in the production environment.
+type InputWidgetMessageContent struct {
+	// HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level.
+	HTML string `json:"html"`
+	// Optional. Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble.
+	Width *int64 `json:"width,omitempty"`
+	// Optional. Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600.
+	Height *int64 `json:"height,omitempty"`
+	// Optional. Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data.
+	PublicData string `json:"public_data,omitempty"`
+	// Optional. Data of the widget, which is specific to the message, 0-1024 bytes
+	ChatData string `json:"chat_data,omitempty"`
+	// Optional. Widget caption, 0-1024 characters after entities parsing
+	Caption string `json:"caption,omitempty"`
+	// Optional. Mode for parsing entities in the widget caption. See formatting options for more details.
+	ParseMode ParseMode `json:"parse_mode,omitempty"`
+	// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
+	CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
+	// Optional. Pass True if the caption must be shown above the widget
+	ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
+	// Optional. Pass True to allow the widget to send queries to the bot
+	AllowQueries *bool `json:"allow_queries,omitempty"`
+	// Optional. Pass True to create a shared widget. Each message sent from the result creates a separate shared widget, whose identifier is received by the bot only in the field widget_id of queries from the widget. To send an existing shared widget in response to an inline query, use InputSharedWidgetMessageContent instead.
+	IsShared *bool `json:"is_shared,omitempty"`
+}
+
+// Represents the content of a message with a shared widget to be sent as the result of an inline query. Currently, widgets can't be sent in response to inline queries in the production environment.
+type InputSharedWidgetMessageContent struct {
+	// Unique identifier of the shared widget created by the bot
+	WidgetID string `json:"widget_id"`
+	// Optional. Data of the widget, which is specific to the message, 0-1024 bytes
+	ChatData string `json:"chat_data,omitempty"`
+	// Optional. Widget caption, 0-1024 characters after entities parsing
+	Caption string `json:"caption,omitempty"`
+	// Optional. Mode for parsing entities in the widget caption. See formatting options for more details.
+	ParseMode ParseMode `json:"parse_mode,omitempty"`
+	// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
+	CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
+	// Optional. Pass True if the caption must be shown above the widget
+	ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
+}
+
 // Represents a result of an inline query that was chosen by the user and sent to their chat partner.
-// Note: It is necessary to enable inline feedback via @BotFather in order to receive these objects in updates.
+// Note: It is necessary to enable inline feedback via @BotFather or using the parameter inline_feedback_share_denominator of the method setMySettings in order to receive these objects in updates.
 type ChosenInlineResult struct {
 	// The unique identifier for the result that was chosen
 	ResultID string `json:"result_id"`
 	// The user that chose the result
 	From User `json:"from"`
-	// Optional. Sender location, only for bots that require user location
+	// Optional. Sender location, only for bots that enabled user location requests via @BotFather or using the parameter needs_inline_query_location of the method setMySettings
 	Location *Location `json:"location,omitempty"`
-	// Optional. Identifier of the sent inline message. Available only if there is an inline keyboard attached to the message. Will be also received in callback queries and can be used to edit the message.
+	// Optional. Identifier of the sent inline message. Available only if there is an inline keyboard attached to the message. Will also be received in callback queries and can be used to edit the message.
 	InlineMessageID string `json:"inline_message_id,omitempty"`
 	// The query that was used to obtain the result
 	Query string `json:"query"`
@@ -10912,7 +11669,7 @@ type ChosenInlineResult struct {
 type LabeledPrice struct {
 	// Portion label
 	Label string `json:"label"`
-	// Price of the product in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45 pass amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+	// Price of the product in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45 pass amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
 	Amount int64 `json:"amount"`
 }
 
@@ -10926,7 +11683,7 @@ type Invoice struct {
 	StartParameter string `json:"start_parameter"`
 	// Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars
 	Currency string `json:"currency"`
-	// Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45 pass amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+	// Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45, total_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
 	TotalAmount int64 `json:"total_amount"`
 }
 
@@ -10972,7 +11729,7 @@ type ShippingOption struct {
 type SuccessfulPayment struct {
 	// Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars
 	Currency string `json:"currency"`
-	// Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45 pass amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+	// Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45, total_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
 	TotalAmount int64 `json:"total_amount"`
 	// Bot-specified invoice payload
 	InvoicePayload string `json:"invoice_payload"`
@@ -10996,7 +11753,7 @@ type SuccessfulPayment struct {
 type RefundedPayment struct {
 	// Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars. Currently, always “XTR”.
 	Currency RefundedPaymentCurrency `json:"currency"`
-	// Total refunded price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45, total_amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+	// Total refunded price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45, total_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
 	TotalAmount int64 `json:"total_amount"`
 	// Bot-specified invoice payload
 	InvoicePayload string `json:"invoice_payload"`
@@ -11014,7 +11771,7 @@ type ShippingQuery struct {
 	From User `json:"from"`
 	// Bot-specified invoice payload
 	InvoicePayload string `json:"invoice_payload"`
-	// User specified shipping address
+	// User-specified shipping address
 	ShippingAddress ShippingAddress `json:"shipping_address"`
 }
 
@@ -11026,7 +11783,7 @@ type PreCheckoutQuery struct {
 	From User `json:"from"`
 	// Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars
 	Currency string `json:"currency"`
-	// Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45 pass amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+	// Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45, total_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
 	TotalAmount int64 `json:"total_amount"`
 	// Bot-specified invoice payload
 	InvoicePayload string `json:"invoice_payload"`
@@ -11534,7 +12291,7 @@ type StarTransactions struct {
 
 // Describes Telegram Passport data shared with the bot by the user.
 type PassportData struct {
-	// Array with information about documents and other Telegram Passport elements that was shared with the bot
+	// Array with information shared with the bot about documents and other Telegram Passport elements
 	Data []EncryptedPassportElement `json:"data"`
 	// Encrypted credentials required to decrypt the data
 	Credentials EncryptedCredentials `json:"credentials"`
@@ -11724,7 +12481,7 @@ func (v *PassportElementErrorFrontSide) MarshalJSON() ([]byte, error) {
 	})
 }
 
-// Represents an issue with the reverse side of a document. The error is considered resolved when the file with reverse side of the document changes.
+// Represents an issue with the reverse side of a document. The error is considered resolved when the file with the reverse side of the document changes.
 type PassportElementErrorReverseSide struct {
 	// Error source, must be reverse_side
 	Source PassportElementErrorSource `json:"source"`
@@ -11864,7 +12621,7 @@ func (v *PassportElementErrorTranslationFile) MarshalJSON() ([]byte, error) {
 	})
 }
 
-// Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation change.
+// Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation changes.
 type PassportElementErrorTranslationFiles struct {
 	// Error source, must be translation_files
 	Source PassportElementErrorSource `json:"source"`
@@ -11920,7 +12677,7 @@ func (v *PassportElementErrorUnspecified) MarshalJSON() ([]byte, error) {
 	})
 }
 
-// This object represents a game. Use BotFather to create and edit games, their short names will act as unique identifiers.
+// This object represents a game. Use BotFather to create and edit games; their short names will act as unique identifiers.
 type Game struct {
 	// Title of the game
 	Title string `json:"title"`

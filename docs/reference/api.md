@@ -22,6 +22,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [func AnswerInlineQuery\(ctx context.Context, b \*client.Bot, p \*AnswerInlineQueryParams\) \(bool, error\)](<#AnswerInlineQuery>)
 - [func AnswerPreCheckoutQuery\(ctx context.Context, b \*client.Bot, p \*AnswerPreCheckoutQueryParams\) \(bool, error\)](<#AnswerPreCheckoutQuery>)
 - [func AnswerShippingQuery\(ctx context.Context, b \*client.Bot, p \*AnswerShippingQueryParams\) \(bool, error\)](<#AnswerShippingQuery>)
+- [func AnswerWidgetQuery\(ctx context.Context, b \*client.Bot, p \*AnswerWidgetQueryParams\) \(bool, error\)](<#AnswerWidgetQuery>)
 - [func ApproveChatJoinRequest\(ctx context.Context, b \*client.Bot, p \*ApproveChatJoinRequestParams\) \(bool, error\)](<#ApproveChatJoinRequest>)
 - [func ApproveSuggestedPost\(ctx context.Context, b \*client.Bot, p \*ApproveSuggestedPostParams\) \(bool, error\)](<#ApproveSuggestedPost>)
 - [func BanChatMember\(ctx context.Context, b \*client.Bot, p \*BanChatMemberParams\) \(bool, error\)](<#BanChatMember>)
@@ -35,6 +36,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [func DeclineChatJoinRequest\(ctx context.Context, b \*client.Bot, p \*DeclineChatJoinRequestParams\) \(bool, error\)](<#DeclineChatJoinRequest>)
 - [func DeclineSuggestedPost\(ctx context.Context, b \*client.Bot, p \*DeclineSuggestedPostParams\) \(bool, error\)](<#DeclineSuggestedPost>)
 - [func DeleteAllMessageReactions\(ctx context.Context, b \*client.Bot, p \*DeleteAllMessageReactionsParams\) \(bool, error\)](<#DeleteAllMessageReactions>)
+- [func DeleteBusinessAccountGift\(ctx context.Context, b \*client.Bot, p \*DeleteBusinessAccountGiftParams\) \(bool, error\)](<#DeleteBusinessAccountGift>)
 - [func DeleteBusinessMessages\(ctx context.Context, b \*client.Bot, p \*DeleteBusinessMessagesParams\) \(bool, error\)](<#DeleteBusinessMessages>)
 - [func DeleteChatPhoto\(ctx context.Context, b \*client.Bot, p \*DeleteChatPhotoParams\) \(bool, error\)](<#DeleteChatPhoto>)
 - [func DeleteChatStickerSet\(ctx context.Context, b \*client.Bot, p \*DeleteChatStickerSetParams\) \(bool, error\)](<#DeleteChatStickerSet>)
@@ -55,6 +57,13 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [func EditEphemeralMessageText\(ctx context.Context, b \*client.Bot, p \*EditEphemeralMessageTextParams\) \(bool, error\)](<#EditEphemeralMessageText>)
 - [func EditForumTopic\(ctx context.Context, b \*client.Bot, p \*EditForumTopicParams\) \(bool, error\)](<#EditForumTopic>)
 - [func EditGeneralForumTopic\(ctx context.Context, b \*client.Bot, p \*EditGeneralForumTopicParams\) \(bool, error\)](<#EditGeneralForumTopic>)
+- [func EditMessageCaption\(ctx context.Context, b \*client.Bot, p \*EditMessageCaptionParams\) \(bool, error\)](<#EditMessageCaption>)
+- [func EditMessageLiveLocation\(ctx context.Context, b \*client.Bot, p \*EditMessageLiveLocationParams\) \(bool, error\)](<#EditMessageLiveLocation>)
+- [func EditMessageMedia\(ctx context.Context, b \*client.Bot, p \*EditMessageMediaParams\) \(bool, error\)](<#EditMessageMedia>)
+- [func EditMessageReplyMarkup\(ctx context.Context, b \*client.Bot, p \*EditMessageReplyMarkupParams\) \(bool, error\)](<#EditMessageReplyMarkup>)
+- [func EditMessageText\(ctx context.Context, b \*client.Bot, p \*EditMessageTextParams\) \(bool, error\)](<#EditMessageText>)
+- [func EditMessageWidgetData\(ctx context.Context, b \*client.Bot, p \*EditMessageWidgetDataParams\) \(bool, error\)](<#EditMessageWidgetData>)
+- [func EditSharedWidgetData\(ctx context.Context, b \*client.Bot, p \*EditSharedWidgetDataParams\) \(bool, error\)](<#EditSharedWidgetData>)
 - [func EditUserStarSubscription\(ctx context.Context, b \*client.Bot, p \*EditUserStarSubscriptionParams\) \(bool, error\)](<#EditUserStarSubscription>)
 - [func ExportChatInviteLink\(ctx context.Context, b \*client.Bot, p \*ExportChatInviteLinkParams\) \(string, error\)](<#ExportChatInviteLink>)
 - [func GetChatMemberCount\(ctx context.Context, b \*client.Bot, p \*GetChatMemberCountParams\) \(int64, error\)](<#GetChatMemberCount>)
@@ -96,6 +105,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [func SetChatStickerSet\(ctx context.Context, b \*client.Bot, p \*SetChatStickerSetParams\) \(bool, error\)](<#SetChatStickerSet>)
 - [func SetChatTitle\(ctx context.Context, b \*client.Bot, p \*SetChatTitleParams\) \(bool, error\)](<#SetChatTitle>)
 - [func SetCustomEmojiStickerSetThumbnail\(ctx context.Context, b \*client.Bot, p \*SetCustomEmojiStickerSetThumbnailParams\) \(bool, error\)](<#SetCustomEmojiStickerSetThumbnail>)
+- [func SetGameScore\(ctx context.Context, b \*client.Bot, p \*SetGameScoreParams\) \(bool, error\)](<#SetGameScore>)
 - [func SetManagedBotAccessSettings\(ctx context.Context, b \*client.Bot, p \*SetManagedBotAccessSettingsParams\) \(bool, error\)](<#SetManagedBotAccessSettings>)
 - [func SetMessageReaction\(ctx context.Context, b \*client.Bot, p \*SetMessageReactionParams\) \(bool, error\)](<#SetMessageReaction>)
 - [func SetMyCommands\(ctx context.Context, b \*client.Bot, p \*SetMyCommandsParams\) \(bool, error\)](<#SetMyCommands>)
@@ -103,6 +113,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [func SetMyDescription\(ctx context.Context, b \*client.Bot, p \*SetMyDescriptionParams\) \(bool, error\)](<#SetMyDescription>)
 - [func SetMyName\(ctx context.Context, b \*client.Bot, p \*SetMyNameParams\) \(bool, error\)](<#SetMyName>)
 - [func SetMyProfilePhoto\(ctx context.Context, b \*client.Bot, p \*SetMyProfilePhotoParams\) \(bool, error\)](<#SetMyProfilePhoto>)
+- [func SetMySettings\(ctx context.Context, b \*client.Bot, p \*SetMySettingsParams\) \(bool, error\)](<#SetMySettings>)
 - [func SetMyShortDescription\(ctx context.Context, b \*client.Bot, p \*SetMyShortDescriptionParams\) \(bool, error\)](<#SetMyShortDescription>)
 - [func SetPassportDataErrors\(ctx context.Context, b \*client.Bot, p \*SetPassportDataErrorsParams\) \(bool, error\)](<#SetPassportDataErrors>)
 - [func SetStickerEmojiList\(ctx context.Context, b \*client.Bot, p \*SetStickerEmojiListParams\) \(bool, error\)](<#SetStickerEmojiList>)
@@ -113,6 +124,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [func SetStickerSetTitle\(ctx context.Context, b \*client.Bot, p \*SetStickerSetTitleParams\) \(bool, error\)](<#SetStickerSetTitle>)
 - [func SetUserEmojiStatus\(ctx context.Context, b \*client.Bot, p \*SetUserEmojiStatusParams\) \(bool, error\)](<#SetUserEmojiStatus>)
 - [func SetWebhook\(ctx context.Context, b \*client.Bot, p \*SetWebhookParams\) \(bool, error\)](<#SetWebhook>)
+- [func StopMessageLiveLocation\(ctx context.Context, b \*client.Bot, p \*StopMessageLiveLocationParams\) \(bool, error\)](<#StopMessageLiveLocation>)
 - [func TransferBusinessAccountStars\(ctx context.Context, b \*client.Bot, p \*TransferBusinessAccountStarsParams\) \(bool, error\)](<#TransferBusinessAccountStars>)
 - [func TransferGift\(ctx context.Context, b \*client.Bot, p \*TransferGiftParams\) \(bool, error\)](<#TransferGift>)
 - [func UnbanChatMember\(ctx context.Context, b \*client.Bot, p \*UnbanChatMemberParams\) \(bool, error\)](<#UnbanChatMember>)
@@ -136,8 +148,10 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type AnswerPreCheckoutQueryParams](<#AnswerPreCheckoutQueryParams>)
 - [type AnswerShippingQueryParams](<#AnswerShippingQueryParams>)
 - [type AnswerWebAppQueryParams](<#AnswerWebAppQueryParams>)
+- [type AnswerWidgetQueryParams](<#AnswerWidgetQueryParams>)
 - [type ApproveChatJoinRequestParams](<#ApproveChatJoinRequestParams>)
 - [type ApproveSuggestedPostParams](<#ApproveSuggestedPostParams>)
+- [type AreaPosition](<#AreaPosition>)
 - [type Audio](<#Audio>)
 - [type BackgroundFill](<#BackgroundFill>)
   - [func UnmarshalBackgroundFill\(data \[\]byte\) \(BackgroundFill, error\)](<#UnmarshalBackgroundFill>)
@@ -187,6 +201,8 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type BotCommandScopeType](<#BotCommandScopeType>)
 - [type BotDescription](<#BotDescription>)
   - [func GetMyDescription\(ctx context.Context, b \*client.Bot, p \*GetMyDescriptionParams\) \(\*BotDescription, error\)](<#GetMyDescription>)
+- [type BotFullInfo](<#BotFullInfo>)
+  - [func GetMe\(ctx context.Context, b \*client.Bot, p \*GetMeParams\) \(\*BotFullInfo, error\)](<#GetMe>)
 - [type BotName](<#BotName>)
   - [func GetMyName\(ctx context.Context, b \*client.Bot, p \*GetMyNameParams\) \(\*BotName, error\)](<#GetMyName>)
 - [type BotShortDescription](<#BotShortDescription>)
@@ -204,6 +220,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type CallbackGame](<#CallbackGame>)
 - [type CallbackQuery](<#CallbackQuery>)
   - [func \(m \*CallbackQuery\) UnmarshalJSON\(data \[\]byte\) error](<#CallbackQuery.UnmarshalJSON>)
+- [type CallbackQueryMode](<#CallbackQueryMode>)
 - [type Chat](<#Chat>)
 - [type ChatAdministratorRights](<#ChatAdministratorRights>)
   - [func GetMyDefaultAdministratorRights\(ctx context.Context, b \*client.Bot, p \*GetMyDefaultAdministratorRightsParams\) \(\*ChatAdministratorRights, error\)](<#GetMyDefaultAdministratorRights>)
@@ -265,6 +282,17 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type ChatOwnerLeft](<#ChatOwnerLeft>)
 - [type ChatPermissions](<#ChatPermissions>)
 - [type ChatPhoto](<#ChatPhoto>)
+- [type ChatShareTheme](<#ChatShareTheme>)
+  - [func UnmarshalChatShareTheme\(data \[\]byte\) \(ChatShareTheme, error\)](<#UnmarshalChatShareTheme>)
+- [type ChatShareThemeBackdrop](<#ChatShareThemeBackdrop>)
+- [type ChatShareThemeBackdrops](<#ChatShareThemeBackdrops>)
+  - [func GetChatShareThemeBackdrops\(ctx context.Context, b \*client.Bot, p \*GetChatShareThemeBackdropsParams\) \(\*ChatShareThemeBackdrops, error\)](<#GetChatShareThemeBackdrops>)
+- [type ChatShareThemeEmoji](<#ChatShareThemeEmoji>)
+  - [func \(v \*ChatShareThemeEmoji\) MarshalJSON\(\) \(\[\]byte, error\)](<#ChatShareThemeEmoji.MarshalJSON>)
+  - [func \(m \*ChatShareThemeEmoji\) UnmarshalJSON\(data \[\]byte\) error](<#ChatShareThemeEmoji.UnmarshalJSON>)
+- [type ChatShareThemeType](<#ChatShareThemeType>)
+- [type ChatShareThemeUniqueGift](<#ChatShareThemeUniqueGift>)
+  - [func \(v \*ChatShareThemeUniqueGift\) MarshalJSON\(\) \(\[\]byte, error\)](<#ChatShareThemeUniqueGift.MarshalJSON>)
 - [type ChatShared](<#ChatShared>)
 - [type ChatType](<#ChatType>)
 - [type Checklist](<#Checklist>)
@@ -292,6 +320,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type DeclineChatJoinRequestParams](<#DeclineChatJoinRequestParams>)
 - [type DeclineSuggestedPostParams](<#DeclineSuggestedPostParams>)
 - [type DeleteAllMessageReactionsParams](<#DeleteAllMessageReactionsParams>)
+- [type DeleteBusinessAccountGiftParams](<#DeleteBusinessAccountGiftParams>)
 - [type DeleteBusinessMessagesParams](<#DeleteBusinessMessagesParams>)
 - [type DeleteChatPhotoParams](<#DeleteChatPhotoParams>)
 - [type DeleteChatStickerSetParams](<#DeleteChatStickerSetParams>)
@@ -331,8 +360,17 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
   - [func \(p \*EditMessageMediaParams\) MultipartFiles\(\) \[\]client.MultipartFile](<#EditMessageMediaParams.MultipartFiles>)
 - [type EditMessageReplyMarkupParams](<#EditMessageReplyMarkupParams>)
 - [type EditMessageTextParams](<#EditMessageTextParams>)
+- [type EditMessageWidgetDataParams](<#EditMessageWidgetDataParams>)
+- [type EditSharedWidgetDataParams](<#EditSharedWidgetDataParams>)
 - [type EditStoryParams](<#EditStoryParams>)
 - [type EditUserStarSubscriptionParams](<#EditUserStarSubscriptionParams>)
+- [type EmojiType](<#EmojiType>)
+  - [func UnmarshalEmojiType\(data \[\]byte\) \(EmojiType, error\)](<#UnmarshalEmojiType>)
+- [type EmojiTypeCustomEmoji](<#EmojiTypeCustomEmoji>)
+  - [func \(v \*EmojiTypeCustomEmoji\) MarshalJSON\(\) \(\[\]byte, error\)](<#EmojiTypeCustomEmoji.MarshalJSON>)
+- [type EmojiTypeEmoji](<#EmojiTypeEmoji>)
+  - [func \(v \*EmojiTypeEmoji\) MarshalJSON\(\) \(\[\]byte, error\)](<#EmojiTypeEmoji.MarshalJSON>)
+- [type EmojiTypeKind](<#EmojiTypeKind>)
 - [type EncryptedCredentials](<#EncryptedCredentials>)
 - [type EncryptedPassportElement](<#EncryptedPassportElement>)
 - [type EncryptedPassportElementType](<#EncryptedPassportElementType>)
@@ -368,6 +406,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type GetChatMemberParams](<#GetChatMemberParams>)
 - [type GetChatMenuButtonParams](<#GetChatMenuButtonParams>)
 - [type GetChatParams](<#GetChatParams>)
+- [type GetChatShareThemeBackdropsParams](<#GetChatShareThemeBackdropsParams>)
 - [type GetCustomEmojiStickersParams](<#GetCustomEmojiStickersParams>)
 - [type GetFileParams](<#GetFileParams>)
 - [type GetForumTopicIconStickersParams](<#GetForumTopicIconStickersParams>)
@@ -383,6 +422,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type GetMyStarBalanceParams](<#GetMyStarBalanceParams>)
 - [type GetStarTransactionsParams](<#GetStarTransactionsParams>)
 - [type GetStickerSetParams](<#GetStickerSetParams>)
+- [type GetUniqueGiftParams](<#GetUniqueGiftParams>)
 - [type GetUpdatesParams](<#GetUpdatesParams>)
 - [type GetUserChatBoostsParams](<#GetUserChatBoostsParams>)
 - [type GetUserGiftsParams](<#GetUserGiftsParams>)
@@ -577,6 +617,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
   - [func \(m \*InputRichMessage\) UnmarshalJSON\(data \[\]byte\) error](<#InputRichMessage.UnmarshalJSON>)
 - [type InputRichMessageContent](<#InputRichMessageContent>)
 - [type InputRichMessageMedia](<#InputRichMessageMedia>)
+- [type InputSharedWidgetMessageContent](<#InputSharedWidgetMessageContent>)
 - [type InputSticker](<#InputSticker>)
 - [type InputStickerFormat](<#InputStickerFormat>)
 - [type InputStoryContent](<#InputStoryContent>)
@@ -588,6 +629,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
   - [func \(v \*InputStoryContentVideo\) MarshalJSON\(\) \(\[\]byte, error\)](<#InputStoryContentVideo.MarshalJSON>)
 - [type InputTextMessageContent](<#InputTextMessageContent>)
 - [type InputVenueMessageContent](<#InputVenueMessageContent>)
+- [type InputWidgetMessageContent](<#InputWidgetMessageContent>)
 - [type Invoice](<#Invoice>)
 - [type KeyboardButton](<#KeyboardButton>)
 - [type KeyboardButtonPollType](<#KeyboardButtonPollType>)
@@ -611,7 +653,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type MaybeInaccessibleMessage](<#MaybeInaccessibleMessage>)
   - [func UnmarshalMaybeInaccessibleMessage\(data \[\]byte\) \(MaybeInaccessibleMessage, error\)](<#UnmarshalMaybeInaccessibleMessage>)
 - [type MeCache](<#MeCache>)
-  - [func \(c \*MeCache\) Get\(ctx context.Context, b \*client.Bot\) \(\*User, error\)](<#MeCache.Get>)
+  - [func \(c \*MeCache\) Get\(ctx context.Context, b \*client.Bot\) \(\*BotFullInfo, error\)](<#MeCache.Get>)
   - [func \(c \*MeCache\) Reset\(\)](<#MeCache.Reset>)
 - [type MenuButton](<#MenuButton>)
   - [func GetChatMenuButton\(ctx context.Context, b \*client.Bot, p \*GetChatMenuButtonParams\) \(MenuButton, error\)](<#GetChatMenuButton>)
@@ -643,11 +685,13 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
   - [func SendPhoto\(ctx context.Context, b \*client.Bot, p \*SendPhotoParams\) \(\*Message, error\)](<#SendPhoto>)
   - [func SendPoll\(ctx context.Context, b \*client.Bot, p \*SendPollParams\) \(\*Message, error\)](<#SendPoll>)
   - [func SendRichMessage\(ctx context.Context, b \*client.Bot, p \*SendRichMessageParams\) \(\*Message, error\)](<#SendRichMessage>)
+  - [func SendSharedWidget\(ctx context.Context, b \*client.Bot, p \*SendSharedWidgetParams\) \(\*Message, error\)](<#SendSharedWidget>)
   - [func SendSticker\(ctx context.Context, b \*client.Bot, p \*SendStickerParams\) \(\*Message, error\)](<#SendSticker>)
   - [func SendVenue\(ctx context.Context, b \*client.Bot, p \*SendVenueParams\) \(\*Message, error\)](<#SendVenue>)
   - [func SendVideo\(ctx context.Context, b \*client.Bot, p \*SendVideoParams\) \(\*Message, error\)](<#SendVideo>)
   - [func SendVideoNote\(ctx context.Context, b \*client.Bot, p \*SendVideoNoteParams\) \(\*Message, error\)](<#SendVideoNote>)
   - [func SendVoice\(ctx context.Context, b \*client.Bot, p \*SendVoiceParams\) \(\*Message, error\)](<#SendVoice>)
+  - [func SendWidget\(ctx context.Context, b \*client.Bot, p \*SendWidgetParams\) \(\*Message, error\)](<#SendWidget>)
   - [func \(m \*Message\) GetSender\(\) \*Sender](<#Message.GetSender>)
   - [func \(m \*Message\) UnmarshalJSON\(data \[\]byte\) error](<#Message.UnmarshalJSON>)
 - [type MessageAutoDeleteTimerChanged](<#MessageAutoDeleteTimerChanged>)
@@ -659,13 +703,6 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
   - [func CopyMessages\(ctx context.Context, b \*client.Bot, p \*CopyMessagesParams\) \(\[\]MessageId, error\)](<#CopyMessages>)
   - [func ForwardMessages\(ctx context.Context, b \*client.Bot, p \*ForwardMessagesParams\) \(\[\]MessageId, error\)](<#ForwardMessages>)
 - [type MessageOrBool](<#MessageOrBool>)
-  - [func EditMessageCaption\(ctx context.Context, b \*client.Bot, p \*EditMessageCaptionParams\) \(\*MessageOrBool, error\)](<#EditMessageCaption>)
-  - [func EditMessageLiveLocation\(ctx context.Context, b \*client.Bot, p \*EditMessageLiveLocationParams\) \(\*MessageOrBool, error\)](<#EditMessageLiveLocation>)
-  - [func EditMessageMedia\(ctx context.Context, b \*client.Bot, p \*EditMessageMediaParams\) \(\*MessageOrBool, error\)](<#EditMessageMedia>)
-  - [func EditMessageReplyMarkup\(ctx context.Context, b \*client.Bot, p \*EditMessageReplyMarkupParams\) \(\*MessageOrBool, error\)](<#EditMessageReplyMarkup>)
-  - [func EditMessageText\(ctx context.Context, b \*client.Bot, p \*EditMessageTextParams\) \(\*MessageOrBool, error\)](<#EditMessageText>)
-  - [func SetGameScore\(ctx context.Context, b \*client.Bot, p \*SetGameScoreParams\) \(\*MessageOrBool, error\)](<#SetGameScore>)
-  - [func StopMessageLiveLocation\(ctx context.Context, b \*client.Bot, p \*StopMessageLiveLocationParams\) \(\*MessageOrBool, error\)](<#StopMessageLiveLocation>)
   - [func \(m \*MessageOrBool\) UnmarshalJSON\(data \[\]byte\) error](<#MessageOrBool.UnmarshalJSON>)
 - [type MessageOrigin](<#MessageOrigin>)
   - [func UnmarshalMessageOrigin\(data \[\]byte\) \(MessageOrigin, error\)](<#UnmarshalMessageOrigin>)
@@ -710,6 +747,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type PaidMediaVideo](<#PaidMediaVideo>)
   - [func \(v \*PaidMediaVideo\) MarshalJSON\(\) \(\[\]byte, error\)](<#PaidMediaVideo.MarshalJSON>)
 - [type PaidMessagePriceChanged](<#PaidMessagePriceChanged>)
+- [type PaidMessagesWaived](<#PaidMessagesWaived>)
 - [type ParseMode](<#ParseMode>)
 - [type PassportData](<#PassportData>)
 - [type PassportElementError](<#PassportElementError>)
@@ -787,6 +825,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type ReplyKeyboardMarkup](<#ReplyKeyboardMarkup>)
 - [type ReplyKeyboardRemove](<#ReplyKeyboardRemove>)
 - [type ReplyParameters](<#ReplyParameters>)
+  - [func \(m \*ReplyParameters\) UnmarshalJSON\(data \[\]byte\) error](<#ReplyParameters.UnmarshalJSON>)
 - [type RepostStoryParams](<#RepostStoryParams>)
 - [type ResponseParameters](<#ResponseParameters>)
 - [type RestrictChatMemberParams](<#RestrictChatMemberParams>)
@@ -952,6 +991,9 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type RichTextTextMention](<#RichTextTextMention>)
   - [func \(v \*RichTextTextMention\) MarshalJSON\(\) \(\[\]byte, error\)](<#RichTextTextMention.MarshalJSON>)
   - [func \(m \*RichTextTextMention\) UnmarshalJSON\(data \[\]byte\) error](<#RichTextTextMention.UnmarshalJSON>)
+- [type RichTextTonAddress](<#RichTextTonAddress>)
+  - [func \(v \*RichTextTonAddress\) MarshalJSON\(\) \(\[\]byte, error\)](<#RichTextTonAddress.MarshalJSON>)
+  - [func \(m \*RichTextTonAddress\) UnmarshalJSON\(data \[\]byte\) error](<#RichTextTonAddress.UnmarshalJSON>)
 - [type RichTextType](<#RichTextType>)
 - [type RichTextUnderline](<#RichTextUnderline>)
   - [func \(v \*RichTextUnderline\) MarshalJSON\(\) \(\[\]byte, error\)](<#RichTextUnderline.MarshalJSON>)
@@ -1003,6 +1045,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type SendPollParams](<#SendPollParams>)
 - [type SendRichMessageDraftParams](<#SendRichMessageDraftParams>)
 - [type SendRichMessageParams](<#SendRichMessageParams>)
+- [type SendSharedWidgetParams](<#SendSharedWidgetParams>)
 - [type SendStickerParams](<#SendStickerParams>)
   - [func \(p \*SendStickerParams\) HasFile\(\) bool](<#SendStickerParams.HasFile>)
   - [func \(p \*SendStickerParams\) MultipartFields\(\) map\[string\]string](<#SendStickerParams.MultipartFields>)
@@ -1020,6 +1063,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
   - [func \(p \*SendVoiceParams\) HasFile\(\) bool](<#SendVoiceParams.HasFile>)
   - [func \(p \*SendVoiceParams\) MultipartFields\(\) map\[string\]string](<#SendVoiceParams.MultipartFields>)
   - [func \(p \*SendVoiceParams\) MultipartFiles\(\) \[\]client.MultipartFile](<#SendVoiceParams.MultipartFiles>)
+- [type SendWidgetParams](<#SendWidgetParams>)
 - [type Sender](<#Sender>)
   - [func \(s \*Sender\) ID\(\) int64](<#Sender.ID>)
   - [func \(s \*Sender\) IsAnonymousAdmin\(\) bool](<#Sender.IsAnonymousAdmin>)
@@ -1053,6 +1097,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type SetMyDescriptionParams](<#SetMyDescriptionParams>)
 - [type SetMyNameParams](<#SetMyNameParams>)
 - [type SetMyProfilePhotoParams](<#SetMyProfilePhotoParams>)
+- [type SetMySettingsParams](<#SetMySettingsParams>)
 - [type SetMyShortDescriptionParams](<#SetMyShortDescriptionParams>)
 - [type SetPassportDataErrorsParams](<#SetPassportDataErrorsParams>)
 - [type SetStickerEmojiListParams](<#SetStickerEmojiListParams>)
@@ -1070,6 +1115,8 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
   - [func \(p \*SetWebhookParams\) MultipartFields\(\) map\[string\]string](<#SetWebhookParams.MultipartFields>)
   - [func \(p \*SetWebhookParams\) MultipartFiles\(\) \[\]client.MultipartFile](<#SetWebhookParams.MultipartFiles>)
 - [type SharedUser](<#SharedUser>)
+- [type SharedWidgetQuery](<#SharedWidgetQuery>)
+  - [func \(m \*SharedWidgetQuery\) UnmarshalJSON\(data \[\]byte\) error](<#SharedWidgetQuery.UnmarshalJSON>)
 - [type ShippingAddress](<#ShippingAddress>)
 - [type ShippingOption](<#ShippingOption>)
 - [type ShippingQuery](<#ShippingQuery>)
@@ -1094,7 +1141,6 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
   - [func RepostStory\(ctx context.Context, b \*client.Bot, p \*RepostStoryParams\) \(\*Story, error\)](<#RepostStory>)
 - [type StoryArea](<#StoryArea>)
   - [func \(m \*StoryArea\) UnmarshalJSON\(data \[\]byte\) error](<#StoryArea.UnmarshalJSON>)
-- [type StoryAreaPosition](<#StoryAreaPosition>)
 - [type StoryAreaType](<#StoryAreaType>)
   - [func UnmarshalStoryAreaType\(data \[\]byte\) \(StoryAreaType, error\)](<#UnmarshalStoryAreaType>)
 - [type StoryAreaTypeKind](<#StoryAreaTypeKind>)
@@ -1123,6 +1169,12 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type SuggestedPostRefundedReason](<#SuggestedPostRefundedReason>)
 - [type SwitchInlineQueryChosenChat](<#SwitchInlineQueryChosenChat>)
 - [type TextQuote](<#TextQuote>)
+  - [func \(m \*TextQuote\) UnmarshalJSON\(data \[\]byte\) error](<#TextQuote.UnmarshalJSON>)
+- [type TonNft](<#TonNft>)
+- [type TonNftAttribute](<#TonNftAttribute>)
+- [type TonWalletCard](<#TonWalletCard>)
+- [type TonWalletCardSticker](<#TonWalletCardSticker>)
+- [type TonWalletTransfer](<#TonWalletTransfer>)
 - [type TransactionPartner](<#TransactionPartner>)
   - [func UnmarshalTransactionPartner\(data \[\]byte\) \(TransactionPartner, error\)](<#UnmarshalTransactionPartner>)
 - [type TransactionPartnerAffiliateProgram](<#TransactionPartnerAffiliateProgram>)
@@ -1149,6 +1201,7 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type UnbanChatSenderChatParams](<#UnbanChatSenderChatParams>)
 - [type UnhideGeneralForumTopicParams](<#UnhideGeneralForumTopicParams>)
 - [type UniqueGift](<#UniqueGift>)
+  - [func GetUniqueGift\(ctx context.Context, b \*client.Bot, p \*GetUniqueGiftParams\) \(\*UniqueGift, error\)](<#GetUniqueGift>)
 - [type UniqueGiftBackdrop](<#UniqueGiftBackdrop>)
 - [type UniqueGiftBackdropColors](<#UniqueGiftBackdropColors>)
 - [type UniqueGiftColors](<#UniqueGiftColors>)
@@ -1170,7 +1223,6 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
   - [func \(p \*UploadStickerFileParams\) MultipartFields\(\) map\[string\]string](<#UploadStickerFileParams.MultipartFields>)
   - [func \(p \*UploadStickerFileParams\) MultipartFiles\(\) \[\]client.MultipartFile](<#UploadStickerFileParams.MultipartFiles>)
 - [type User](<#User>)
-  - [func GetMe\(ctx context.Context, b \*client.Bot, p \*GetMeParams\) \(\*User, error\)](<#GetMe>)
 - [type UserChatBoosts](<#UserChatBoosts>)
   - [func GetUserChatBoosts\(ctx context.Context, b \*client.Bot, p \*GetUserChatBoostsParams\) \(\*UserChatBoosts, error\)](<#GetUserChatBoosts>)
 - [type UserProfileAudios](<#UserProfileAudios>)
@@ -1194,11 +1246,24 @@ Package api contains the Telegram Bot API object types and method wrappers, gene
 - [type WebAppInfo](<#WebAppInfo>)
 - [type WebhookInfo](<#WebhookInfo>)
   - [func GetWebhookInfo\(ctx context.Context, b \*client.Bot, p \*GetWebhookInfoParams\) \(\*WebhookInfo, error\)](<#GetWebhookInfo>)
+- [type Widget](<#Widget>)
+- [type WidgetQuery](<#WidgetQuery>)
+  - [func \(m \*WidgetQuery\) UnmarshalJSON\(data \[\]byte\) error](<#WidgetQuery.UnmarshalJSON>)
+- [type WidgetQueryType](<#WidgetQueryType>)
+  - [func UnmarshalWidgetQueryType\(data \[\]byte\) \(WidgetQueryType, error\)](<#UnmarshalWidgetQueryType>)
+- [type WidgetQueryTypeData](<#WidgetQueryTypeData>)
+  - [func \(v \*WidgetQueryTypeData\) MarshalJSON\(\) \(\[\]byte, error\)](<#WidgetQueryTypeData.MarshalJSON>)
+- [type WidgetQueryTypeKind](<#WidgetQueryTypeKind>)
+- [type WidgetQueryTypeSentTransaction](<#WidgetQueryTypeSentTransaction>)
+  - [func \(v \*WidgetQueryTypeSentTransaction\) MarshalJSON\(\) \(\[\]byte, error\)](<#WidgetQueryTypeSentTransaction.MarshalJSON>)
+- [type WidgetQueryTypeSignData](<#WidgetQueryTypeSignData>)
+  - [func \(v \*WidgetQueryTypeSignData\) MarshalJSON\(\) \(\[\]byte, error\)](<#WidgetQueryTypeSignData.MarshalJSON>)
+- [type WidgetQueryWallet](<#WidgetQueryWallet>)
 - [type WriteAccessAllowed](<#WriteAccessAllowed>)
 
 
 <a name="AddStickerToSet"></a>
-## func [AddStickerToSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4854>)
+## func [AddStickerToSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5119>)
 
 ```go
 func AddStickerToSet(ctx context.Context, b *client.Bot, p *AddStickerToSetParams) (bool, error)
@@ -1209,7 +1274,7 @@ AddStickerToSet calls the addStickerToSet Telegram Bot API method.
 Use this method to add a new sticker to a set created by the bot. Emoji sticker sets can have up to 200 stickers. Other sticker sets can have up to 120 stickers. Returns True on success.
 
 <a name="AnswerCallbackQuery"></a>
-## func [AnswerCallbackQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3123>)
+## func [AnswerCallbackQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3244>)
 
 ```go
 func AnswerCallbackQuery(ctx context.Context, b *client.Bot, p *AnswerCallbackQueryParams) (bool, error)
@@ -1217,10 +1282,10 @@ func AnswerCallbackQuery(ctx context.Context, b *client.Bot, p *AnswerCallbackQu
 
 AnswerCallbackQuery calls the answerCallbackQuery Telegram Bot API method.
 
-Use this method to send answers to callback queries sent from inline keyboards. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned. Alternatively, the user can be redirected to the specified Game URL. For this option to work, you must first create a game for your bot via @BotFather and accept the terms. Otherwise, you may use links like t.me/your\_bot?start=XXXX that open your bot with a parameter.
+Use this method to send answers to callback queries sent from inline keyboards or rich messages. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned. Alternatively, the user can be redirected to the specified Game URL. For this option to work, you must first create a game for your bot via @BotFather and accept the terms. Otherwise, you may use links like t.me/your\_bot?start=XXXX that open your bot with a parameter.
 
 <a name="AnswerChatJoinRequestQuery"></a>
-## func [AnswerChatJoinRequestQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2569>)
+## func [AnswerChatJoinRequestQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2677>)
 
 ```go
 func AnswerChatJoinRequestQuery(ctx context.Context, b *client.Bot, p *AnswerChatJoinRequestQueryParams) (bool, error)
@@ -1231,7 +1296,7 @@ AnswerChatJoinRequestQuery calls the answerChatJoinRequestQuery Telegram Bot API
 Use this method to process a received chat join request query. Returns True on success.
 
 <a name="AnswerInlineQuery"></a>
-## func [AnswerInlineQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5147>)
+## func [AnswerInlineQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5412>)
 
 ```go
 func AnswerInlineQuery(ctx context.Context, b *client.Bot, p *AnswerInlineQueryParams) (bool, error)
@@ -1242,7 +1307,7 @@ AnswerInlineQuery calls the answerInlineQuery Telegram Bot API method.
 Use this method to send answers to an inline query. On success, True is returned.No more than 50 results per query are allowed.
 
 <a name="AnswerPreCheckoutQuery"></a>
-## func [AnswerPreCheckoutQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5319>)
+## func [AnswerPreCheckoutQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5584>)
 
 ```go
 func AnswerPreCheckoutQuery(ctx context.Context, b *client.Bot, p *AnswerPreCheckoutQueryParams) (bool, error)
@@ -1253,7 +1318,7 @@ AnswerPreCheckoutQuery calls the answerPreCheckoutQuery Telegram Bot API method.
 Once the user has confirmed their payment and shipping details, the Bot API sends the final confirmation in the form of an Update with the field pre\_checkout\_query. Use this method to respond to such pre\-checkout queries. On success, True is returned. Note: The Bot API must receive an answer within 10 seconds after the pre\-checkout query was sent.
 
 <a name="AnswerShippingQuery"></a>
-## func [AnswerShippingQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5300>)
+## func [AnswerShippingQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5565>)
 
 ```go
 func AnswerShippingQuery(ctx context.Context, b *client.Bot, p *AnswerShippingQueryParams) (bool, error)
@@ -1263,8 +1328,19 @@ AnswerShippingQuery calls the answerShippingQuery Telegram Bot API method.
 
 If you sent an invoice requesting a shipping address and the parameter is\_flexible was specified, the Bot API will send an Update with a shipping\_query field to the bot. Use this method to reply to shipping queries. On success, True is returned.
 
+<a name="AnswerWidgetQuery"></a>
+## func [AnswerWidgetQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3261>)
+
+```go
+func AnswerWidgetQuery(ctx context.Context, b *client.Bot, p *AnswerWidgetQueryParams) (bool, error)
+```
+
+AnswerWidgetQuery calls the answerWidgetQuery Telegram Bot API method.
+
+Use this method to send an answer to a query from a widget. The query must be answered within 15 seconds. The answer is received only by the widget that sent the query and doesn't change data of the widget; use editMessageWidgetData or editSharedWidgetData to change it. On success, True is returned.
+
 <a name="ApproveChatJoinRequest"></a>
-## func [ApproveChatJoinRequest](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2535>)
+## func [ApproveChatJoinRequest](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2643>)
 
 ```go
 func ApproveChatJoinRequest(ctx context.Context, b *client.Bot, p *ApproveChatJoinRequestParams) (bool, error)
@@ -1275,7 +1351,7 @@ ApproveChatJoinRequest calls the approveChatJoinRequest Telegram Bot API method.
 Use this method to approve a chat join request. The bot must be an administrator in the chat for this to work and must have the can\_invite\_users administrator right. Returns True on success.
 
 <a name="ApproveSuggestedPost"></a>
-## func [ApproveSuggestedPost](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4507>)
+## func [ApproveSuggestedPost](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4770>)
 
 ```go
 func ApproveSuggestedPost(ctx context.Context, b *client.Bot, p *ApproveSuggestedPostParams) (bool, error)
@@ -1286,7 +1362,7 @@ ApproveSuggestedPost calls the approveSuggestedPost Telegram Bot API method.
 Use this method to approve a suggested post in a direct messages chat. The bot must have the 'can\_post\_messages' administrator right in the corresponding channel chat. Returns True on success.
 
 <a name="BanChatMember"></a>
-## func [BanChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2210>)
+## func [BanChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2318>)
 
 ```go
 func BanChatMember(ctx context.Context, b *client.Bot, p *BanChatMemberParams) (bool, error)
@@ -1297,7 +1373,7 @@ BanChatMember calls the banChatMember Telegram Bot API method.
 Use this method to ban a user in a group, a supergroup or a channel. In the case of supergroups and channels, the user will not be able to return to the chat on their own using invite links, etc., unless unbanned first. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
 
 <a name="BanChatSenderChat"></a>
-## func [BanChatSenderChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2360>)
+## func [BanChatSenderChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2468>)
 
 ```go
 func BanChatSenderChat(ctx context.Context, b *client.Bot, p *BanChatSenderChatParams) (bool, error)
@@ -1319,7 +1395,7 @@ Close calls the close Telegram Bot API method.
 Use this method to close the bot instance before moving it from one local server to another. You need to delete the webhook before calling this method to ensure that the bot isn't launched again after server restart. The method will return error 429 in the first 10 minutes after the bot is launched. Returns True on success. Requires no parameters.
 
 <a name="CloseForumTopic"></a>
-## func [CloseForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2955>)
+## func [CloseForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3076>)
 
 ```go
 func CloseForumTopic(ctx context.Context, b *client.Bot, p *CloseForumTopicParams) (bool, error)
@@ -1327,10 +1403,10 @@ func CloseForumTopic(ctx context.Context, b *client.Bot, p *CloseForumTopicParam
 
 CloseForumTopic calls the closeForumTopic Telegram Bot API method.
 
-Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights, unless it is the creator of the topic. Returns True on success.
+Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right, unless it is the creator of the topic. Returns True on success.
 
 <a name="CloseGeneralForumTopic"></a>
-## func [CloseGeneralForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3038>)
+## func [CloseGeneralForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3159>)
 
 ```go
 func CloseGeneralForumTopic(ctx context.Context, b *client.Bot, p *CloseGeneralForumTopicParams) (bool, error)
@@ -1338,10 +1414,10 @@ func CloseGeneralForumTopic(ctx context.Context, b *client.Bot, p *CloseGeneralF
 
 CloseGeneralForumTopic calls the closeGeneralForumTopic Telegram Bot API method.
 
-Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights. Returns True on success.
+Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right. Returns True on success.
 
 <a name="ConvertGiftToStars"></a>
-## func [ConvertGiftToStars](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3904>)
+## func [ConvertGiftToStars](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4108>)
 
 ```go
 func ConvertGiftToStars(ctx context.Context, b *client.Bot, p *ConvertGiftToStarsParams) (bool, error)
@@ -1352,7 +1428,7 @@ ConvertGiftToStars calls the convertGiftToStars Telegram Bot API method.
 Converts a given regular gift to Telegram Stars. Requires the can\_convert\_gifts\_to\_stars business bot right. Returns True on success.
 
 <a name="CreateInvoiceLink"></a>
-## func [CreateInvoiceLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5279>)
+## func [CreateInvoiceLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5544>)
 
 ```go
 func CreateInvoiceLink(ctx context.Context, b *client.Bot, p *CreateInvoiceLinkParams) (string, error)
@@ -1363,7 +1439,7 @@ CreateInvoiceLink calls the createInvoiceLink Telegram Bot API method.
 Use this method to create a link for an invoice. Returns the created invoice link as String on success.
 
 <a name="CreateNewStickerSet"></a>
-## func [CreateNewStickerSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4835>)
+## func [CreateNewStickerSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5100>)
 
 ```go
 func CreateNewStickerSet(ctx context.Context, b *client.Bot, p *CreateNewStickerSetParams) (bool, error)
@@ -1374,7 +1450,7 @@ CreateNewStickerSet calls the createNewStickerSet Telegram Bot API method.
 Use this method to create a new sticker set owned by a user. The bot will be able to edit the sticker set thus created. Returns True on success.
 
 <a name="DeclineChatJoinRequest"></a>
-## func [DeclineChatJoinRequest](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2552>)
+## func [DeclineChatJoinRequest](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2660>)
 
 ```go
 func DeclineChatJoinRequest(ctx context.Context, b *client.Bot, p *DeclineChatJoinRequestParams) (bool, error)
@@ -1385,7 +1461,7 @@ DeclineChatJoinRequest calls the declineChatJoinRequest Telegram Bot API method.
 Use this method to decline a chat join request. The bot must be an administrator in the chat for this to work and must have the can\_invite\_users administrator right. Returns True on success.
 
 <a name="DeclineSuggestedPost"></a>
-## func [DeclineSuggestedPost](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4526>)
+## func [DeclineSuggestedPost](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4789>)
 
 ```go
 func DeclineSuggestedPost(ctx context.Context, b *client.Bot, p *DeclineSuggestedPostParams) (bool, error)
@@ -1396,7 +1472,7 @@ DeclineSuggestedPost calls the declineSuggestedPost Telegram Bot API method.
 Use this method to decline a suggested post in a direct messages chat. The bot must have the 'can\_manage\_direct\_messages' administrator right in the corresponding channel chat. Returns True on success.
 
 <a name="DeleteAllMessageReactions"></a>
-## func [DeleteAllMessageReactions](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4619>)
+## func [DeleteAllMessageReactions](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4882>)
 
 ```go
 func DeleteAllMessageReactions(ctx context.Context, b *client.Bot, p *DeleteAllMessageReactionsParams) (bool, error)
@@ -1406,8 +1482,19 @@ DeleteAllMessageReactions calls the deleteAllMessageReactions Telegram Bot API m
 
 Use this method to remove up to 10000 recent reactions in a group or a supergroup chat added by a given user or chat. The bot must have the 'can\_delete\_messages' administrator right in the chat. Returns True on success.
 
+<a name="DeleteBusinessAccountGift"></a>
+## func [DeleteBusinessAccountGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4167>)
+
+```go
+func DeleteBusinessAccountGift(ctx context.Context, b *client.Bot, p *DeleteBusinessAccountGiftParams) (bool, error)
+```
+
+DeleteBusinessAccountGift calls the deleteBusinessAccountGift Telegram Bot API method.
+
+Deletes a regular gift owned by a managed business account without receiving Telegram Stars for it. Requires the can\_convert\_gifts\_to\_stars business bot right. The gift can be deleted only if it isn't limited \(the field total\_count of the Gift is omitted\) and wasn't refunded. Returns True on success.
+
 <a name="DeleteBusinessMessages"></a>
-## func [DeleteBusinessMessages](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3646>)
+## func [DeleteBusinessMessages](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3835>)
 
 ```go
 func DeleteBusinessMessages(ctx context.Context, b *client.Bot, p *DeleteBusinessMessagesParams) (bool, error)
@@ -1415,10 +1502,10 @@ func DeleteBusinessMessages(ctx context.Context, b *client.Bot, p *DeleteBusines
 
 DeleteBusinessMessages calls the deleteBusinessMessages Telegram Bot API method.
 
-Delete messages on behalf of a business account. Requires the can\_delete\_sent\_messages business bot right to delete messages sent by the bot itself, or the can\_delete\_all\_messages business bot right to delete any message. Returns True on success.
+Deletes messages on behalf of a business account. Requires the can\_delete\_sent\_messages business bot right to delete messages sent by the bot itself, or the can\_delete\_all\_messages business bot right to delete any message. Returns True on success.
 
 <a name="DeleteChatPhoto"></a>
-## func [DeleteChatPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2646>)
+## func [DeleteChatPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2754>)
 
 ```go
 func DeleteChatPhoto(ctx context.Context, b *client.Bot, p *DeleteChatPhotoParams) (bool, error)
@@ -1429,7 +1516,7 @@ DeleteChatPhoto calls the deleteChatPhoto Telegram Bot API method.
 Use this method to delete a chat photo. Photos can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
 
 <a name="DeleteChatStickerSet"></a>
-## func [DeleteChatStickerSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2883>)
+## func [DeleteChatStickerSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3004>)
 
 ```go
 func DeleteChatStickerSet(ctx context.Context, b *client.Bot, p *DeleteChatStickerSetParams) (bool, error)
@@ -1440,7 +1527,7 @@ DeleteChatStickerSet calls the deleteChatStickerSet Telegram Bot API method.
 Use this method to delete a group sticker set from a supergroup. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Use the field can\_set\_sticker\_set optionally returned in getChat requests to check if the bot can use this method. Returns True on success.
 
 <a name="DeleteEphemeralMessage"></a>
-## func [DeleteEphemeralMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4579>)
+## func [DeleteEphemeralMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4842>)
 
 ```go
 func DeleteEphemeralMessage(ctx context.Context, b *client.Bot, p *DeleteEphemeralMessageParams) (bool, error)
@@ -1451,7 +1538,7 @@ DeleteEphemeralMessage calls the deleteEphemeralMessage Telegram Bot API method.
 Use this method to delete an ephemeral message. Note that it is not guaranteed that the user will receive the message deletion event, especially if they are offline. Returns True on success.
 
 <a name="DeleteForumTopic"></a>
-## func [DeleteForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2989>)
+## func [DeleteForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3110>)
 
 ```go
 func DeleteForumTopic(ctx context.Context, b *client.Bot, p *DeleteForumTopicParams) (bool, error)
@@ -1459,10 +1546,10 @@ func DeleteForumTopic(ctx context.Context, b *client.Bot, p *DeleteForumTopicPar
 
 DeleteForumTopic calls the deleteForumTopic Telegram Bot API method.
 
-Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can\_delete\_messages administrator rights. Returns True on success.
+Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can\_delete\_messages administrator right. Returns True on success.
 
 <a name="DeleteMessage"></a>
-## func [DeleteMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4543>)
+## func [DeleteMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4806>)
 
 ```go
 func DeleteMessage(ctx context.Context, b *client.Bot, p *DeleteMessageParams) (bool, error)
@@ -1470,10 +1557,10 @@ func DeleteMessage(ctx context.Context, b *client.Bot, p *DeleteMessageParams) (
 
 DeleteMessage calls the deleteMessage Telegram Bot API method.
 
-Use this method to delete a message, including service messages, with the following limitations:\- A message can only be deleted if it was sent less than 48 hours ago.\- Service messages about a supergroup, channel, or forum topic creation can't be deleted.\- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.\- Bots can delete outgoing messages in private chats, groups, and supergroups.\- Bots can delete incoming messages in private chats.\- Bots granted can\_post\_messages permissions can delete outgoing messages in channels.\- If the bot is an administrator of a group, it can delete any message there.\- If the bot has can\_delete\_messages administrator right in a supergroup or a channel, it can delete any message there.\- If the bot has can\_manage\_direct\_messages administrator right in a channel, it can delete any message in the corresponding direct messages chat.Returns True on success.
+Use this method to delete a message, including service messages, with the following limitations:\- A message can only be deleted if it was sent less than 48 hours ago.\- Service messages about a supergroup, channel, or forum topic creation can't be deleted.\- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.\- Bots can delete outgoing messages in private chats, groups, and supergroups.\- Bots can delete incoming messages in private chats.\- Bots granted can\_post\_messages permissions can delete outgoing messages in channels.\- If the bot is an administrator of a group, it can delete any message there.\- If the bot has the can\_delete\_messages administrator right in a supergroup or a channel, it can delete any message there.\- If the bot has the can\_manage\_direct\_messages administrator right in a channel, it can delete any message in the corresponding direct messages chat.Returns True on success.
 
 <a name="DeleteMessageReaction"></a>
-## func [DeleteMessageReaction](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4600>)
+## func [DeleteMessageReaction](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4863>)
 
 ```go
 func DeleteMessageReaction(ctx context.Context, b *client.Bot, p *DeleteMessageReactionParams) (bool, error)
@@ -1484,7 +1571,7 @@ DeleteMessageReaction calls the deleteMessageReaction Telegram Bot API method.
 Use this method to remove a reaction from a message in a group or a supergroup chat. The bot must have the 'can\_delete\_messages' administrator right in the chat. Returns True on success.
 
 <a name="DeleteMessages"></a>
-## func [DeleteMessages](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4560>)
+## func [DeleteMessages](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4823>)
 
 ```go
 func DeleteMessages(ctx context.Context, b *client.Bot, p *DeleteMessagesParams) (bool, error)
@@ -1495,7 +1582,7 @@ DeleteMessages calls the deleteMessages Telegram Bot API method.
 Use this method to delete multiple messages simultaneously. If some of the specified messages can't be found, they are skipped. Returns True on success.
 
 <a name="DeleteMyCommands"></a>
-## func [DeleteMyCommands](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3272>)
+## func [DeleteMyCommands](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3453>)
 
 ```go
 func DeleteMyCommands(ctx context.Context, b *client.Bot, p *DeleteMyCommandsParams) (bool, error)
@@ -1506,7 +1593,7 @@ DeleteMyCommands calls the deleteMyCommands Telegram Bot API method.
 Use this method to delete the list of the bot's commands for the given scope and user language. After deletion, higher level commands will be shown to affected users. Returns True on success.
 
 <a name="DeleteStickerFromSet"></a>
-## func [DeleteStickerFromSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4886>)
+## func [DeleteStickerFromSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5151>)
 
 ```go
 func DeleteStickerFromSet(ctx context.Context, b *client.Bot, p *DeleteStickerFromSetParams) (bool, error)
@@ -1517,7 +1604,7 @@ DeleteStickerFromSet calls the deleteStickerFromSet Telegram Bot API method.
 Use this method to delete a sticker from a set created by the bot. Returns True on success.
 
 <a name="DeleteStickerSet"></a>
-## func [DeleteStickerSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5058>)
+## func [DeleteStickerSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5323>)
 
 ```go
 func DeleteStickerSet(ctx context.Context, b *client.Bot, p *DeleteStickerSetParams) (bool, error)
@@ -1528,7 +1615,7 @@ DeleteStickerSet calls the deleteStickerSet Telegram Bot API method.
 Use this method to delete a sticker set that was created by the bot. Returns True on success.
 
 <a name="DeleteStory"></a>
-## func [DeleteStory](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4046>)
+## func [DeleteStory](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4267>)
 
 ```go
 func DeleteStory(ctx context.Context, b *client.Bot, p *DeleteStoryParams) (bool, error)
@@ -1559,7 +1646,7 @@ func DownloadFileByPath(ctx context.Context, b *client.Bot, filePath string) (io
 DownloadFileByPath fetches a file by its file\_path \(typically obtained from a prior File response\). Useful when the caller already has a \*File and wants to skip the GetFile round\-trip.
 
 <a name="EditEphemeralMessageCaption"></a>
-## func [EditEphemeralMessageCaption](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4467>)
+## func [EditEphemeralMessageCaption](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4730>)
 
 ```go
 func EditEphemeralMessageCaption(ctx context.Context, b *client.Bot, p *EditEphemeralMessageCaptionParams) (bool, error)
@@ -1570,7 +1657,7 @@ EditEphemeralMessageCaption calls the editEphemeralMessageCaption Telegram Bot A
 Use this method to edit the caption of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
 
 <a name="EditEphemeralMessageMedia"></a>
-## func [EditEphemeralMessageMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4438>)
+## func [EditEphemeralMessageMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4701>)
 
 ```go
 func EditEphemeralMessageMedia(ctx context.Context, b *client.Bot, p *EditEphemeralMessageMediaParams) (bool, error)
@@ -1581,7 +1668,7 @@ EditEphemeralMessageMedia calls the editEphemeralMessageMedia Telegram Bot API m
 Use this method to edit the media of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
 
 <a name="EditEphemeralMessageReplyMarkup"></a>
-## func [EditEphemeralMessageReplyMarkup](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4488>)
+## func [EditEphemeralMessageReplyMarkup](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4751>)
 
 ```go
 func EditEphemeralMessageReplyMarkup(ctx context.Context, b *client.Bot, p *EditEphemeralMessageReplyMarkupParams) (bool, error)
@@ -1592,7 +1679,7 @@ EditEphemeralMessageReplyMarkup calls the editEphemeralMessageReplyMarkup Telegr
 Use this method to edit only the reply markup of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
 
 <a name="EditEphemeralMessageText"></a>
-## func [EditEphemeralMessageText](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4387>)
+## func [EditEphemeralMessageText](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4650>)
 
 ```go
 func EditEphemeralMessageText(ctx context.Context, b *client.Bot, p *EditEphemeralMessageTextParams) (bool, error)
@@ -1603,7 +1690,7 @@ EditEphemeralMessageText calls the editEphemeralMessageText Telegram Bot API met
 Use this method to edit an ephemeral text or rich message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
 
 <a name="EditForumTopic"></a>
-## func [EditForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2938>)
+## func [EditForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3059>)
 
 ```go
 func EditForumTopic(ctx context.Context, b *client.Bot, p *EditForumTopicParams) (bool, error)
@@ -1611,10 +1698,10 @@ func EditForumTopic(ctx context.Context, b *client.Bot, p *EditForumTopicParams)
 
 EditForumTopic calls the editForumTopic Telegram Bot API method.
 
-Use this method to edit name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights, unless it is the creator of the topic. Returns True on success.
+Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right, unless it is the creator of the topic. Returns True on success.
 
 <a name="EditGeneralForumTopic"></a>
-## func [EditGeneralForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3023>)
+## func [EditGeneralForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3144>)
 
 ```go
 func EditGeneralForumTopic(ctx context.Context, b *client.Bot, p *EditGeneralForumTopicParams) (bool, error)
@@ -1622,10 +1709,87 @@ func EditGeneralForumTopic(ctx context.Context, b *client.Bot, p *EditGeneralFor
 
 EditGeneralForumTopic calls the editGeneralForumTopic Telegram Bot API method.
 
-Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights. Returns True on success.
+Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right. Returns True on success.
+
+<a name="EditMessageCaption"></a>
+## func [EditMessageCaption](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4390>)
+
+```go
+func EditMessageCaption(ctx context.Context, b *client.Bot, p *EditMessageCaptionParams) (bool, error)
+```
+
+EditMessageCaption calls the editMessageCaption Telegram Bot API method.
+
+Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+
+<a name="EditMessageLiveLocation"></a>
+## func [EditMessageLiveLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4487>)
+
+```go
+func EditMessageLiveLocation(ctx context.Context, b *client.Bot, p *EditMessageLiveLocationParams) (bool, error)
+```
+
+EditMessageLiveLocation calls the editMessageLiveLocation Telegram Bot API method.
+
+Use this method to edit live location messages. A location can be edited until its live\_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned.
+
+<a name="EditMessageMedia"></a>
+## func [EditMessageMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4452>)
+
+```go
+func EditMessageMedia(ctx context.Context, b *client.Bot, p *EditMessageMediaParams) (bool, error)
+```
+
+EditMessageMedia calls the editMessageMedia Telegram Bot API method.
+
+Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file\_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+
+<a name="EditMessageReplyMarkup"></a>
+## func [EditMessageReplyMarkup](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4598>)
+
+```go
+func EditMessageReplyMarkup(ctx context.Context, b *client.Bot, p *EditMessageReplyMarkupParams) (bool, error)
+```
+
+EditMessageReplyMarkup calls the editMessageReplyMarkup Telegram Bot API method.
+
+Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+
+<a name="EditMessageText"></a>
+## func [EditMessageText](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4359>)
+
+```go
+func EditMessageText(ctx context.Context, b *client.Bot, p *EditMessageTextParams) (bool, error)
+```
+
+EditMessageText calls the editMessageText Telegram Bot API method.
+
+Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+
+<a name="EditMessageWidgetData"></a>
+## func [EditMessageWidgetData](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4556>)
+
+```go
+func EditMessageWidgetData(ctx context.Context, b *client.Bot, p *EditMessageWidgetDataParams) (bool, error)
+```
+
+EditMessageWidgetData calls the editMessageWidgetData Telegram Bot API method.
+
+Use this method to edit data of a widget in a message sent by the bot or via the bot \(for inline bots\). Public data of a shared widget can be changed at most once per second. On success, True is returned.
+
+<a name="EditSharedWidgetData"></a>
+## func [EditSharedWidgetData](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4575>)
+
+```go
+func EditSharedWidgetData(ctx context.Context, b *client.Bot, p *EditSharedWidgetDataParams) (bool, error)
+```
+
+EditSharedWidgetData calls the editSharedWidgetData Telegram Bot API method.
+
+Use this method to edit public data of a shared widget created by the bot. A shared widget can be edited at most once per second. On success, True is returned.
 
 <a name="EditUserStarSubscription"></a>
-## func [EditUserStarSubscription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5385>)
+## func [EditUserStarSubscription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5650>)
 
 ```go
 func EditUserStarSubscription(ctx context.Context, b *client.Bot, p *EditUserStarSubscriptionParams) (bool, error)
@@ -1636,7 +1800,7 @@ EditUserStarSubscription calls the editUserStarSubscription Telegram Bot API met
 Allows the bot to cancel or re\-enable extension of a subscription paid in Telegram Stars. Returns True on success.
 
 <a name="ExportChatInviteLink"></a>
-## func [ExportChatInviteLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2413>)
+## func [ExportChatInviteLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2521>)
 
 ```go
 func ExportChatInviteLink(ctx context.Context, b *client.Bot, p *ExportChatInviteLinkParams) (string, error)
@@ -1647,7 +1811,7 @@ ExportChatInviteLink calls the exportChatInviteLink Telegram Bot API method.
 Use this method to generate a new primary invite link for a chat; any previously generated primary link is revoked. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the new invite link as String on success. Note: Each administrator in a chat generates their own invite links. Bots can't use invite links generated by other administrators. If you want your bot to work with invite links, it will need to generate its own link using exportChatInviteLink or by calling the getChat method. If your bot needs to generate a new primary invite link replacing its previous one, use exportChatInviteLink again.
 
 <a name="GetChatMemberCount"></a>
-## func [GetChatMemberCount](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2813>)
+## func [GetChatMemberCount](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2921>)
 
 ```go
 func GetChatMemberCount(ctx context.Context, b *client.Bot, p *GetChatMemberCountParams) (int64, error)
@@ -1658,7 +1822,7 @@ GetChatMemberCount calls the getChatMemberCount Telegram Bot API method.
 Use this method to get the number of members in a chat. Returns Integer on success.
 
 <a name="GetManagedBotToken"></a>
-## func [GetManagedBotToken](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3187>)
+## func [GetManagedBotToken](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3325>)
 
 ```go
 func GetManagedBotToken(ctx context.Context, b *client.Bot, p *GetManagedBotTokenParams) (string, error)
@@ -1669,7 +1833,7 @@ GetManagedBotToken calls the getManagedBotToken Telegram Bot API method.
 Use this method to get the token of a managed bot. Returns the token as String on success.
 
 <a name="GiftPremiumSubscription"></a>
-## func [GiftPremiumSubscription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3546>)
+## func [GiftPremiumSubscription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3727>)
 
 ```go
 func GiftPremiumSubscription(ctx context.Context, b *client.Bot, p *GiftPremiumSubscriptionParams) (bool, error)
@@ -1680,7 +1844,7 @@ GiftPremiumSubscription calls the giftPremiumSubscription Telegram Bot API metho
 Gifts a Telegram Premium subscription to the given user. Returns True on success.
 
 <a name="HideGeneralForumTopic"></a>
-## func [HideGeneralForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3068>)
+## func [HideGeneralForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3189>)
 
 ```go
 func HideGeneralForumTopic(ctx context.Context, b *client.Bot, p *HideGeneralForumTopicParams) (bool, error)
@@ -1688,10 +1852,10 @@ func HideGeneralForumTopic(ctx context.Context, b *client.Bot, p *HideGeneralFor
 
 HideGeneralForumTopic calls the hideGeneralForumTopic Telegram Bot API method.
 
-Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights. The topic will be automatically closed if it was open. Returns True on success.
+Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right. The topic will be automatically closed if it was open. Returns True on success.
 
 <a name="LeaveChat"></a>
-## func [LeaveChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2750>)
+## func [LeaveChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2858>)
 
 ```go
 func LeaveChat(ctx context.Context, b *client.Bot, p *LeaveChatParams) (bool, error)
@@ -1710,10 +1874,10 @@ func LogOut(ctx context.Context, b *client.Bot, p *LogOutParams) (bool, error)
 
 LogOut calls the logOut Telegram Bot API method.
 
-Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally, otherwise there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log in back to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.
+Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally; otherwise, there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log back in to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.
 
 <a name="PinChatMessage"></a>
-## func [PinChatMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2701>)
+## func [PinChatMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2809>)
 
 ```go
 func PinChatMessage(ctx context.Context, b *client.Bot, p *PinChatMessageParams) (bool, error)
@@ -1724,7 +1888,7 @@ PinChatMessage calls the pinChatMessage Telegram Bot API method.
 Use this method to add a message to the list of pinned messages in a chat. In private chats and channel direct messages chats, all non\-service messages can be pinned. Conversely, the bot must be an administrator with the 'can\_pin\_messages' right or the 'can\_edit\_messages' right to pin messages in groups and channels respectively. Returns True on success.
 
 <a name="PromoteChatMember"></a>
-## func [PromoteChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2305>)
+## func [PromoteChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2413>)
 
 ```go
 func PromoteChatMember(ctx context.Context, b *client.Bot, p *PromoteChatMemberParams) (bool, error)
@@ -1757,7 +1921,7 @@ Limit: api.Ptr(n)
 ```
 
 <a name="ReadBusinessMessage"></a>
-## func [ReadBusinessMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3629>)
+## func [ReadBusinessMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3818>)
 
 ```go
 func ReadBusinessMessage(ctx context.Context, b *client.Bot, p *ReadBusinessMessageParams) (bool, error)
@@ -1765,10 +1929,10 @@ func ReadBusinessMessage(ctx context.Context, b *client.Bot, p *ReadBusinessMess
 
 ReadBusinessMessage calls the readBusinessMessage Telegram Bot API method.
 
-Marks incoming message as read on behalf of a business account. Requires the can\_read\_messages business bot right. Returns True on success.
+Marks an incoming message as read on behalf of a business account. Requires the can\_read\_messages business bot right. Returns True on success.
 
 <a name="RefundStarPayment"></a>
-## func [RefundStarPayment](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5366>)
+## func [RefundStarPayment](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5631>)
 
 ```go
 func RefundStarPayment(ctx context.Context, b *client.Bot, p *RefundStarPaymentParams) (bool, error)
@@ -1779,7 +1943,7 @@ RefundStarPayment calls the refundStarPayment Telegram Bot API method.
 Refunds a successful payment in Telegram Stars. Returns True on success.
 
 <a name="RemoveBusinessAccountProfilePhoto"></a>
-## func [RemoveBusinessAccountProfilePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3735>)
+## func [RemoveBusinessAccountProfilePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3924>)
 
 ```go
 func RemoveBusinessAccountProfilePhoto(ctx context.Context, b *client.Bot, p *RemoveBusinessAccountProfilePhotoParams) (bool, error)
@@ -1790,7 +1954,7 @@ RemoveBusinessAccountProfilePhoto calls the removeBusinessAccountProfilePhoto Te
 Removes the current profile photo of a managed business account. Requires the can\_edit\_profile\_photo business bot right. Returns True on success.
 
 <a name="RemoveChatVerification"></a>
-## func [RemoveChatVerification](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3610>)
+## func [RemoveChatVerification](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3799>)
 
 ```go
 func RemoveChatVerification(ctx context.Context, b *client.Bot, p *RemoveChatVerificationParams) (bool, error)
@@ -1801,7 +1965,7 @@ RemoveChatVerification calls the removeChatVerification Telegram Bot API method.
 Removes verification from a chat that is currently verified on behalf of the organization represented by the bot. Returns True on success.
 
 <a name="RemoveMyProfilePhoto"></a>
-## func [RemoveMyProfilePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3413>)
+## func [RemoveMyProfilePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3594>)
 
 ```go
 func RemoveMyProfilePhoto(ctx context.Context, b *client.Bot, p *RemoveMyProfilePhotoParams) (bool, error)
@@ -1812,7 +1976,7 @@ RemoveMyProfilePhoto calls the removeMyProfilePhoto Telegram Bot API method.
 Removes the profile photo of the bot. Requires no parameters. Returns True on success.
 
 <a name="RemoveUserVerification"></a>
-## func [RemoveUserVerification](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3595>)
+## func [RemoveUserVerification](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3784>)
 
 ```go
 func RemoveUserVerification(ctx context.Context, b *client.Bot, p *RemoveUserVerificationParams) (bool, error)
@@ -1823,7 +1987,7 @@ RemoveUserVerification calls the removeUserVerification Telegram Bot API method.
 Removes verification from a user who is currently verified on behalf of the organization represented by the bot. Returns True on success.
 
 <a name="ReopenForumTopic"></a>
-## func [ReopenForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2972>)
+## func [ReopenForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3093>)
 
 ```go
 func ReopenForumTopic(ctx context.Context, b *client.Bot, p *ReopenForumTopicParams) (bool, error)
@@ -1831,10 +1995,10 @@ func ReopenForumTopic(ctx context.Context, b *client.Bot, p *ReopenForumTopicPar
 
 ReopenForumTopic calls the reopenForumTopic Telegram Bot API method.
 
-Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights, unless it is the creator of the topic. Returns True on success.
+Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right, unless it is the creator of the topic. Returns True on success.
 
 <a name="ReopenGeneralForumTopic"></a>
-## func [ReopenGeneralForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3053>)
+## func [ReopenGeneralForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3174>)
 
 ```go
 func ReopenGeneralForumTopic(ctx context.Context, b *client.Bot, p *ReopenGeneralForumTopicParams) (bool, error)
@@ -1842,10 +2006,10 @@ func ReopenGeneralForumTopic(ctx context.Context, b *client.Bot, p *ReopenGenera
 
 ReopenGeneralForumTopic calls the reopenGeneralForumTopic Telegram Bot API method.
 
-Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights. The topic will be automatically unhidden if it was hidden. Returns True on success.
+Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right. The topic will be automatically unhidden if it was hidden. Returns True on success.
 
 <a name="ReplaceManagedBotToken"></a>
-## func [ReplaceManagedBotToken](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3202>)
+## func [ReplaceManagedBotToken](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3340>)
 
 ```go
 func ReplaceManagedBotToken(ctx context.Context, b *client.Bot, p *ReplaceManagedBotTokenParams) (string, error)
@@ -1856,7 +2020,7 @@ ReplaceManagedBotToken calls the replaceManagedBotToken Telegram Bot API method.
 Use this method to revoke the current token of a managed bot and generate a new one. Returns the new token as String on success.
 
 <a name="ReplaceStickerInSet"></a>
-## func [ReplaceStickerInSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4907>)
+## func [ReplaceStickerInSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5172>)
 
 ```go
 func ReplaceStickerInSet(ctx context.Context, b *client.Bot, p *ReplaceStickerInSetParams) (bool, error)
@@ -1867,7 +2031,7 @@ ReplaceStickerInSet calls the replaceStickerInSet Telegram Bot API method.
 Use this method to replace an existing sticker in a sticker set with a new one. The method is equivalent to calling deleteStickerFromSet, then addStickerToSet, then setStickerPositionInSet. Returns True on success.
 
 <a name="RestrictChatMember"></a>
-## func [RestrictChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2252>)
+## func [RestrictChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2360>)
 
 ```go
 func RestrictChatMember(ctx context.Context, b *client.Bot, p *RestrictChatMemberParams) (bool, error)
@@ -1878,7 +2042,7 @@ RestrictChatMember calls the restrictChatMember Telegram Bot API method.
 Use this method to restrict a user in a supergroup. The bot must be an administrator in the supergroup for this to work and must have the appropriate administrator rights. Pass True for all permissions to lift restrictions from a user. Returns True on success.
 
 <a name="SendChatAction"></a>
-## func [SendChatAction](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2094>)
+## func [SendChatAction](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2202>)
 
 ```go
 func SendChatAction(ctx context.Context, b *client.Bot, p *SendChatActionParams) (bool, error)
@@ -1889,7 +2053,7 @@ SendChatAction calls the sendChatAction Telegram Bot API method.
 Use this method when you need to tell the user that something is happening on the bot's side. The status is set for 5 seconds or less \(when a message arrives from your bot, Telegram clients clear its typing status\). Returns True on success. Example: The ImageBot needs some time to process a request and upload the image. Instead of sending a text message along the lines of “Retrieving image, please wait…”, the bot may use sendChatAction with action = upload\_photo. The user will see a “sending photo” status for the bot. We only recommend using this method when a response from the bot will take a noticeable amount of time to arrive.
 
 <a name="SendChatJoinRequestWebApp"></a>
-## func [SendChatJoinRequestWebApp](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2586>)
+## func [SendChatJoinRequestWebApp](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2694>)
 
 ```go
 func SendChatJoinRequestWebApp(ctx context.Context, b *client.Bot, p *SendChatJoinRequestWebAppParams) (bool, error)
@@ -1900,7 +2064,7 @@ SendChatJoinRequestWebApp calls the sendChatJoinRequestWebApp Telegram Bot API m
 Use this method to process a received chat join request query by showing a Mini App to the user before deciding the outcome. Call answerChatJoinRequestQuery to resolve the join request query based on the user interaction with the Mini App. Returns True on success.
 
 <a name="SendGift"></a>
-## func [SendGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3521>)
+## func [SendGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3702>)
 
 ```go
 func SendGift(ctx context.Context, b *client.Bot, p *SendGiftParams) (bool, error)
@@ -1911,7 +2075,7 @@ SendGift calls the sendGift Telegram Bot API method.
 Sends a gift to the given user or channel chat. The gift can't be converted to Telegram Stars by the receiver. Returns True on success.
 
 <a name="SendMessageDraft"></a>
-## func [SendMessageDraft](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2069>)
+## func [SendMessageDraft](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2177>)
 
 ```go
 func SendMessageDraft(ctx context.Context, b *client.Bot, p *SendMessageDraftParams) (bool, error)
@@ -1922,7 +2086,7 @@ SendMessageDraft calls the sendMessageDraft Telegram Bot API method.
 Use this method to stream a partial message to a user while the message is being generated. Note that the streamed draft is ephemeral and acts as a temporary 30\-second preview \- once the output is finalized, you must call sendMessage with the complete message to persist it in the user's chat. Returns True on success.
 
 <a name="SendRichMessageDraft"></a>
-## func [SendRichMessageDraft](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5122>)
+## func [SendRichMessageDraft](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5387>)
 
 ```go
 func SendRichMessageDraft(ctx context.Context, b *client.Bot, p *SendRichMessageDraftParams) (bool, error)
@@ -1933,7 +2097,7 @@ SendRichMessageDraft calls the sendRichMessageDraft Telegram Bot API method.
 Use this method to stream a partial rich message to a user while the message is being generated. Note that the streamed draft is ephemeral and acts as a temporary 30\-second preview \- once the output is finalized, you must call sendRichMessage with the complete message to persist it in the user's chat. Returns True on success.
 
 <a name="SetBusinessAccountBio"></a>
-## func [SetBusinessAccountBio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3699>)
+## func [SetBusinessAccountBio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3888>)
 
 ```go
 func SetBusinessAccountBio(ctx context.Context, b *client.Bot, p *SetBusinessAccountBioParams) (bool, error)
@@ -1941,10 +2105,10 @@ func SetBusinessAccountBio(ctx context.Context, b *client.Bot, p *SetBusinessAcc
 
 SetBusinessAccountBio calls the setBusinessAccountBio Telegram Bot API method.
 
-Changes the bio of a managed business account. Requires the can\_change\_bio business bot right. Returns True on success.
+Changes the bio of a managed business account. Requires the can\_edit\_bio business bot right. Returns True on success.
 
 <a name="SetBusinessAccountGiftSettings"></a>
-## func [SetBusinessAccountGiftSettings](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3754>)
+## func [SetBusinessAccountGiftSettings](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3943>)
 
 ```go
 func SetBusinessAccountGiftSettings(ctx context.Context, b *client.Bot, p *SetBusinessAccountGiftSettingsParams) (bool, error)
@@ -1955,7 +2119,7 @@ SetBusinessAccountGiftSettings calls the setBusinessAccountGiftSettings Telegram
 Changes the privacy settings pertaining to incoming gifts in a managed business account. Requires the can\_change\_gift\_settings business bot right. Returns True on success.
 
 <a name="SetBusinessAccountName"></a>
-## func [SetBusinessAccountName](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3665>)
+## func [SetBusinessAccountName](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3854>)
 
 ```go
 func SetBusinessAccountName(ctx context.Context, b *client.Bot, p *SetBusinessAccountNameParams) (bool, error)
@@ -1963,10 +2127,10 @@ func SetBusinessAccountName(ctx context.Context, b *client.Bot, p *SetBusinessAc
 
 SetBusinessAccountName calls the setBusinessAccountName Telegram Bot API method.
 
-Changes the first and last name of a managed business account. Requires the can\_change\_name business bot right. Returns True on success.
+Changes the first and last name of a managed business account. Requires the can\_edit\_name business bot right. Returns True on success.
 
 <a name="SetBusinessAccountProfilePhoto"></a>
-## func [SetBusinessAccountProfilePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3718>)
+## func [SetBusinessAccountProfilePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3907>)
 
 ```go
 func SetBusinessAccountProfilePhoto(ctx context.Context, b *client.Bot, p *SetBusinessAccountProfilePhotoParams) (bool, error)
@@ -1977,7 +2141,7 @@ SetBusinessAccountProfilePhoto calls the setBusinessAccountProfilePhoto Telegram
 Changes the profile photo of a managed business account. Requires the can\_edit\_profile\_photo business bot right. Returns True on success.
 
 <a name="SetBusinessAccountUsername"></a>
-## func [SetBusinessAccountUsername](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3682>)
+## func [SetBusinessAccountUsername](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3871>)
 
 ```go
 func SetBusinessAccountUsername(ctx context.Context, b *client.Bot, p *SetBusinessAccountUsernameParams) (bool, error)
@@ -1985,10 +2149,10 @@ func SetBusinessAccountUsername(ctx context.Context, b *client.Bot, p *SetBusine
 
 SetBusinessAccountUsername calls the setBusinessAccountUsername Telegram Bot API method.
 
-Changes the username of a managed business account. Requires the can\_change\_username business bot right. Returns True on success.
+Changes the username of a managed business account. Requires the can\_edit\_username business bot right. Returns True on success.
 
 <a name="SetChatAdministratorCustomTitle"></a>
-## func [SetChatAdministratorCustomTitle](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2324>)
+## func [SetChatAdministratorCustomTitle](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2432>)
 
 ```go
 func SetChatAdministratorCustomTitle(ctx context.Context, b *client.Bot, p *SetChatAdministratorCustomTitleParams) (bool, error)
@@ -1999,7 +2163,7 @@ SetChatAdministratorCustomTitle calls the setChatAdministratorCustomTitle Telegr
 Use this method to set a custom title for an administrator in a supergroup promoted by the bot. Returns True on success.
 
 <a name="SetChatDescription"></a>
-## func [SetChatDescription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2680>)
+## func [SetChatDescription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2788>)
 
 ```go
 func SetChatDescription(ctx context.Context, b *client.Bot, p *SetChatDescriptionParams) (bool, error)
@@ -2010,7 +2174,7 @@ SetChatDescription calls the setChatDescription Telegram Bot API method.
 Use this method to change the description of a group, a supergroup or a channel. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
 
 <a name="SetChatMemberTag"></a>
-## func [SetChatMemberTag](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2343>)
+## func [SetChatMemberTag](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2451>)
 
 ```go
 func SetChatMemberTag(ctx context.Context, b *client.Bot, p *SetChatMemberTagParams) (bool, error)
@@ -2021,7 +2185,7 @@ SetChatMemberTag calls the setChatMemberTag Telegram Bot API method.
 Use this method to set a tag for a regular member in a group or a supergroup. The bot must be an administrator in the chat for this to work and must have the can\_manage\_tags administrator right. Returns True on success.
 
 <a name="SetChatMenuButton"></a>
-## func [SetChatMenuButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3430>)
+## func [SetChatMenuButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3611>)
 
 ```go
 func SetChatMenuButton(ctx context.Context, b *client.Bot, p *SetChatMenuButtonParams) (bool, error)
@@ -2032,7 +2196,7 @@ SetChatMenuButton calls the setChatMenuButton Telegram Bot API method.
 Use this method to change the bot's menu button in a private chat, or the default menu button. Returns True on success.
 
 <a name="SetChatPermissions"></a>
-## func [SetChatPermissions](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2396>)
+## func [SetChatPermissions](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2504>)
 
 ```go
 func SetChatPermissions(ctx context.Context, b *client.Bot, p *SetChatPermissionsParams) (bool, error)
@@ -2040,10 +2204,10 @@ func SetChatPermissions(ctx context.Context, b *client.Bot, p *SetChatPermission
 
 SetChatPermissions calls the setChatPermissions Telegram Bot API method.
 
-Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can\_restrict\_members administrator rights. Returns True on success.
+Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can\_restrict\_members administrator right. Returns True on success.
 
 <a name="SetChatPhoto"></a>
-## func [SetChatPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2631>)
+## func [SetChatPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2739>)
 
 ```go
 func SetChatPhoto(ctx context.Context, b *client.Bot, p *SetChatPhotoParams) (bool, error)
@@ -2054,7 +2218,7 @@ SetChatPhoto calls the setChatPhoto Telegram Bot API method.
 Use this method to set a new profile photo for the chat. Photos can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
 
 <a name="SetChatStickerSet"></a>
-## func [SetChatStickerSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2868>)
+## func [SetChatStickerSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2989>)
 
 ```go
 func SetChatStickerSet(ctx context.Context, b *client.Bot, p *SetChatStickerSetParams) (bool, error)
@@ -2065,7 +2229,7 @@ SetChatStickerSet calls the setChatStickerSet Telegram Bot API method.
 Use this method to set a new group sticker set for a supergroup. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Use the field can\_set\_sticker\_set optionally returned in getChat requests to check if the bot can use this method. Returns True on success.
 
 <a name="SetChatTitle"></a>
-## func [SetChatTitle](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2663>)
+## func [SetChatTitle](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2771>)
 
 ```go
 func SetChatTitle(ctx context.Context, b *client.Bot, p *SetChatTitleParams) (bool, error)
@@ -2076,7 +2240,7 @@ SetChatTitle calls the setChatTitle Telegram Bot API method.
 Use this method to change the title of a chat. Titles can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
 
 <a name="SetCustomEmojiStickerSetThumbnail"></a>
-## func [SetCustomEmojiStickerSetThumbnail](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5043>)
+## func [SetCustomEmojiStickerSetThumbnail](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5308>)
 
 ```go
 func SetCustomEmojiStickerSetThumbnail(ctx context.Context, b *client.Bot, p *SetCustomEmojiStickerSetThumbnailParams) (bool, error)
@@ -2086,8 +2250,19 @@ SetCustomEmojiStickerSetThumbnail calls the setCustomEmojiStickerSetThumbnail Te
 
 Use this method to set the thumbnail of a custom emoji sticker set. Returns True on success.
 
+<a name="SetGameScore"></a>
+## func [SetGameScore](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5729>)
+
+```go
+func SetGameScore(ctx context.Context, b *client.Bot, p *SetGameScoreParams) (bool, error)
+```
+
+SetGameScore calls the setGameScore Telegram Bot API method.
+
+Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned; otherwise, True is returned. Returns an error if the new score is not greater than the user's current score in the chat and force is False.
+
 <a name="SetManagedBotAccessSettings"></a>
-## func [SetManagedBotAccessSettings](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3236>)
+## func [SetManagedBotAccessSettings](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3374>)
 
 ```go
 func SetManagedBotAccessSettings(ctx context.Context, b *client.Bot, p *SetManagedBotAccessSettingsParams) (bool, error)
@@ -2098,7 +2273,7 @@ SetManagedBotAccessSettings calls the setManagedBotAccessSettings Telegram Bot A
 Use this method to change the access settings of a managed bot. Returns True on success.
 
 <a name="SetMessageReaction"></a>
-## func [SetMessageReaction](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2115>)
+## func [SetMessageReaction](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2223>)
 
 ```go
 func SetMessageReaction(ctx context.Context, b *client.Bot, p *SetMessageReactionParams) (bool, error)
@@ -2109,7 +2284,7 @@ SetMessageReaction calls the setMessageReaction Telegram Bot API method.
 Use this method to change the chosen reactions on a message. Service messages of some types can't be reacted to. Automatically forwarded messages from a channel to its discussion group have the same available reactions as messages in the channel. Bots can't use paid reactions. Returns True on success.
 
 <a name="SetMyCommands"></a>
-## func [SetMyCommands](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3255>)
+## func [SetMyCommands](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3436>)
 
 ```go
 func SetMyCommands(ctx context.Context, b *client.Bot, p *SetMyCommandsParams) (bool, error)
@@ -2120,7 +2295,7 @@ SetMyCommands calls the setMyCommands Telegram Bot API method.
 Use this method to change the list of the bot's commands. See this manual for more details about bot commands. Returns True on success.
 
 <a name="SetMyDefaultAdministratorRights"></a>
-## func [SetMyDefaultAdministratorRights](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3466>)
+## func [SetMyDefaultAdministratorRights](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3647>)
 
 ```go
 func SetMyDefaultAdministratorRights(ctx context.Context, b *client.Bot, p *SetMyDefaultAdministratorRightsParams) (bool, error)
@@ -2131,7 +2306,7 @@ SetMyDefaultAdministratorRights calls the setMyDefaultAdministratorRights Telegr
 Use this method to change the default administrator rights requested by the bot when it's added as an administrator to groups or channels. These rights will be suggested to users, but they are free to modify the list before adding the bot. Returns True on success.
 
 <a name="SetMyDescription"></a>
-## func [SetMyDescription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3338>)
+## func [SetMyDescription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3519>)
 
 ```go
 func SetMyDescription(ctx context.Context, b *client.Bot, p *SetMyDescriptionParams) (bool, error)
@@ -2142,7 +2317,7 @@ SetMyDescription calls the setMyDescription Telegram Bot API method.
 Use this method to change the bot's description, which is shown in the chat with the bot if the chat is empty. Returns True on success.
 
 <a name="SetMyName"></a>
-## func [SetMyName](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3306>)
+## func [SetMyName](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3487>)
 
 ```go
 func SetMyName(ctx context.Context, b *client.Bot, p *SetMyNameParams) (bool, error)
@@ -2153,7 +2328,7 @@ SetMyName calls the setMyName Telegram Bot API method.
 Use this method to change the bot's name. Returns True on success.
 
 <a name="SetMyProfilePhoto"></a>
-## func [SetMyProfilePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3400>)
+## func [SetMyProfilePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3581>)
 
 ```go
 func SetMyProfilePhoto(ctx context.Context, b *client.Bot, p *SetMyProfilePhotoParams) (bool, error)
@@ -2163,8 +2338,19 @@ SetMyProfilePhoto calls the setMyProfilePhoto Telegram Bot API method.
 
 Changes the profile photo of the bot. Returns True on success.
 
+<a name="SetMySettings"></a>
+## func [SetMySettings](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3417>)
+
+```go
+func SetMySettings(ctx context.Context, b *client.Bot, p *SetMySettingsParams) (bool, error)
+```
+
+SetMySettings calls the setMySettings Telegram Bot API method.
+
+Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns True on success.
+
 <a name="SetMyShortDescription"></a>
-## func [SetMyShortDescription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3370>)
+## func [SetMyShortDescription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3551>)
 
 ```go
 func SetMyShortDescription(ctx context.Context, b *client.Bot, p *SetMyShortDescriptionParams) (bool, error)
@@ -2175,7 +2361,7 @@ SetMyShortDescription calls the setMyShortDescription Telegram Bot API method.
 Use this method to change the bot's short description, which is shown on the bot's profile page and is sent together with the link when users share the bot. Returns True on success.
 
 <a name="SetPassportDataErrors"></a>
-## func [SetPassportDataErrors](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5404>)
+## func [SetPassportDataErrors](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5669>)
 
 ```go
 func SetPassportDataErrors(ctx context.Context, b *client.Bot, p *SetPassportDataErrorsParams) (bool, error)
@@ -2183,10 +2369,10 @@ func SetPassportDataErrors(ctx context.Context, b *client.Bot, p *SetPassportDat
 
 SetPassportDataErrors calls the setPassportDataErrors Telegram Bot API method.
 
-Informs a user that some of the Telegram Passport elements they provided contains errors. The user will not be able to re\-submit their Passport to you until the errors are fixed \(the contents of the field for which you returned the error must change\). Returns True on success. Use this if the data submitted by the user doesn't satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.
+Informs a user that some of the Telegram Passport elements they provided contain errors. The user will not be able to re\-submit their Passport to you until the errors are fixed \(the contents of the field for which you returned the error must change\). Returns True on success. Use this if the data submitted by the user doesn't satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.
 
 <a name="SetStickerEmojiList"></a>
-## func [SetStickerEmojiList](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4924>)
+## func [SetStickerEmojiList](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5189>)
 
 ```go
 func SetStickerEmojiList(ctx context.Context, b *client.Bot, p *SetStickerEmojiListParams) (bool, error)
@@ -2197,7 +2383,7 @@ SetStickerEmojiList calls the setStickerEmojiList Telegram Bot API method.
 Use this method to change the list of emoji assigned to a regular or custom emoji sticker. The sticker must belong to a sticker set created by the bot. Returns True on success.
 
 <a name="SetStickerKeywords"></a>
-## func [SetStickerKeywords](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4941>)
+## func [SetStickerKeywords](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5206>)
 
 ```go
 func SetStickerKeywords(ctx context.Context, b *client.Bot, p *SetStickerKeywordsParams) (bool, error)
@@ -2208,7 +2394,7 @@ SetStickerKeywords calls the setStickerKeywords Telegram Bot API method.
 Use this method to change search keywords assigned to a regular or custom emoji sticker. The sticker must belong to a sticker set created by the bot. Returns True on success.
 
 <a name="SetStickerMaskPosition"></a>
-## func [SetStickerMaskPosition](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4958>)
+## func [SetStickerMaskPosition](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5223>)
 
 ```go
 func SetStickerMaskPosition(ctx context.Context, b *client.Bot, p *SetStickerMaskPositionParams) (bool, error)
@@ -2219,7 +2405,7 @@ SetStickerMaskPosition calls the setStickerMaskPosition Telegram Bot API method.
 Use this method to change the mask position of a mask sticker. The sticker must belong to a sticker set that was created by the bot. Returns True on success.
 
 <a name="SetStickerPositionInSet"></a>
-## func [SetStickerPositionInSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4871>)
+## func [SetStickerPositionInSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5136>)
 
 ```go
 func SetStickerPositionInSet(ctx context.Context, b *client.Bot, p *SetStickerPositionInSetParams) (bool, error)
@@ -2230,7 +2416,7 @@ SetStickerPositionInSet calls the setStickerPositionInSet Telegram Bot API metho
 Use this method to move a sticker in a set created by the bot to a specific position. Returns True on success.
 
 <a name="SetStickerSetThumbnail"></a>
-## func [SetStickerSetThumbnail](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5026>)
+## func [SetStickerSetThumbnail](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5291>)
 
 ```go
 func SetStickerSetThumbnail(ctx context.Context, b *client.Bot, p *SetStickerSetThumbnailParams) (bool, error)
@@ -2241,7 +2427,7 @@ SetStickerSetThumbnail calls the setStickerSetThumbnail Telegram Bot API method.
 Use this method to set the thumbnail of a regular or mask sticker set. The format of the thumbnail file must match the format of the stickers in the set. Returns True on success.
 
 <a name="SetStickerSetTitle"></a>
-## func [SetStickerSetTitle](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4975>)
+## func [SetStickerSetTitle](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5240>)
 
 ```go
 func SetStickerSetTitle(ctx context.Context, b *client.Bot, p *SetStickerSetTitleParams) (bool, error)
@@ -2252,7 +2438,7 @@ SetStickerSetTitle calls the setStickerSetTitle Telegram Bot API method.
 Use this method to set the title of a created sticker set. Returns True on success.
 
 <a name="SetUserEmojiStatus"></a>
-## func [SetUserEmojiStatus](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2172>)
+## func [SetUserEmojiStatus](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2280>)
 
 ```go
 func SetUserEmojiStatus(ctx context.Context, b *client.Bot, p *SetUserEmojiStatusParams) (bool, error)
@@ -2271,10 +2457,21 @@ func SetWebhook(ctx context.Context, b *client.Bot, p *SetWebhookParams) (bool, 
 
 SetWebhook calls the setWebhook Telegram Bot API method.
 
-Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON\-serialized Update. In case of an unsuccessful request \(a request with response HTTP status code different from 2XY\), we will repeat the request and give up after a reasonable amount of attempts. Returns True on success. If you'd like to make sure that the webhook was set by you, you can specify secret data in the parameter secret\_token. If specified, the request will contain a header “X\-Telegram\-Bot\-Api\-Secret\-Token” with the secret token as content. Notes1. You will not be able to receive updates using getUpdates for as long as an outgoing webhook is set up.2. To use a self\-signed certificate, you need to upload your public key certificate using certificate parameter. Please upload as InputFile, sending a String will not work.3. Ports currently supported for webhooks: 443, 80, 88, 8443. If you're having any trouble setting up webhooks, please check out this amazing guide to webhooks.
+Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON\-serialized Update. In case of an unsuccessful request \(a request with response HTTP status code different from 2XY\), we will repeat the request and give up after a reasonable number of attempts. Returns True on success. If you'd like to make sure that the webhook was set by you, you can specify secret data in the parameter secret\_token. If specified, the request will contain a header “X\-Telegram\-Bot\-Api\-Secret\-Token” with the secret token as content. Notes1. You will not be able to receive updates using getUpdates for as long as an outgoing webhook is set up.2. To use a self\-signed certificate, you need to upload your public key certificate using the certificate parameter. Please upload it as InputFile; sending a String will not work.3. Ports currently supported for webhooks: 443, 80, 88, 8443. If you're having any trouble setting up webhooks, please check out this amazing guide to webhooks.
+
+<a name="StopMessageLiveLocation"></a>
+## func [StopMessageLiveLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4510>)
+
+```go
+func StopMessageLiveLocation(ctx context.Context, b *client.Bot, p *StopMessageLiveLocationParams) (bool, error)
+```
+
+StopMessageLiveLocation calls the stopMessageLiveLocation Telegram Bot API method.
+
+Use this method to stop updating a live location message before live\_period expires. On success, if the message is not an inline message, the edited Message is returned; otherwise, True is returned.
 
 <a name="TransferBusinessAccountStars"></a>
-## func [TransferBusinessAccountStars](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3786>)
+## func [TransferBusinessAccountStars](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3975>)
 
 ```go
 func TransferBusinessAccountStars(ctx context.Context, b *client.Bot, p *TransferBusinessAccountStarsParams) (bool, error)
@@ -2285,7 +2482,7 @@ TransferBusinessAccountStars calls the transferBusinessAccountStars Telegram Bot
 Transfers Telegram Stars from the business account balance to the bot's balance. Requires the can\_transfer\_stars business bot right. Returns True on success.
 
 <a name="TransferGift"></a>
-## func [TransferGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3946>)
+## func [TransferGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4150>)
 
 ```go
 func TransferGift(ctx context.Context, b *client.Bot, p *TransferGiftParams) (bool, error)
@@ -2293,10 +2490,10 @@ func TransferGift(ctx context.Context, b *client.Bot, p *TransferGiftParams) (bo
 
 TransferGift calls the transferGift Telegram Bot API method.
 
-Transfers an owned unique gift to another user. Requires the can\_transfer\_and\_upgrade\_gifts business bot right. Requires can\_transfer\_stars business bot right if the transfer is paid. Returns True on success.
+Transfers an owned unique gift to another user. Requires the can\_transfer\_and\_upgrade\_gifts business bot right. Requires the can\_transfer\_stars business bot right if the transfer is paid. Returns True on success.
 
 <a name="UnbanChatMember"></a>
-## func [UnbanChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2229>)
+## func [UnbanChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2337>)
 
 ```go
 func UnbanChatMember(ctx context.Context, b *client.Bot, p *UnbanChatMemberParams) (bool, error)
@@ -2307,7 +2504,7 @@ UnbanChatMember calls the unbanChatMember Telegram Bot API method.
 Use this method to unban a previously banned user in a supergroup or channel. The user will not return to the group or channel automatically, but will be able to join via link, etc. The bot must be an administrator for this to work. By default, this method guarantees that after the call the user is not a member of the chat, but will be able to join it. So if the user is a member of the chat they will also be removed from the chat. If you don't want this, use the parameter only\_if\_banned. Returns True on success.
 
 <a name="UnbanChatSenderChat"></a>
-## func [UnbanChatSenderChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2377>)
+## func [UnbanChatSenderChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2485>)
 
 ```go
 func UnbanChatSenderChat(ctx context.Context, b *client.Bot, p *UnbanChatSenderChatParams) (bool, error)
@@ -2318,7 +2515,7 @@ UnbanChatSenderChat calls the unbanChatSenderChat Telegram Bot API method.
 Use this method to unban a previously banned channel chat in a supergroup or channel. The bot must be an administrator for this to work and must have the appropriate administrator rights. Returns True on success.
 
 <a name="UnhideGeneralForumTopic"></a>
-## func [UnhideGeneralForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3083>)
+## func [UnhideGeneralForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3204>)
 
 ```go
 func UnhideGeneralForumTopic(ctx context.Context, b *client.Bot, p *UnhideGeneralForumTopicParams) (bool, error)
@@ -2326,10 +2523,10 @@ func UnhideGeneralForumTopic(ctx context.Context, b *client.Bot, p *UnhideGenera
 
 UnhideGeneralForumTopic calls the unhideGeneralForumTopic Telegram Bot API method.
 
-Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights. Returns True on success.
+Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right. Returns True on success.
 
 <a name="UnpinAllChatMessages"></a>
-## func [UnpinAllChatMessages](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2735>)
+## func [UnpinAllChatMessages](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2843>)
 
 ```go
 func UnpinAllChatMessages(ctx context.Context, b *client.Bot, p *UnpinAllChatMessagesParams) (bool, error)
@@ -2340,7 +2537,7 @@ UnpinAllChatMessages calls the unpinAllChatMessages Telegram Bot API method.
 Use this method to clear the list of pinned messages in a chat. In private chats and channel direct messages chats, no additional rights are required to unpin all pinned messages. Conversely, the bot must be an administrator with the 'can\_pin\_messages' right or the 'can\_edit\_messages' right to unpin all pinned messages in groups and channels respectively. Returns True on success.
 
 <a name="UnpinAllForumTopicMessages"></a>
-## func [UnpinAllForumTopicMessages](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3006>)
+## func [UnpinAllForumTopicMessages](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3127>)
 
 ```go
 func UnpinAllForumTopicMessages(ctx context.Context, b *client.Bot, p *UnpinAllForumTopicMessagesParams) (bool, error)
@@ -2351,7 +2548,7 @@ UnpinAllForumTopicMessages calls the unpinAllForumTopicMessages Telegram Bot API
 Use this method to clear the list of pinned messages in a forum topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can\_pin\_messages administrator right in the supergroup. Returns True on success.
 
 <a name="UnpinAllGeneralForumTopicMessages"></a>
-## func [UnpinAllGeneralForumTopicMessages](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3098>)
+## func [UnpinAllGeneralForumTopicMessages](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3219>)
 
 ```go
 func UnpinAllGeneralForumTopicMessages(ctx context.Context, b *client.Bot, p *UnpinAllGeneralForumTopicMessagesParams) (bool, error)
@@ -2362,7 +2559,7 @@ UnpinAllGeneralForumTopicMessages calls the unpinAllGeneralForumTopicMessages Te
 Use this method to clear the list of pinned messages in a General forum topic. The bot must be an administrator in the chat for this to work and must have the can\_pin\_messages administrator right in the supergroup. Returns True on success.
 
 <a name="UnpinChatMessage"></a>
-## func [UnpinChatMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2720>)
+## func [UnpinChatMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2828>)
 
 ```go
 func UnpinChatMessage(ctx context.Context, b *client.Bot, p *UnpinChatMessageParams) (bool, error)
@@ -2373,7 +2570,7 @@ UnpinChatMessage calls the unpinChatMessage Telegram Bot API method.
 Use this method to remove a message from the list of pinned messages in a chat. In private chats and channel direct messages chats, all messages can be unpinned. Conversely, the bot must be an administrator with the 'can\_pin\_messages' right or the 'can\_edit\_messages' right to unpin messages in groups and channels respectively. Returns True on success.
 
 <a name="UpgradeGift"></a>
-## func [UpgradeGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3925>)
+## func [UpgradeGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4129>)
 
 ```go
 func UpgradeGift(ctx context.Context, b *client.Bot, p *UpgradeGiftParams) (bool, error)
@@ -2384,7 +2581,7 @@ UpgradeGift calls the upgradeGift Telegram Bot API method.
 Upgrades a given regular gift to a unique gift. Requires the can\_transfer\_and\_upgrade\_gifts business bot right. Additionally requires the can\_transfer\_stars business bot right if the upgrade is paid. Returns True on success.
 
 <a name="VerifyChat"></a>
-## func [VerifyChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3580>)
+## func [VerifyChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3769>)
 
 ```go
 func VerifyChat(ctx context.Context, b *client.Bot, p *VerifyChatParams) (bool, error)
@@ -2395,7 +2592,7 @@ VerifyChat calls the verifyChat Telegram Bot API method.
 Verifies a chat on behalf of the organization which is represented by the bot. Returns True on success.
 
 <a name="VerifyUser"></a>
-## func [VerifyUser](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3563>)
+## func [VerifyUser](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3748>)
 
 ```go
 func VerifyUser(ctx context.Context, b *client.Bot, p *VerifyUserParams) (bool, error)
@@ -2406,7 +2603,7 @@ VerifyUser calls the verifyUser Telegram Bot API method.
 Verifies a user on behalf of the organization which is represented by the bot. Returns True on success.
 
 <a name="AcceptedGiftTypes"></a>
-## type [AcceptedGiftTypes](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4227-L4238>)
+## type [AcceptedGiftTypes](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4862-L4873>)
 
 This object describes the types of gifts that can be gifted to a user or a chat.
 
@@ -2426,7 +2623,7 @@ type AcceptedGiftTypes struct {
 ```
 
 <a name="AddStickerToSetParams"></a>
-## type [AddStickerToSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4842-L4849>)
+## type [AddStickerToSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5107-L5114>)
 
 AddStickerToSetParams is the parameter set for AddStickerToSet.
 
@@ -2444,7 +2641,7 @@ type AddStickerToSetParams struct {
 ```
 
 <a name="AffiliateInfo"></a>
-## type [AffiliateInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11162-L11173>)
+## type [AffiliateInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11919-L11930>)
 
 Contains information about the affiliate that received a commission via this transaction.
 
@@ -2464,7 +2661,7 @@ type AffiliateInfo struct {
 ```
 
 <a name="Animation"></a>
-## type [Animation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L960-L979>)
+## type [Animation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1075-L1094>)
 
 This object represents an animation file \(GIF or H.264/MPEG\-4 AVC video without sound\).
 
@@ -2486,17 +2683,17 @@ type Animation struct {
     FileName string `json:"file_name,omitempty"`
     // Optional. MIME type of the file as defined by the sender
     MimeType string `json:"mime_type,omitempty"`
-    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
     FileSize *int64 `json:"file_size,omitempty"`
 }
 ```
 
 <a name="AnswerCallbackQueryParams"></a>
-## type [AnswerCallbackQueryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3106-L3117>)
+## type [AnswerCallbackQueryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3227-L3238>)
 
 AnswerCallbackQueryParams is the parameter set for AnswerCallbackQuery.
 
-Use this method to send answers to callback queries sent from inline keyboards. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned. Alternatively, the user can be redirected to the specified Game URL. For this option to work, you must first create a game for your bot via @BotFather and accept the terms. Otherwise, you may use links like t.me/your\_bot?start=XXXX that open your bot with a parameter.
+Use this method to send answers to callback queries sent from inline keyboards or rich messages. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned. Alternatively, the user can be redirected to the specified Game URL. For this option to work, you must first create a game for your bot via @BotFather and accept the terms. Otherwise, you may use links like t.me/your\_bot?start=XXXX that open your bot with a parameter.
 
 ```go
 type AnswerCallbackQueryParams struct {
@@ -2514,7 +2711,7 @@ type AnswerCallbackQueryParams struct {
 ```
 
 <a name="AnswerChatJoinRequestQueryParams"></a>
-## type [AnswerChatJoinRequestQueryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2559-L2564>)
+## type [AnswerChatJoinRequestQueryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2667-L2672>)
 
 AnswerChatJoinRequestQueryParams is the parameter set for AnswerChatJoinRequestQuery.
 
@@ -2530,7 +2727,7 @@ type AnswerChatJoinRequestQueryParams struct {
 ```
 
 <a name="AnswerGuestQueryParams"></a>
-## type [AnswerGuestQueryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3130-L3135>)
+## type [AnswerGuestQueryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3268-L3273>)
 
 AnswerGuestQueryParams is the parameter set for AnswerGuestQuery.
 
@@ -2546,7 +2743,7 @@ type AnswerGuestQueryParams struct {
 ```
 
 <a name="AnswerInlineQueryParams"></a>
-## type [AnswerInlineQueryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5129-L5142>)
+## type [AnswerInlineQueryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5394-L5407>)
 
 AnswerInlineQueryParams is the parameter set for AnswerInlineQuery.
 
@@ -2570,7 +2767,7 @@ type AnswerInlineQueryParams struct {
 ```
 
 <a name="AnswerPreCheckoutQueryParams"></a>
-## type [AnswerPreCheckoutQueryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5307-L5314>)
+## type [AnswerPreCheckoutQueryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5572-L5579>)
 
 AnswerPreCheckoutQueryParams is the parameter set for AnswerPreCheckoutQuery.
 
@@ -2582,13 +2779,13 @@ type AnswerPreCheckoutQueryParams struct {
     PreCheckoutQueryID string `json:"pre_checkout_query_id"`
     // Specify True if everything is alright (goods are available, etc.) and the bot is ready to proceed with the order. Use False if there are any problems.
     Ok  bool `json:"ok"`
-    // Required if ok is False. Error message in human readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user.
+    // Required if ok is False. Error message in human-readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user.
     ErrorMessage string `json:"error_message,omitempty"`
 }
 ```
 
 <a name="AnswerShippingQueryParams"></a>
-## type [AnswerShippingQueryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5286-L5295>)
+## type [AnswerShippingQueryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5551-L5560>)
 
 AnswerShippingQueryParams is the parameter set for AnswerShippingQuery.
 
@@ -2602,13 +2799,13 @@ type AnswerShippingQueryParams struct {
     Ok  bool `json:"ok"`
     // Required if ok is True. A JSON-serialized Array of available shipping options.
     ShippingOptions []ShippingOption `json:"shipping_options,omitempty"`
-    // Required if ok is False. Error message in human readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user.
+    // Required if ok is False. Error message in human-readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user.
     ErrorMessage string `json:"error_message,omitempty"`
 }
 ```
 
 <a name="AnswerWebAppQueryParams"></a>
-## type [AnswerWebAppQueryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4053-L4058>)
+## type [AnswerWebAppQueryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4274-L4279>)
 
 AnswerWebAppQueryParams is the parameter set for AnswerWebAppQuery.
 
@@ -2623,8 +2820,24 @@ type AnswerWebAppQueryParams struct {
 }
 ```
 
+<a name="AnswerWidgetQueryParams"></a>
+## type [AnswerWidgetQueryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3251-L3256>)
+
+AnswerWidgetQueryParams is the parameter set for AnswerWidgetQuery.
+
+Use this method to send an answer to a query from a widget. The query must be answered within 15 seconds. The answer is received only by the widget that sent the query and doesn't change data of the widget; use editMessageWidgetData or editSharedWidgetData to change it. On success, True is returned.
+
+```go
+type AnswerWidgetQueryParams struct {
+    // Unique identifier for the query to be answered
+    WidgetQueryID string `json:"widget_query_id"`
+    // Data to be returned to the widget, 0-1024 bytes
+    Data string `json:"data,omitempty"`
+}
+```
+
 <a name="ApproveChatJoinRequestParams"></a>
-## type [ApproveChatJoinRequestParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2525-L2530>)
+## type [ApproveChatJoinRequestParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2633-L2638>)
 
 ApproveChatJoinRequestParams is the parameter set for ApproveChatJoinRequest.
 
@@ -2640,7 +2853,7 @@ type ApproveChatJoinRequestParams struct {
 ```
 
 <a name="ApproveSuggestedPostParams"></a>
-## type [ApproveSuggestedPostParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4495-L4502>)
+## type [ApproveSuggestedPostParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4758-L4765>)
 
 ApproveSuggestedPostParams is the parameter set for ApproveSuggestedPost.
 
@@ -2652,13 +2865,35 @@ type ApproveSuggestedPostParams struct {
     ChatID int64 `json:"chat_id"`
     // Identifier of a suggested post message to approve
     MessageID int64 `json:"message_id"`
-    // Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must be not more than 2678400 seconds (30 days) in the future.
+    // Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must not be more than 2678400 seconds (30 days) in the future.
     SendDate *int64 `json:"send_date,omitempty"`
 }
 ```
 
+<a name="AreaPosition"></a>
+## type [AreaPosition](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3716-L3729>)
+
+Describes the position of a rectangle area on a story media or a TON wallet card.
+
+```go
+type AreaPosition struct {
+    // The abscissa of the area's center, as a percentage of the media or the card width
+    XPercentage float64 `json:"x_percentage"`
+    // The ordinate of the area's center, as a percentage of the media or the card height
+    YPercentage float64 `json:"y_percentage"`
+    // The width of the area's rectangle, as a percentage of the media or the card width
+    WidthPercentage float64 `json:"width_percentage"`
+    // The height of the area's rectangle, as a percentage of the media or the card height
+    HeightPercentage float64 `json:"height_percentage"`
+    // The clockwise rotation angle of the rectangle, in degrees; 0-360
+    RotationAngle float64 `json:"rotation_angle"`
+    // The radius of the rectangle corner rounding, as a percentage of the media or the card width
+    CornerRadiusPercentage float64 `json:"corner_radius_percentage"`
+}
+```
+
 <a name="Audio"></a>
-## type [Audio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L982-L1001>)
+## type [Audio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1097-L1116>)
 
 This object represents an audio file to be treated as music by the Telegram clients.
 
@@ -2678,7 +2913,7 @@ type Audio struct {
     FileName string `json:"file_name,omitempty"`
     // Optional. MIME type of the file as defined by the sender
     MimeType string `json:"mime_type,omitempty"`
-    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
     FileSize *int64 `json:"file_size,omitempty"`
     // Optional. Thumbnail of the album cover to which the music file belongs
     Thumbnail *PhotoSize `json:"thumbnail,omitempty"`
@@ -2686,7 +2921,7 @@ type Audio struct {
 ```
 
 <a name="BackgroundFill"></a>
-## type [BackgroundFill](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1860>)
+## type [BackgroundFill](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1991>)
 
 BackgroundFill is a union type. The following concrete variants implement it:
 
@@ -2703,7 +2938,7 @@ type BackgroundFill interface {
 ```
 
 <a name="UnmarshalBackgroundFill"></a>
-### func [UnmarshalBackgroundFill](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1873>)
+### func [UnmarshalBackgroundFill](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2004>)
 
 ```go
 func UnmarshalBackgroundFill(data []byte) (BackgroundFill, error)
@@ -2712,7 +2947,7 @@ func UnmarshalBackgroundFill(data []byte) (BackgroundFill, error)
 UnmarshalBackgroundFill decodes a BackgroundFill from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="BackgroundFillFreeformGradient"></a>
-## type [BackgroundFillFreeformGradient](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1950-L1955>)
+## type [BackgroundFillFreeformGradient](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2081-L2086>)
 
 The background is a freeform gradient that rotates after every message in the chat.
 
@@ -2726,7 +2961,7 @@ type BackgroundFillFreeformGradient struct {
 ```
 
 <a name="BackgroundFillFreeformGradient.MarshalJSON"></a>
-### func \(\*BackgroundFillFreeformGradient\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1962>)
+### func \(\*BackgroundFillFreeformGradient\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2093>)
 
 ```go
 func (v *BackgroundFillFreeformGradient) MarshalJSON() ([]byte, error)
@@ -2735,7 +2970,7 @@ func (v *BackgroundFillFreeformGradient) MarshalJSON() ([]byte, error)
 MarshalJSON encodes BackgroundFillFreeformGradient with the discriminator field "type" forced to "freeform\_gradient". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="BackgroundFillGradient"></a>
-## type [BackgroundFillGradient](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1922-L1931>)
+## type [BackgroundFillGradient](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2053-L2062>)
 
 The background is a gradient fill.
 
@@ -2753,7 +2988,7 @@ type BackgroundFillGradient struct {
 ```
 
 <a name="BackgroundFillGradient.MarshalJSON"></a>
-### func \(\*BackgroundFillGradient\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1938>)
+### func \(\*BackgroundFillGradient\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2069>)
 
 ```go
 func (v *BackgroundFillGradient) MarshalJSON() ([]byte, error)
@@ -2762,7 +2997,7 @@ func (v *BackgroundFillGradient) MarshalJSON() ([]byte, error)
 MarshalJSON encodes BackgroundFillGradient with the discriminator field "type" forced to "gradient". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="BackgroundFillSolid"></a>
-## type [BackgroundFillSolid](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1898-L1903>)
+## type [BackgroundFillSolid](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2029-L2034>)
 
 The background is filled using the selected color.
 
@@ -2776,7 +3011,7 @@ type BackgroundFillSolid struct {
 ```
 
 <a name="BackgroundFillSolid.MarshalJSON"></a>
-### func \(\*BackgroundFillSolid\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1910>)
+### func \(\*BackgroundFillSolid\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2041>)
 
 ```go
 func (v *BackgroundFillSolid) MarshalJSON() ([]byte, error)
@@ -2804,7 +3039,7 @@ const (
 ```
 
 <a name="BackgroundType"></a>
-## type [BackgroundType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1981>)
+## type [BackgroundType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2112>)
 
 BackgroundType is a union type. The following concrete variants implement it:
 
@@ -2822,7 +3057,7 @@ type BackgroundType interface {
 ```
 
 <a name="UnmarshalBackgroundType"></a>
-### func [UnmarshalBackgroundType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1997>)
+### func [UnmarshalBackgroundType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2128>)
 
 ```go
 func UnmarshalBackgroundType(data []byte) (BackgroundType, error)
@@ -2831,7 +3066,7 @@ func UnmarshalBackgroundType(data []byte) (BackgroundType, error)
 UnmarshalBackgroundType decodes a BackgroundType from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="BackgroundTypeChatTheme"></a>
-## type [BackgroundTypeChatTheme](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2160-L2165>)
+## type [BackgroundTypeChatTheme](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2291-L2296>)
 
 The background is taken directly from a built\-in chat theme.
 
@@ -2845,7 +3080,7 @@ type BackgroundTypeChatTheme struct {
 ```
 
 <a name="BackgroundTypeChatTheme.MarshalJSON"></a>
-### func \(\*BackgroundTypeChatTheme\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2172>)
+### func \(\*BackgroundTypeChatTheme\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2303>)
 
 ```go
 func (v *BackgroundTypeChatTheme) MarshalJSON() ([]byte, error)
@@ -2854,7 +3089,7 @@ func (v *BackgroundTypeChatTheme) MarshalJSON() ([]byte, error)
 MarshalJSON encodes BackgroundTypeChatTheme with the discriminator field "type" forced to "chat\_theme". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="BackgroundTypeFill"></a>
-## type [BackgroundTypeFill](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2024-L2031>)
+## type [BackgroundTypeFill](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2155-L2162>)
 
 The background is automatically filled based on the selected colors.
 
@@ -2870,7 +3105,7 @@ type BackgroundTypeFill struct {
 ```
 
 <a name="BackgroundTypeFill.MarshalJSON"></a>
-### func \(\*BackgroundTypeFill\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2038>)
+### func \(\*BackgroundTypeFill\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2169>)
 
 ```go
 func (v *BackgroundTypeFill) MarshalJSON() ([]byte, error)
@@ -2879,7 +3114,7 @@ func (v *BackgroundTypeFill) MarshalJSON() ([]byte, error)
 MarshalJSON encodes BackgroundTypeFill with the discriminator field "type" forced to "fill". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="BackgroundTypeFill.UnmarshalJSON"></a>
-### func \(\*BackgroundTypeFill\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2051>)
+### func \(\*BackgroundTypeFill\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2182>)
 
 ```go
 func (m *BackgroundTypeFill) UnmarshalJSON(data []byte) error
@@ -2908,7 +3143,7 @@ const (
 ```
 
 <a name="BackgroundTypePattern"></a>
-## type [BackgroundTypePattern](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2104-L2117>)
+## type [BackgroundTypePattern](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2235-L2248>)
 
 The background is a .PNG or .TGV \(gzipped subset of SVG with MIME type “application/x\-tgwallpattern”\) pattern to be combined with the background fill chosen by the user.
 
@@ -2930,7 +3165,7 @@ type BackgroundTypePattern struct {
 ```
 
 <a name="BackgroundTypePattern.MarshalJSON"></a>
-### func \(\*BackgroundTypePattern\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2124>)
+### func \(\*BackgroundTypePattern\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2255>)
 
 ```go
 func (v *BackgroundTypePattern) MarshalJSON() ([]byte, error)
@@ -2939,7 +3174,7 @@ func (v *BackgroundTypePattern) MarshalJSON() ([]byte, error)
 MarshalJSON encodes BackgroundTypePattern with the discriminator field "type" forced to "pattern". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="BackgroundTypePattern.UnmarshalJSON"></a>
-### func \(\*BackgroundTypePattern\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2137>)
+### func \(\*BackgroundTypePattern\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2268>)
 
 ```go
 func (m *BackgroundTypePattern) UnmarshalJSON(data []byte) error
@@ -2948,7 +3183,7 @@ func (m *BackgroundTypePattern) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes BackgroundTypePattern by dispatching union\-typed fields \(Fill\) through their concrete UnmarshalXxx helpers.
 
 <a name="BackgroundTypeWallpaper"></a>
-## type [BackgroundTypeWallpaper](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2074-L2085>)
+## type [BackgroundTypeWallpaper](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2205-L2216>)
 
 The background is a wallpaper in the JPEG format.
 
@@ -2968,7 +3203,7 @@ type BackgroundTypeWallpaper struct {
 ```
 
 <a name="BackgroundTypeWallpaper.MarshalJSON"></a>
-### func \(\*BackgroundTypeWallpaper\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2092>)
+### func \(\*BackgroundTypeWallpaper\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2223>)
 
 ```go
 func (v *BackgroundTypeWallpaper) MarshalJSON() ([]byte, error)
@@ -2977,7 +3212,7 @@ func (v *BackgroundTypeWallpaper) MarshalJSON() ([]byte, error)
 MarshalJSON encodes BackgroundTypeWallpaper with the discriminator field "type" forced to "wallpaper". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="BanChatMemberParams"></a>
-## type [BanChatMemberParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2196-L2205>)
+## type [BanChatMemberParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2304-L2313>)
 
 BanChatMemberParams is the parameter set for BanChatMember.
 
@@ -2989,7 +3224,7 @@ type BanChatMemberParams struct {
     ChatID ChatID `json:"chat_id"`
     // Unique identifier of the target user
     UserID int64 `json:"user_id"`
-    // Date when the user will be unbanned; Unix time. If user is banned for more than 366 days or less than 30 seconds from the current time they are considered to be banned forever. Applied for supergroups and channels only.
+    // Date when the user will be unbanned; Unix time. If the user is banned for more than 366 days or less than 30 seconds from the current time, they are considered to be banned forever. Applied for supergroups and channels only.
     UntilDate *int64 `json:"until_date,omitempty"`
     // Pass True to delete all messages from the chat for the user that is being removed. If False, the user will be able to see messages in the group that were sent before the user was removed. Always True for supergroups and channels.
     RevokeMessages *bool `json:"revoke_messages,omitempty"`
@@ -2997,7 +3232,7 @@ type BanChatMemberParams struct {
 ```
 
 <a name="BanChatSenderChatParams"></a>
-## type [BanChatSenderChatParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2350-L2355>)
+## type [BanChatSenderChatParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2458-L2463>)
 
 BanChatSenderChatParams is the parameter set for BanChatSenderChat.
 
@@ -3013,7 +3248,7 @@ type BanChatSenderChatParams struct {
 ```
 
 <a name="Birthdate"></a>
-## type [Birthdate](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3293-L3300>)
+## type [Birthdate](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3660-L3667>)
 
 Describes the birthdate of a user.
 
@@ -3029,7 +3264,7 @@ type Birthdate struct {
 ```
 
 <a name="BotAccessSettings"></a>
-## type [BotAccessSettings](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4219-L4224>)
+## type [BotAccessSettings](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4854-L4859>)
 
 This object describes the access settings of a bot.
 
@@ -3043,7 +3278,7 @@ type BotAccessSettings struct {
 ```
 
 <a name="GetManagedBotAccessSettings"></a>
-### func [GetManagedBotAccessSettings](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3217>)
+### func [GetManagedBotAccessSettings](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3355>)
 
 ```go
 func GetManagedBotAccessSettings(ctx context.Context, b *client.Bot, p *GetManagedBotAccessSettingsParams) (*BotAccessSettings, error)
@@ -3054,7 +3289,7 @@ GetManagedBotAccessSettings calls the getManagedBotAccessSettings Telegram Bot A
 Use this method to get the access settings of a managed bot. Returns a BotAccessSettings object on success.
 
 <a name="BotCommand"></a>
-## type [BotCommand](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4249-L4256>)
+## type [BotCommand](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4884-L4891>)
 
 This object represents a bot command.
 
@@ -3070,7 +3305,7 @@ type BotCommand struct {
 ```
 
 <a name="GetMyCommands"></a>
-### func [GetMyCommands](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3289>)
+### func [GetMyCommands](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3470>)
 
 ```go
 func GetMyCommands(ctx context.Context, b *client.Bot, p *GetMyCommandsParams) ([]BotCommand, error)
@@ -3081,7 +3316,7 @@ GetMyCommands calls the getMyCommands Telegram Bot API method.
 Use this method to get the current list of the bot's commands for the given scope and user language. Returns an Array of BotCommand objects. If commands aren't set, an empty list is returned.
 
 <a name="BotCommandScope"></a>
-## type [BotCommandScope](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4269>)
+## type [BotCommandScope](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4904>)
 
 BotCommandScope is a union type. The following concrete variants implement it:
 
@@ -3102,7 +3337,7 @@ type BotCommandScope interface {
 ```
 
 <a name="UnmarshalBotCommandScope"></a>
-### func [UnmarshalBotCommandScope](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4294>)
+### func [UnmarshalBotCommandScope](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4929>)
 
 ```go
 func UnmarshalBotCommandScope(data []byte) (BotCommandScope, error)
@@ -3111,7 +3346,7 @@ func UnmarshalBotCommandScope(data []byte) (BotCommandScope, error)
 UnmarshalBotCommandScope decodes a BotCommandScope from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="BotCommandScopeAllChatAdministrators"></a>
-## type [BotCommandScopeAllChatAdministrators](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4393-L4396>)
+## type [BotCommandScopeAllChatAdministrators](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5028-L5031>)
 
 Represents the scope of bot commands, covering all group and supergroup chat administrators.
 
@@ -3123,7 +3358,7 @@ type BotCommandScopeAllChatAdministrators struct {
 ```
 
 <a name="BotCommandScopeAllChatAdministrators.MarshalJSON"></a>
-### func \(\*BotCommandScopeAllChatAdministrators\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4403>)
+### func \(\*BotCommandScopeAllChatAdministrators\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5038>)
 
 ```go
 func (v *BotCommandScopeAllChatAdministrators) MarshalJSON() ([]byte, error)
@@ -3132,7 +3367,7 @@ func (v *BotCommandScopeAllChatAdministrators) MarshalJSON() ([]byte, error)
 MarshalJSON encodes BotCommandScopeAllChatAdministrators with the discriminator field "type" forced to "all\_chat\_administrators". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="BotCommandScopeAllGroupChats"></a>
-## type [BotCommandScopeAllGroupChats](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4371-L4374>)
+## type [BotCommandScopeAllGroupChats](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5006-L5009>)
 
 Represents the scope of bot commands, covering all group and supergroup chats.
 
@@ -3144,7 +3379,7 @@ type BotCommandScopeAllGroupChats struct {
 ```
 
 <a name="BotCommandScopeAllGroupChats.MarshalJSON"></a>
-### func \(\*BotCommandScopeAllGroupChats\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4381>)
+### func \(\*BotCommandScopeAllGroupChats\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5016>)
 
 ```go
 func (v *BotCommandScopeAllGroupChats) MarshalJSON() ([]byte, error)
@@ -3153,7 +3388,7 @@ func (v *BotCommandScopeAllGroupChats) MarshalJSON() ([]byte, error)
 MarshalJSON encodes BotCommandScopeAllGroupChats with the discriminator field "type" forced to "all\_group\_chats". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="BotCommandScopeAllPrivateChats"></a>
-## type [BotCommandScopeAllPrivateChats](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4349-L4352>)
+## type [BotCommandScopeAllPrivateChats](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4984-L4987>)
 
 Represents the scope of bot commands, covering all private chats.
 
@@ -3165,7 +3400,7 @@ type BotCommandScopeAllPrivateChats struct {
 ```
 
 <a name="BotCommandScopeAllPrivateChats.MarshalJSON"></a>
-### func \(\*BotCommandScopeAllPrivateChats\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4359>)
+### func \(\*BotCommandScopeAllPrivateChats\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4994>)
 
 ```go
 func (v *BotCommandScopeAllPrivateChats) MarshalJSON() ([]byte, error)
@@ -3174,7 +3409,7 @@ func (v *BotCommandScopeAllPrivateChats) MarshalJSON() ([]byte, error)
 MarshalJSON encodes BotCommandScopeAllPrivateChats with the discriminator field "type" forced to "all\_private\_chats". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="BotCommandScopeChat"></a>
-## type [BotCommandScopeChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4415-L4420>)
+## type [BotCommandScopeChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5050-L5055>)
 
 Represents the scope of bot commands, covering a specific chat.
 
@@ -3188,7 +3423,7 @@ type BotCommandScopeChat struct {
 ```
 
 <a name="BotCommandScopeChat.MarshalJSON"></a>
-### func \(\*BotCommandScopeChat\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4427>)
+### func \(\*BotCommandScopeChat\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5062>)
 
 ```go
 func (v *BotCommandScopeChat) MarshalJSON() ([]byte, error)
@@ -3197,7 +3432,7 @@ func (v *BotCommandScopeChat) MarshalJSON() ([]byte, error)
 MarshalJSON encodes BotCommandScopeChat with the discriminator field "type" forced to "chat". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="BotCommandScopeChatAdministrators"></a>
-## type [BotCommandScopeChatAdministrators](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4439-L4444>)
+## type [BotCommandScopeChatAdministrators](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5074-L5079>)
 
 Represents the scope of bot commands, covering all administrators of a specific group or supergroup chat.
 
@@ -3211,7 +3446,7 @@ type BotCommandScopeChatAdministrators struct {
 ```
 
 <a name="BotCommandScopeChatAdministrators.MarshalJSON"></a>
-### func \(\*BotCommandScopeChatAdministrators\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4451>)
+### func \(\*BotCommandScopeChatAdministrators\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5086>)
 
 ```go
 func (v *BotCommandScopeChatAdministrators) MarshalJSON() ([]byte, error)
@@ -3220,7 +3455,7 @@ func (v *BotCommandScopeChatAdministrators) MarshalJSON() ([]byte, error)
 MarshalJSON encodes BotCommandScopeChatAdministrators with the discriminator field "type" forced to "chat\_administrators". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="BotCommandScopeChatMember"></a>
-## type [BotCommandScopeChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4463-L4470>)
+## type [BotCommandScopeChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5098-L5105>)
 
 Represents the scope of bot commands, covering a specific member of a group or supergroup chat.
 
@@ -3236,7 +3471,7 @@ type BotCommandScopeChatMember struct {
 ```
 
 <a name="BotCommandScopeChatMember.MarshalJSON"></a>
-### func \(\*BotCommandScopeChatMember\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4477>)
+### func \(\*BotCommandScopeChatMember\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5112>)
 
 ```go
 func (v *BotCommandScopeChatMember) MarshalJSON() ([]byte, error)
@@ -3245,7 +3480,7 @@ func (v *BotCommandScopeChatMember) MarshalJSON() ([]byte, error)
 MarshalJSON encodes BotCommandScopeChatMember with the discriminator field "type" forced to "chat\_member". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="BotCommandScopeDefault"></a>
-## type [BotCommandScopeDefault](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4327-L4330>)
+## type [BotCommandScopeDefault](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4962-L4965>)
 
 Represents the default scope of bot commands. Default commands are used if no commands with a narrower scope are specified for the user.
 
@@ -3257,7 +3492,7 @@ type BotCommandScopeDefault struct {
 ```
 
 <a name="BotCommandScopeDefault.MarshalJSON"></a>
-### func \(\*BotCommandScopeDefault\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4337>)
+### func \(\*BotCommandScopeDefault\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4972>)
 
 ```go
 func (v *BotCommandScopeDefault) MarshalJSON() ([]byte, error)
@@ -3289,7 +3524,7 @@ const (
 ```
 
 <a name="BotDescription"></a>
-## type [BotDescription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4495-L4498>)
+## type [BotDescription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5130-L5133>)
 
 This object represents the bot's description.
 
@@ -3301,7 +3536,7 @@ type BotDescription struct {
 ```
 
 <a name="GetMyDescription"></a>
-### func [GetMyDescription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3353>)
+### func [GetMyDescription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3534>)
 
 ```go
 func GetMyDescription(ctx context.Context, b *client.Bot, p *GetMyDescriptionParams) (*BotDescription, error)
@@ -3311,8 +3546,65 @@ GetMyDescription calls the getMyDescription Telegram Bot API method.
 
 Use this method to get the current bot description for the given user language. Returns BotDescription on success.
 
+<a name="BotFullInfo"></a>
+## type [BotFullInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L108-L145>)
+
+This object contains full information about the bot itself.
+
+```go
+type BotFullInfo struct {
+    // Unique identifier for this bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
+    ID  int64 `json:"id"`
+    // Always True
+    IsBot bool `json:"is_bot"`
+    // Bot's first name
+    FirstName string `json:"first_name"`
+    // Optional. Bot's username
+    Username string `json:"username,omitempty"`
+    // Optional. If non-empty, the list of all active usernames of the bot
+    ActiveUsernames []string `json:"active_usernames,omitempty"`
+    // True, if the bot can be added to groups
+    CanJoinGroups bool `json:"can_join_groups"`
+    // True, if privacy mode is disabled for the bot
+    CanReadAllGroupMessages bool `json:"can_read_all_group_messages"`
+    // True, if the bot supports guest queries from chats it is not a member of
+    SupportsGuestQueries bool `json:"supports_guest_queries"`
+    // True, if the bot supports inline queries
+    SupportsInlineQueries bool `json:"supports_inline_queries"`
+    // Optional. Placeholder for inline queries, which is shown in the input field after the bot's username; omitted if the default placeholder is used
+    InlineQueryPlaceholder string `json:"inline_query_placeholder,omitempty"`
+    // True, if the bot requests the location of the user with every inline query
+    NeedsInlineQueryLocation bool `json:"needs_inline_query_location"`
+    // True, if the bot can be connected to a user account to manage it
+    CanConnectToBusiness bool `json:"can_connect_to_business"`
+    // True, if the bot has a main Web App
+    HasMainWebApp bool `json:"has_main_web_app"`
+    // True, if the bot has forum topic mode enabled in private chats
+    HasTopicsEnabled bool `json:"has_topics_enabled"`
+    // True, if the bot allows users to create and delete topics in private chats
+    AllowsUsersToCreateTopics bool `json:"allows_users_to_create_topics"`
+    // True, if topics in private chats with the bot are shown in a sidebar
+    HasTopicSidebar bool `json:"has_topic_sidebar"`
+    // True, if other bots can be created to be controlled by the bot
+    CanManageBots bool `json:"can_manage_bots"`
+    // True, if the bot supports join request queries and can be assigned to process them
+    SupportsJoinRequestQueries bool `json:"supports_join_request_queries"`
+}
+```
+
+<a name="GetMe"></a>
+### func [GetMe](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L156>)
+
+```go
+func GetMe(ctx context.Context, b *client.Bot, p *GetMeParams) (*BotFullInfo, error)
+```
+
+GetMe calls the getMe Telegram Bot API method.
+
+A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a BotFullInfo object.
+
 <a name="BotName"></a>
-## type [BotName](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4489-L4492>)
+## type [BotName](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5124-L5127>)
 
 This object represents the bot's name.
 
@@ -3324,7 +3616,7 @@ type BotName struct {
 ```
 
 <a name="GetMyName"></a>
-### func [GetMyName](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3321>)
+### func [GetMyName](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3502>)
 
 ```go
 func GetMyName(ctx context.Context, b *client.Bot, p *GetMyNameParams) (*BotName, error)
@@ -3335,7 +3627,7 @@ GetMyName calls the getMyName Telegram Bot API method.
 Use this method to get the current bot name for the given user language. Returns BotName on success.
 
 <a name="BotShortDescription"></a>
-## type [BotShortDescription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4501-L4504>)
+## type [BotShortDescription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5136-L5139>)
 
 This object represents the bot's short description.
 
@@ -3347,7 +3639,7 @@ type BotShortDescription struct {
 ```
 
 <a name="GetMyShortDescription"></a>
-### func [GetMyShortDescription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3385>)
+### func [GetMyShortDescription](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3566>)
 
 ```go
 func GetMyShortDescription(ctx context.Context, b *client.Bot, p *GetMyShortDescriptionParams) (*BotShortDescription, error)
@@ -3358,7 +3650,7 @@ GetMyShortDescription calls the getMyShortDescription Telegram Bot API method.
 Use this method to get the current bot short description for the given user language. Returns BotShortDescription on success.
 
 <a name="BotSubscriptionUpdated"></a>
-## type [BotSubscriptionUpdated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1756-L1763>)
+## type [BotSubscriptionUpdated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1887-L1894>)
 
 This object contains information about changes to a user payment subscription toward the current bot.
 
@@ -3393,7 +3685,7 @@ const (
 ```
 
 <a name="BusinessBotRights"></a>
-## type [BusinessBotRights](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4842-L4871>)
+## type [BusinessBotRights](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5477-L5506>)
 
 Represents the rights of a business bot.
 
@@ -3431,7 +3723,7 @@ type BusinessBotRights struct {
 ```
 
 <a name="BusinessConnection"></a>
-## type [BusinessConnection](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4874-L4887>)
+## type [BusinessConnection](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5509-L5522>)
 
 Describes the connection of the bot with a business account.
 
@@ -3441,7 +3733,7 @@ type BusinessConnection struct {
     ID  string `json:"id"`
     // Business account user that created the business connection
     User User `json:"user"`
-    // Identifier of a private chat with the user who created the business connection. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+    // Identifier of a private chat with the user who created the business connection. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
     UserChatID int64 `json:"user_chat_id"`
     // Date the connection was established in Unix time
     Date int64 `json:"date"`
@@ -3453,7 +3745,7 @@ type BusinessConnection struct {
 ```
 
 <a name="GetBusinessConnection"></a>
-### func [GetBusinessConnection](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3172>)
+### func [GetBusinessConnection](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3310>)
 
 ```go
 func GetBusinessConnection(ctx context.Context, b *client.Bot, p *GetBusinessConnectionParams) (*BusinessConnection, error)
@@ -3464,7 +3756,7 @@ GetBusinessConnection calls the getBusinessConnection Telegram Bot API method.
 Use this method to get information about the connection of the bot with a business account. Returns a BusinessConnection object on success.
 
 <a name="BusinessIntro"></a>
-## type [BusinessIntro](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3303-L3310>)
+## type [BusinessIntro](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3670-L3677>)
 
 Contains information about the start page settings of a Telegram Business account.
 
@@ -3480,7 +3772,7 @@ type BusinessIntro struct {
 ```
 
 <a name="BusinessLocation"></a>
-## type [BusinessLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3313-L3318>)
+## type [BusinessLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3680-L3685>)
 
 Contains information about the location of a Telegram Business account.
 
@@ -3494,7 +3786,7 @@ type BusinessLocation struct {
 ```
 
 <a name="BusinessMessagesDeleted"></a>
-## type [BusinessMessagesDeleted](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4890-L4897>)
+## type [BusinessMessagesDeleted](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5525-L5532>)
 
 This object is received when messages are deleted from a connected business account.
 
@@ -3510,7 +3802,7 @@ type BusinessMessagesDeleted struct {
 ```
 
 <a name="BusinessOpeningHours"></a>
-## type [BusinessOpeningHours](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3329-L3334>)
+## type [BusinessOpeningHours](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3696-L3701>)
 
 Describes the opening hours of a business.
 
@@ -3524,7 +3816,7 @@ type BusinessOpeningHours struct {
 ```
 
 <a name="BusinessOpeningHoursInterval"></a>
-## type [BusinessOpeningHoursInterval](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3321-L3326>)
+## type [BusinessOpeningHoursInterval](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3688-L3693>)
 
 Describes an interval of time during which a business is open.
 
@@ -3538,7 +3830,7 @@ type BusinessOpeningHoursInterval struct {
 ```
 
 <a name="CallbackGame"></a>
-## type [CallbackGame](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11940-L11941>)
+## type [CallbackGame](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12697-L12698>)
 
 A placeholder, currently holds no information. Use BotFather to set up your game.
 
@@ -3548,9 +3840,9 @@ type CallbackGame struct {
 ```
 
 <a name="CallbackQuery"></a>
-## type [CallbackQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2751-L2766>)
+## type [CallbackQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2900-L2915>)
 
-This object represents an incoming callback query from a callback button in an inline keyboard. If the button that originated the query was attached to a message sent by the bot, the field message will be present. If the button was attached to a message sent via the bot \(in inline mode\), the field inline\_message\_id will be present. Exactly one of the fields data or game\_short\_name will be present. NOTE: After the user presses a callback button, Telegram clients will display a progress bar until you call answerCallbackQuery. It is, therefore, necessary to react by calling answerCallbackQuery even if no notification to the user is needed \(e.g., without specifying any of the optional parameters\).
+This object represents an incoming callback query from a callback button in an inline keyboard or in a rich message. If the button that originated the query belongs to a message sent by the bot, the field message will be present, unless the field inline\_message\_id is used instead as specified by the parameter callback\_query\_mode of the method setMySettings. If the button belongs to a message sent via the bot \(in inline mode\), the field inline\_message\_id will be present. Exactly one of the fields data or game\_short\_name will be present. NOTE: After the user presses a callback button, Telegram clients will display a progress bar until you call answerCallbackQuery. It is, therefore, necessary to react by calling answerCallbackQuery even if no notification to the user is needed \(e.g., without specifying any of the optional parameters\).
 
 ```go
 type CallbackQuery struct {
@@ -3560,11 +3852,11 @@ type CallbackQuery struct {
     From User `json:"from"`
     // Optional. Message sent by the bot with the callback button that originated the query
     Message MaybeInaccessibleMessage `json:"message,omitempty"`
-    // Optional. Identifier of the message sent via the bot in inline mode, that originated the query
+    // Optional. Identifier of the message sent via the bot in inline mode, that originated the query. Can also be present for messages sent by the bot, depending on the parameter callback_query_mode of the method setMySettings.
     InlineMessageID string `json:"inline_message_id,omitempty"`
     // Global identifier, uniquely corresponding to the chat to which the message with the callback button was sent. Useful for high scores in games.
     ChatInstance string `json:"chat_instance"`
-    // Optional. Data associated with the callback button. Be aware that the message originated the query can contain no callback buttons with this data.
+    // Optional. Data associated with the callback button. Be aware that the message that originated the query can contain no callback buttons with this data.
     Data string `json:"data,omitempty"`
     // Optional. Short name of a Game to be returned, serves as the unique identifier for the game
     GameShortName string `json:"game_short_name,omitempty"`
@@ -3572,7 +3864,7 @@ type CallbackQuery struct {
 ```
 
 <a name="CallbackQuery.UnmarshalJSON"></a>
-### func \(\*CallbackQuery\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2770>)
+### func \(\*CallbackQuery\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2919>)
 
 ```go
 func (m *CallbackQuery) UnmarshalJSON(data []byte) error
@@ -3580,14 +3872,33 @@ func (m *CallbackQuery) UnmarshalJSON(data []byte) error
 
 UnmarshalJSON decodes CallbackQuery by dispatching union\-typed fields \(Message\) through their concrete UnmarshalXxx helpers.
 
+<a name="CallbackQueryMode"></a>
+## type [CallbackQueryMode](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L44>)
+
+
+
+```go
+type CallbackQueryMode string
+```
+
+<a name="CallbackQueryModeDefault"></a>
+
+```go
+const (
+    CallbackQueryModeDefault CallbackQueryMode = "default"
+    CallbackQueryModeAuto    CallbackQueryMode = "auto"
+    CallbackQueryModeInline  CallbackQueryMode = "inline"
+)
+```
+
 <a name="Chat"></a>
-## type [Chat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L144-L161>)
+## type [Chat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L168-L185>)
 
 This object represents a chat.
 
 ```go
 type Chat struct {
-    // Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+    // Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
     ID  int64 `json:"id"`
     // Type of the chat, can be either “private”, “group”, “supergroup” or “channel”
     Type ChatType `json:"type"`
@@ -3607,7 +3918,7 @@ type Chat struct {
 ```
 
 <a name="ChatAdministratorRights"></a>
-## type [ChatAdministratorRights](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2851-L2888>)
+## type [ChatAdministratorRights](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3218-L3255>)
 
 Represents the rights of an administrator in a chat.
 
@@ -3653,7 +3964,7 @@ type ChatAdministratorRights struct {
 ```
 
 <a name="GetMyDefaultAdministratorRights"></a>
-### func [GetMyDefaultAdministratorRights](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3481>)
+### func [GetMyDefaultAdministratorRights](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3662>)
 
 ```go
 func GetMyDefaultAdministratorRights(ctx context.Context, b *client.Bot, p *GetMyDefaultAdministratorRightsParams) (*ChatAdministratorRights, error)
@@ -3664,7 +3975,7 @@ GetMyDefaultAdministratorRights calls the getMyDefaultAdministratorRights Telegr
 Use this method to get the current default administrator rights of the bot. Returns ChatAdministratorRights on success.
 
 <a name="ChatBackground"></a>
-## type [ChatBackground](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2184-L2187>)
+## type [ChatBackground](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2315-L2318>)
 
 This object represents a chat background.
 
@@ -3676,7 +3987,7 @@ type ChatBackground struct {
 ```
 
 <a name="ChatBackground.UnmarshalJSON"></a>
-### func \(\*ChatBackground\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2191>)
+### func \(\*ChatBackground\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2322>)
 
 ```go
 func (m *ChatBackground) UnmarshalJSON(data []byte) error
@@ -3685,7 +3996,7 @@ func (m *ChatBackground) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes ChatBackground by dispatching union\-typed fields \(Type\) through their concrete UnmarshalXxx helpers.
 
 <a name="ChatBoost"></a>
-## type [ChatBoost](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4744-L4753>)
+## type [ChatBoost](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5379-L5388>)
 
 This object contains information about a chat boost.
 
@@ -3703,7 +4014,7 @@ type ChatBoost struct {
 ```
 
 <a name="ChatBoost.UnmarshalJSON"></a>
-### func \(\*ChatBoost\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4757>)
+### func \(\*ChatBoost\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5392>)
 
 ```go
 func (m *ChatBoost) UnmarshalJSON(data []byte) error
@@ -3712,7 +4023,7 @@ func (m *ChatBoost) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes ChatBoost by dispatching union\-typed fields \(Source\) through their concrete UnmarshalXxx helpers.
 
 <a name="ChatBoostAdded"></a>
-## type [ChatBoostAdded](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1848-L1851>)
+## type [ChatBoostAdded](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1979-L1982>)
 
 This object represents a service message about a user boosting a chat.
 
@@ -3724,7 +4035,7 @@ type ChatBoostAdded struct {
 ```
 
 <a name="ChatBoostRemoved"></a>
-## type [ChatBoostRemoved](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4788-L4797>)
+## type [ChatBoostRemoved](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5423-L5432>)
 
 This object represents a boost removed from a chat.
 
@@ -3742,7 +4053,7 @@ type ChatBoostRemoved struct {
 ```
 
 <a name="ChatBoostRemoved.UnmarshalJSON"></a>
-### func \(\*ChatBoostRemoved\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4801>)
+### func \(\*ChatBoostRemoved\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5436>)
 
 ```go
 func (m *ChatBoostRemoved) UnmarshalJSON(data []byte) error
@@ -3751,7 +4062,7 @@ func (m *ChatBoostRemoved) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes ChatBoostRemoved by dispatching union\-typed fields \(Source\) through their concrete UnmarshalXxx helpers.
 
 <a name="ChatBoostSource"></a>
-## type [ChatBoostSource](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4628>)
+## type [ChatBoostSource](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5263>)
 
 ChatBoostSource is a union type. The following concrete variants implement it:
 
@@ -3768,7 +4079,7 @@ type ChatBoostSource interface {
 ```
 
 <a name="UnmarshalChatBoostSource"></a>
-### func [UnmarshalChatBoostSource](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4641>)
+### func [UnmarshalChatBoostSource](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5276>)
 
 ```go
 func UnmarshalChatBoostSource(data []byte) (ChatBoostSource, error)
@@ -3777,7 +4088,7 @@ func UnmarshalChatBoostSource(data []byte) (ChatBoostSource, error)
 UnmarshalChatBoostSource decodes a ChatBoostSource from JSON by inspecting the "source" field and dispatching to the correct concrete type.
 
 <a name="ChatBoostSourceGiftCode"></a>
-## type [ChatBoostSourceGiftCode](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4690-L4695>)
+## type [ChatBoostSourceGiftCode](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5325-L5330>)
 
 The boost was obtained by the creation of Telegram Premium gift codes to boost a chat. Each such code boosts the chat 4 times for the duration of the corresponding Telegram Premium subscription.
 
@@ -3785,13 +4096,13 @@ The boost was obtained by the creation of Telegram Premium gift codes to boost a
 type ChatBoostSourceGiftCode struct {
     // Source of the boost, always “gift_code”
     Source ChatBoostSourceKind `json:"source"`
-    // User for which the gift code was created
+    // User for whom the gift code was created
     User User `json:"user"`
 }
 ```
 
 <a name="ChatBoostSourceGiftCode.MarshalJSON"></a>
-### func \(\*ChatBoostSourceGiftCode\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4702>)
+### func \(\*ChatBoostSourceGiftCode\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5337>)
 
 ```go
 func (v *ChatBoostSourceGiftCode) MarshalJSON() ([]byte, error)
@@ -3800,7 +4111,7 @@ func (v *ChatBoostSourceGiftCode) MarshalJSON() ([]byte, error)
 MarshalJSON encodes ChatBoostSourceGiftCode with the discriminator field "source" forced to "gift\_code". The hardcoded value frees callers from setting Source by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="ChatBoostSourceGiveaway"></a>
-## type [ChatBoostSourceGiveaway](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4714-L4725>)
+## type [ChatBoostSourceGiveaway](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5349-L5360>)
 
 The boost was obtained by the creation of a Telegram Premium or a Telegram Star giveaway. This boosts the chat 4 times for the duration of the corresponding Telegram Premium subscription for Telegram Premium giveaways and prize\_star\_count / 500 times for one year for Telegram Star giveaways.
 
@@ -3820,7 +4131,7 @@ type ChatBoostSourceGiveaway struct {
 ```
 
 <a name="ChatBoostSourceGiveaway.MarshalJSON"></a>
-### func \(\*ChatBoostSourceGiveaway\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4732>)
+### func \(\*ChatBoostSourceGiveaway\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5367>)
 
 ```go
 func (v *ChatBoostSourceGiveaway) MarshalJSON() ([]byte, error)
@@ -3829,7 +4140,7 @@ func (v *ChatBoostSourceGiveaway) MarshalJSON() ([]byte, error)
 MarshalJSON encodes ChatBoostSourceGiveaway with the discriminator field "source" forced to "giveaway". The hardcoded value frees callers from setting Source by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="ChatBoostSourceKind"></a>
-## type [ChatBoostSourceKind](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L44>)
+## type [ChatBoostSourceKind](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L52>)
 
 
 
@@ -3848,7 +4159,7 @@ const (
 ```
 
 <a name="ChatBoostSourcePremium"></a>
-## type [ChatBoostSourcePremium](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4666-L4671>)
+## type [ChatBoostSourcePremium](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5301-L5306>)
 
 The boost was obtained by subscribing to Telegram Premium or by gifting a Telegram Premium subscription to another user.
 
@@ -3862,7 +4173,7 @@ type ChatBoostSourcePremium struct {
 ```
 
 <a name="ChatBoostSourcePremium.MarshalJSON"></a>
-### func \(\*ChatBoostSourcePremium\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4678>)
+### func \(\*ChatBoostSourcePremium\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5313>)
 
 ```go
 func (v *ChatBoostSourcePremium) MarshalJSON() ([]byte, error)
@@ -3871,7 +4182,7 @@ func (v *ChatBoostSourcePremium) MarshalJSON() ([]byte, error)
 MarshalJSON encodes ChatBoostSourcePremium with the discriminator field "source" forced to "premium". The hardcoded value frees callers from setting Source by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="ChatBoostUpdated"></a>
-## type [ChatBoostUpdated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4780-L4785>)
+## type [ChatBoostUpdated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5415-L5420>)
 
 This object represents a boost added to a chat or changed.
 
@@ -3885,13 +4196,13 @@ type ChatBoostUpdated struct {
 ```
 
 <a name="ChatFullInfo"></a>
-## type [ChatFullInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L164-L271>)
+## type [ChatFullInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L188-L299>)
 
 This object contains full information about a chat.
 
 ```go
 type ChatFullInfo struct {
-    // Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+    // Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
     ID  int64 `json:"id"`
     // Type of the chat, can be either “private”, “group”, “supergroup” or “channel”
     Type ChatType `json:"type"`
@@ -3941,7 +4252,7 @@ type ChatFullInfo struct {
     EmojiStatusExpirationDate *int64 `json:"emoji_status_expiration_date,omitempty"`
     // Optional. Bio of the other party in a private chat
     Bio string `json:"bio,omitempty"`
-    // Optional. True, if privacy settings of the other party in the private chat allows to use tg://user?id=<user_id> links only in chats with the user
+    // Optional. True, if the privacy settings of the other party in the private chat allow using tg://user?id=<user_id> links only in chats with the user
     HasPrivateForwards *bool `json:"has_private_forwards,omitempty"`
     // Optional. True, if the privacy settings of the other party restrict sending voice and video note messages in the private chat
     HasRestrictedVoiceAndVideoMessages *bool `json:"has_restricted_voice_and_video_messages,omitempty"`
@@ -3981,7 +4292,7 @@ type ChatFullInfo struct {
     CanSetStickerSet *bool `json:"can_set_sticker_set,omitempty"`
     // Optional. For supergroups, the name of the group's custom emoji sticker set. Custom emoji from this set can be used by all users and bots in the group.
     CustomEmojiStickerSetName string `json:"custom_emoji_sticker_set_name,omitempty"`
-    // Optional. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64 bit integer or double-precision float type are safe for storing this identifier.
+    // Optional. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
     LinkedChatID *int64 `json:"linked_chat_id,omitempty"`
     // Optional. For supergroups, the location to which the supergroup is connected
     Location *ChatLocation `json:"location,omitempty"`
@@ -3997,11 +4308,15 @@ type ChatFullInfo struct {
     GuardBot *User `json:"guard_bot,omitempty"`
     // Optional. The Community to which the chat belongs
     Community *Community `json:"community,omitempty"`
+    // Optional. For private chats, the TON wallet card of the user, which is shown on their profile page
+    TonWalletCard *TonWalletCard `json:"ton_wallet_card,omitempty"`
+    // Optional. For private chats, supergroups and channels, the theme of the screen for sharing a link to the user or the chat; omitted if the default theme is used
+    ShareTheme ChatShareTheme `json:"share_theme,omitempty"`
 }
 ```
 
 <a name="GetChat"></a>
-### func [GetChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2765>)
+### func [GetChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2873>)
 
 ```go
 func GetChat(ctx context.Context, b *client.Bot, p *GetChatParams) (*ChatFullInfo, error)
@@ -4012,13 +4327,13 @@ GetChat calls the getChat Telegram Bot API method.
 Use this method to get up\-to\-date information about the chat. Returns a ChatFullInfo object on success.
 
 <a name="ChatFullInfo.UnmarshalJSON"></a>
-### func \(\*ChatFullInfo\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L275>)
+### func \(\*ChatFullInfo\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L303>)
 
 ```go
 func (m *ChatFullInfo) UnmarshalJSON(data []byte) error
 ```
 
-UnmarshalJSON decodes ChatFullInfo by dispatching union\-typed fields \(AvailableReactions\) through their concrete UnmarshalXxx helpers.
+UnmarshalJSON decodes ChatFullInfo by dispatching union\-typed fields \(AvailableReactions, ShareTheme\) through their concrete UnmarshalXxx helpers.
 
 <a name="ChatID"></a>
 ## type [ChatID](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/runtime.go#L58-L62>)
@@ -4086,7 +4401,7 @@ func (c *ChatID) UnmarshalJSON(data []byte) error
 UnmarshalJSON accepts either a JSON number or a JSON string.
 
 <a name="ChatInviteLink"></a>
-## type [ChatInviteLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2825-L2848>)
+## type [ChatInviteLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3192-L3215>)
 
 Represents an invite link for a chat.
 
@@ -4104,7 +4419,7 @@ type ChatInviteLink struct {
     IsRevoked bool `json:"is_revoked"`
     // Optional. Invite link name
     Name string `json:"name,omitempty"`
-    // Optional. Point in time (Unix timestamp) when the link will expire or has been expired
+    // Optional. Point in time (Unix timestamp) when the link will expire or has expired
     ExpireDate *int64 `json:"expire_date,omitempty"`
     // Optional. The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999
     MemberLimit *int64 `json:"member_limit,omitempty"`
@@ -4118,7 +4433,7 @@ type ChatInviteLink struct {
 ```
 
 <a name="CreateChatInviteLink"></a>
-### func [CreateChatInviteLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2436>)
+### func [CreateChatInviteLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2544>)
 
 ```go
 func CreateChatInviteLink(ctx context.Context, b *client.Bot, p *CreateChatInviteLinkParams) (*ChatInviteLink, error)
@@ -4126,10 +4441,10 @@ func CreateChatInviteLink(ctx context.Context, b *client.Bot, p *CreateChatInvit
 
 CreateChatInviteLink calls the createChatInviteLink Telegram Bot API method.
 
-Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as ChatInviteLink object.
+Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
 
 <a name="CreateChatSubscriptionInviteLink"></a>
-### func [CreateChatSubscriptionInviteLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2482>)
+### func [CreateChatSubscriptionInviteLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2590>)
 
 ```go
 func CreateChatSubscriptionInviteLink(ctx context.Context, b *client.Bot, p *CreateChatSubscriptionInviteLinkParams) (*ChatInviteLink, error)
@@ -4137,10 +4452,10 @@ func CreateChatSubscriptionInviteLink(ctx context.Context, b *client.Bot, p *Cre
 
 CreateChatSubscriptionInviteLink calls the createChatSubscriptionInviteLink Telegram Bot API method.
 
-Use this method to create a subscription invite link for a channel chat. The bot must have the can\_invite\_users administrator rights. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
+Use this method to create a subscription invite link for a channel chat. The bot must have the can\_invite\_users administrator right. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
 
 <a name="EditChatInviteLink"></a>
-### func [EditChatInviteLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2461>)
+### func [EditChatInviteLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2569>)
 
 ```go
 func EditChatInviteLink(ctx context.Context, b *client.Bot, p *EditChatInviteLinkParams) (*ChatInviteLink, error)
@@ -4151,7 +4466,7 @@ EditChatInviteLink calls the editChatInviteLink Telegram Bot API method.
 Use this method to edit a non\-primary invite link created by the bot. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the edited invite link as a ChatInviteLink object.
 
 <a name="EditChatSubscriptionInviteLink"></a>
-### func [EditChatSubscriptionInviteLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2501>)
+### func [EditChatSubscriptionInviteLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2609>)
 
 ```go
 func EditChatSubscriptionInviteLink(ctx context.Context, b *client.Bot, p *EditChatSubscriptionInviteLinkParams) (*ChatInviteLink, error)
@@ -4159,10 +4474,10 @@ func EditChatSubscriptionInviteLink(ctx context.Context, b *client.Bot, p *EditC
 
 EditChatSubscriptionInviteLink calls the editChatSubscriptionInviteLink Telegram Bot API method.
 
-Use this method to edit a subscription invite link created by the bot. The bot must have the can\_invite\_users administrator rights. Returns the edited invite link as a ChatInviteLink object.
+Use this method to edit a subscription invite link created by the bot. The bot must have the can\_invite\_users administrator right. Returns the edited invite link as a ChatInviteLink object.
 
 <a name="RevokeChatInviteLink"></a>
-### func [RevokeChatInviteLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2518>)
+### func [RevokeChatInviteLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2626>)
 
 ```go
 func RevokeChatInviteLink(ctx context.Context, b *client.Bot, p *RevokeChatInviteLinkParams) (*ChatInviteLink, error)
@@ -4170,10 +4485,10 @@ func RevokeChatInviteLink(ctx context.Context, b *client.Bot, p *RevokeChatInvit
 
 RevokeChatInviteLink calls the revokeChatInviteLink Telegram Bot API method.
 
-Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as ChatInviteLink object.
+Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as a ChatInviteLink object.
 
 <a name="ChatJoinRequest"></a>
-## type [ChatJoinRequest](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3239-L3254>)
+## type [ChatJoinRequest](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3606-L3621>)
 
 Represents a join request sent to a chat.
 
@@ -4183,7 +4498,7 @@ type ChatJoinRequest struct {
     Chat Chat `json:"chat"`
     // User that sent the join request
     From User `json:"from"`
-    // Identifier of a private chat with the user who sent the join request. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. The bot can use this identifier for 5 minutes to send messages until the join request is processed, assuming no other administrator contacted the user.
+    // Identifier of a private chat with the user who sent the join request. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. The bot can use this identifier for 5 minutes to send messages until the join request is processed, assuming no other administrator contacted the user.
     UserChatID int64 `json:"user_chat_id"`
     // Date the request was sent in Unix time
     Date int64 `json:"date"`
@@ -4197,7 +4512,7 @@ type ChatJoinRequest struct {
 ```
 
 <a name="ChatLocation"></a>
-## type [ChatLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3621-L3626>)
+## type [ChatLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4256-L4261>)
 
 Represents a location to which a chat is connected.
 
@@ -4211,7 +4526,7 @@ type ChatLocation struct {
 ```
 
 <a name="ChatMember"></a>
-## type [ChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2954>)
+## type [ChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3321>)
 
 ChatMember is a union type. The following concrete variants implement it:
 
@@ -4231,7 +4546,7 @@ type ChatMember interface {
 ```
 
 <a name="GetChatAdministrators"></a>
-### func [GetChatAdministrators](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2782>)
+### func [GetChatAdministrators](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2890>)
 
 ```go
 func GetChatAdministrators(ctx context.Context, b *client.Bot, p *GetChatAdministratorsParams) ([]ChatMember, error)
@@ -4242,7 +4557,7 @@ GetChatAdministrators calls the getChatAdministrators Telegram Bot API method.
 Use this method to get a list of administrators in a chat. Returns an Array of ChatMember objects.
 
 <a name="GetChatMember"></a>
-### func [GetChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2830>)
+### func [GetChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2938>)
 
 ```go
 func GetChatMember(ctx context.Context, b *client.Bot, p *GetChatMemberParams) (ChatMember, error)
@@ -4253,7 +4568,7 @@ GetChatMember calls the getChatMember Telegram Bot API method.
 Use this method to get information about a member of a chat. The method is only guaranteed to work for other users if the bot is an administrator in the chat. Returns a ChatMember object on success.
 
 <a name="UnmarshalChatMember"></a>
-### func [UnmarshalChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2976>)
+### func [UnmarshalChatMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3343>)
 
 ```go
 func UnmarshalChatMember(data []byte) (ChatMember, error)
@@ -4262,7 +4577,7 @@ func UnmarshalChatMember(data []byte) (ChatMember, error)
 UnmarshalChatMember decodes a ChatMember from JSON by inspecting the "status" field and dispatching to the correct concrete type.
 
 <a name="ChatMemberAdministrator"></a>
-## type [ChatMemberAdministrator](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3035-L3080>)
+## type [ChatMemberAdministrator](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3402-L3447>)
 
 Represents a chat member that has some additional privileges.
 
@@ -4316,7 +4631,7 @@ type ChatMemberAdministrator struct {
 ```
 
 <a name="ChatMemberAdministrator.MarshalJSON"></a>
-### func \(\*ChatMemberAdministrator\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3087>)
+### func \(\*ChatMemberAdministrator\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3454>)
 
 ```go
 func (v *ChatMemberAdministrator) MarshalJSON() ([]byte, error)
@@ -4325,7 +4640,7 @@ func (v *ChatMemberAdministrator) MarshalJSON() ([]byte, error)
 MarshalJSON encodes ChatMemberAdministrator with the discriminator field "status" forced to "administrator". The hardcoded value frees callers from setting Status by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="ChatMemberBanned"></a>
-## type [ChatMemberBanned](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3213-L3220>)
+## type [ChatMemberBanned](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3580-L3587>)
 
 Represents a chat member that was banned in the chat and can't return to the chat or view chat messages.
 
@@ -4341,7 +4656,7 @@ type ChatMemberBanned struct {
 ```
 
 <a name="ChatMemberBanned.MarshalJSON"></a>
-### func \(\*ChatMemberBanned\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3227>)
+### func \(\*ChatMemberBanned\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3594>)
 
 ```go
 func (v *ChatMemberBanned) MarshalJSON() ([]byte, error)
@@ -4350,7 +4665,7 @@ func (v *ChatMemberBanned) MarshalJSON() ([]byte, error)
 MarshalJSON encodes ChatMemberBanned with the discriminator field "status" forced to "kicked". The hardcoded value frees callers from setting Status by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="ChatMemberLeft"></a>
-## type [ChatMemberLeft](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3189-L3194>)
+## type [ChatMemberLeft](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3556-L3561>)
 
 Represents a chat member that isn't currently a member of the chat, but may join it themselves.
 
@@ -4364,7 +4679,7 @@ type ChatMemberLeft struct {
 ```
 
 <a name="ChatMemberLeft.MarshalJSON"></a>
-### func \(\*ChatMemberLeft\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3201>)
+### func \(\*ChatMemberLeft\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3568>)
 
 ```go
 func (v *ChatMemberLeft) MarshalJSON() ([]byte, error)
@@ -4373,7 +4688,7 @@ func (v *ChatMemberLeft) MarshalJSON() ([]byte, error)
 MarshalJSON encodes ChatMemberLeft with the discriminator field "status" forced to "left". The hardcoded value frees callers from setting Status by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="ChatMemberMember"></a>
-## type [ChatMemberMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3099-L3108>)
+## type [ChatMemberMember](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3466-L3475>)
 
 Represents a chat member that has no additional privileges or restrictions.
 
@@ -4391,7 +4706,7 @@ type ChatMemberMember struct {
 ```
 
 <a name="ChatMemberMember.MarshalJSON"></a>
-### func \(\*ChatMemberMember\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3115>)
+### func \(\*ChatMemberMember\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3482>)
 
 ```go
 func (v *ChatMemberMember) MarshalJSON() ([]byte, error)
@@ -4400,7 +4715,7 @@ func (v *ChatMemberMember) MarshalJSON() ([]byte, error)
 MarshalJSON encodes ChatMemberMember with the discriminator field "status" forced to "member". The hardcoded value frees callers from setting Status by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="ChatMemberOwner"></a>
-## type [ChatMemberOwner](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3007-L3016>)
+## type [ChatMemberOwner](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3374-L3383>)
 
 Represents a chat member that owns the chat and has all administrator privileges.
 
@@ -4418,7 +4733,7 @@ type ChatMemberOwner struct {
 ```
 
 <a name="ChatMemberOwner.MarshalJSON"></a>
-### func \(\*ChatMemberOwner\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3023>)
+### func \(\*ChatMemberOwner\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3390>)
 
 ```go
 func (v *ChatMemberOwner) MarshalJSON() ([]byte, error)
@@ -4427,7 +4742,7 @@ func (v *ChatMemberOwner) MarshalJSON() ([]byte, error)
 MarshalJSON encodes ChatMemberOwner with the discriminator field "status" forced to "creator". The hardcoded value frees callers from setting Status by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="ChatMemberRestricted"></a>
-## type [ChatMemberRestricted](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3127-L3170>)
+## type [ChatMemberRestricted](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3494-L3537>)
 
 Represents a chat member that is under certain restrictions in the chat. Supergroups only.
 
@@ -4457,7 +4772,7 @@ type ChatMemberRestricted struct {
     CanSendVoiceNotes bool `json:"can_send_voice_notes"`
     // True, if the user is allowed to send polls and checklists
     CanSendPolls bool `json:"can_send_polls"`
-    // True, if the user is allowed to send animations, games, stickers and use inline bots
+    // True, if the user is allowed to send animations, games, stickers, widgets and use inline bots
     CanSendOtherMessages bool `json:"can_send_other_messages"`
     // True, if the user is allowed to add web page previews to their messages
     CanAddWebPagePreviews bool `json:"can_add_web_page_previews"`
@@ -4479,7 +4794,7 @@ type ChatMemberRestricted struct {
 ```
 
 <a name="ChatMemberRestricted.MarshalJSON"></a>
-### func \(\*ChatMemberRestricted\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3177>)
+### func \(\*ChatMemberRestricted\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3544>)
 
 ```go
 func (v *ChatMemberRestricted) MarshalJSON() ([]byte, error)
@@ -4488,7 +4803,7 @@ func (v *ChatMemberRestricted) MarshalJSON() ([]byte, error)
 MarshalJSON encodes ChatMemberRestricted with the discriminator field "status" forced to "restricted". The hardcoded value frees callers from setting Status by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="ChatMemberStatus"></a>
-## type [ChatMemberStatus](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L52>)
+## type [ChatMemberStatus](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L60>)
 
 
 
@@ -4510,7 +4825,7 @@ const (
 ```
 
 <a name="ChatMemberUpdated"></a>
-## type [ChatMemberUpdated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2891-L2908>)
+## type [ChatMemberUpdated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3258-L3275>)
 
 This object represents changes in the status of a chat member.
 
@@ -4536,7 +4851,7 @@ type ChatMemberUpdated struct {
 ```
 
 <a name="ChatMemberUpdated.UnmarshalJSON"></a>
-### func \(\*ChatMemberUpdated\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2912>)
+### func \(\*ChatMemberUpdated\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3279>)
 
 ```go
 func (m *ChatMemberUpdated) UnmarshalJSON(data []byte) error
@@ -4545,7 +4860,7 @@ func (m *ChatMemberUpdated) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes ChatMemberUpdated by dispatching union\-typed fields \(OldChatMember, NewChatMember\) through their concrete UnmarshalXxx helpers.
 
 <a name="ChatOwnerChanged"></a>
-## type [ChatOwnerChanged](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4830-L4833>)
+## type [ChatOwnerChanged](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5465-L5468>)
 
 Describes a service message about an ownership change in the chat.
 
@@ -4557,7 +4872,7 @@ type ChatOwnerChanged struct {
 ```
 
 <a name="ChatOwnerLeft"></a>
-## type [ChatOwnerLeft](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4824-L4827>)
+## type [ChatOwnerLeft](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5459-L5462>)
 
 Describes a service message about the chat owner leaving the chat.
 
@@ -4569,7 +4884,7 @@ type ChatOwnerLeft struct {
 ```
 
 <a name="ChatPermissions"></a>
-## type [ChatPermissions](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3257-L3290>)
+## type [ChatPermissions](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3624-L3657>)
 
 Describes actions that a non\-administrator user is allowed to take in a chat.
 
@@ -4591,7 +4906,7 @@ type ChatPermissions struct {
     CanSendVoiceNotes *bool `json:"can_send_voice_notes,omitempty"`
     // Optional. True, if the user is allowed to send polls and checklists
     CanSendPolls *bool `json:"can_send_polls,omitempty"`
-    // Optional. True, if the user is allowed to send animations, games, stickers and use inline bots
+    // Optional. True, if the user is allowed to send animations, games, stickers, widgets and use inline bots
     CanSendOtherMessages *bool `json:"can_send_other_messages,omitempty"`
     // Optional. True, if the user is allowed to add web page previews to their messages
     CanAddWebPagePreviews *bool `json:"can_add_web_page_previews,omitempty"`
@@ -4611,7 +4926,7 @@ type ChatPermissions struct {
 ```
 
 <a name="ChatPhoto"></a>
-## type [ChatPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2813-L2822>)
+## type [ChatPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3180-L3189>)
 
 This object represents a chat photo.
 
@@ -4628,8 +4943,147 @@ type ChatPhoto struct {
 }
 ```
 
+<a name="ChatShareTheme"></a>
+## type [ChatShareTheme](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3869>)
+
+ChatShareTheme is a union type. The following concrete variants implement it:
+
+- ChatShareThemeEmoji
+- ChatShareThemeUniqueGift
+
+This object describes the theme of the screen for sharing a link to a user or a chat. Currently, it can be one of
+
+```go
+type ChatShareTheme interface {
+    // contains filtered or unexported methods
+}
+```
+
+<a name="UnmarshalChatShareTheme"></a>
+### func [UnmarshalChatShareTheme](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3879>)
+
+```go
+func UnmarshalChatShareTheme(data []byte) (ChatShareTheme, error)
+```
+
+UnmarshalChatShareTheme decodes a ChatShareTheme from JSON by inspecting the "type" field and dispatching to the correct concrete type.
+
+<a name="ChatShareThemeBackdrop"></a>
+## type [ChatShareThemeBackdrop](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3990-L3997>)
+
+This object describes a backdrop, which can be used as the background of a theme of the screen for sharing a link to a user or a chat.
+
+```go
+type ChatShareThemeBackdrop struct {
+    // Unique identifier of the backdrop
+    ID  int64 `json:"id"`
+    // Name of the backdrop
+    Name string `json:"name"`
+    // Colors of the backdrop
+    Colors UniqueGiftBackdropColors `json:"colors"`
+}
+```
+
+<a name="ChatShareThemeBackdrops"></a>
+## type [ChatShareThemeBackdrops](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3984-L3987>)
+
+This object contains a list of backdrops, which can be used as the background of a theme of the screen for sharing a link to a user or a chat.
+
+```go
+type ChatShareThemeBackdrops struct {
+    // The list of backdrops
+    Backdrops []ChatShareThemeBackdrop `json:"backdrops"`
+}
+```
+
+<a name="GetChatShareThemeBackdrops"></a>
+### func [GetChatShareThemeBackdrops](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2955>)
+
+```go
+func GetChatShareThemeBackdrops(ctx context.Context, b *client.Bot, p *GetChatShareThemeBackdropsParams) (*ChatShareThemeBackdrops, error)
+```
+
+GetChatShareThemeBackdrops calls the getChatShareThemeBackdrops Telegram Bot API method.
+
+Use this method to get the list of backdrops, which can be used as the background of a theme of the screen for sharing a link to a user or a chat. Requires no parameters. Returns a ChatShareThemeBackdrops object.
+
+<a name="ChatShareThemeEmoji"></a>
+## type [ChatShareThemeEmoji](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3902-L3909>)
+
+The theme with emoji placed on a background.
+
+```go
+type ChatShareThemeEmoji struct {
+    // Type of the theme, always “emoji”
+    Type ChatShareThemeType `json:"type"`
+    // The emoji; 0-6 regular or custom emoji
+    Emojis []EmojiType `json:"emojis"`
+    // Optional. Identifier of the backdrop used as the background; omitted if the default background is used. Use getChatShareThemeBackdrops to get details about the backdrop.
+    BackgroundBackdropID *int64 `json:"background_backdrop_id,omitempty"`
+}
+```
+
+<a name="ChatShareThemeEmoji.MarshalJSON"></a>
+### func \(\*ChatShareThemeEmoji\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3916>)
+
+```go
+func (v *ChatShareThemeEmoji) MarshalJSON() ([]byte, error)
+```
+
+MarshalJSON encodes ChatShareThemeEmoji with the discriminator field "type" forced to "emoji". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
+
+<a name="ChatShareThemeEmoji.UnmarshalJSON"></a>
+### func \(\*ChatShareThemeEmoji\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3929>)
+
+```go
+func (m *ChatShareThemeEmoji) UnmarshalJSON(data []byte) error
+```
+
+UnmarshalJSON decodes ChatShareThemeEmoji by dispatching union\-typed fields \(Emojis\) through their concrete UnmarshalXxx helpers.
+
+<a name="ChatShareThemeType"></a>
+## type [ChatShareThemeType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L71>)
+
+
+
+```go
+type ChatShareThemeType string
+```
+
+<a name="ChatShareThemeTypeEmoji"></a>
+
+```go
+const (
+    ChatShareThemeTypeEmoji      ChatShareThemeType = "emoji"
+    ChatShareThemeTypeUniqueGift ChatShareThemeType = "unique_gift"
+)
+```
+
+<a name="ChatShareThemeUniqueGift"></a>
+## type [ChatShareThemeUniqueGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3960-L3965>)
+
+The theme based on a unique gift owned by the user or the chat.
+
+```go
+type ChatShareThemeUniqueGift struct {
+    // Type of the theme, always “unique_gift”
+    Type ChatShareThemeType `json:"type"`
+    // The gift
+    Gift UniqueGift `json:"gift"`
+}
+```
+
+<a name="ChatShareThemeUniqueGift.MarshalJSON"></a>
+### func \(\*ChatShareThemeUniqueGift\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3972>)
+
+```go
+func (v *ChatShareThemeUniqueGift) MarshalJSON() ([]byte, error)
+```
+
+MarshalJSON encodes ChatShareThemeUniqueGift with the discriminator field "type" forced to "unique\_gift". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
+
 <a name="ChatShared"></a>
-## type [ChatShared](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2306-L2317>)
+## type [ChatShared](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2437-L2448>)
 
 This object contains information about a chat that was shared with the bot using a KeyboardButtonRequestChat button.
 
@@ -4637,7 +5091,7 @@ This object contains information about a chat that was shared with the bot using
 type ChatShared struct {
     // Identifier of the request
     RequestID int64 `json:"request_id"`
-    // Identifier of the shared chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. The bot may not have access to the chat and could be unable to use this identifier, unless the chat is already known to the bot by some other means.
+    // Identifier of the shared chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. The bot may not have access to the chat and could be unable to use this identifier, unless the chat is already known to the bot by some other means.
     ChatID int64 `json:"chat_id"`
     // Optional. Title of the chat, if the title was requested by the bot
     Title string `json:"title,omitempty"`
@@ -4649,7 +5103,7 @@ type ChatShared struct {
 ```
 
 <a name="ChatType"></a>
-## type [ChatType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L63>)
+## type [ChatType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L78>)
 
 
 
@@ -4669,7 +5123,7 @@ const (
 ```
 
 <a name="Checklist"></a>
-## type [Checklist](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1642-L1653>)
+## type [Checklist](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1773-L1784>)
 
 Describes a checklist.
 
@@ -4689,7 +5143,7 @@ type Checklist struct {
 ```
 
 <a name="ChecklistTask"></a>
-## type [ChecklistTask](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1626-L1639>)
+## type [ChecklistTask](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1757-L1770>)
 
 Describes a task in a checklist.
 
@@ -4711,7 +5165,7 @@ type ChecklistTask struct {
 ```
 
 <a name="ChecklistTasksAdded"></a>
-## type [ChecklistTasksAdded](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2224-L2229>)
+## type [ChecklistTasksAdded](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2355-L2360>)
 
 Describes a service message about tasks added to a checklist.
 
@@ -4725,7 +5179,7 @@ type ChecklistTasksAdded struct {
 ```
 
 <a name="ChecklistTasksDone"></a>
-## type [ChecklistTasksDone](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2214-L2221>)
+## type [ChecklistTasksDone](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2345-L2352>)
 
 Describes a service message about checklist tasks marked as done or not done.
 
@@ -4741,9 +5195,9 @@ type ChecklistTasksDone struct {
 ```
 
 <a name="ChosenInlineResult"></a>
-## type [ChosenInlineResult](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10898-L10909>)
+## type [ChosenInlineResult](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11655-L11666>)
 
-Represents a result of an inline query that was chosen by the user and sent to their chat partner. Note: It is necessary to enable inline feedback via @BotFather in order to receive these objects in updates.
+Represents a result of an inline query that was chosen by the user and sent to their chat partner. Note: It is necessary to enable inline feedback via @BotFather or using the parameter inline\_feedback\_share\_denominator of the method setMySettings in order to receive these objects in updates.
 
 ```go
 type ChosenInlineResult struct {
@@ -4751,9 +5205,9 @@ type ChosenInlineResult struct {
     ResultID string `json:"result_id"`
     // The user that chose the result
     From User `json:"from"`
-    // Optional. Sender location, only for bots that require user location
+    // Optional. Sender location, only for bots that enabled user location requests via @BotFather or using the parameter needs_inline_query_location of the method setMySettings
     Location *Location `json:"location,omitempty"`
-    // Optional. Identifier of the sent inline message. Available only if there is an inline keyboard attached to the message. Will be also received in callback queries and can be used to edit the message.
+    // Optional. Identifier of the sent inline message. Available only if there is an inline keyboard attached to the message. Will also be received in callback queries and can be used to edit the message.
     InlineMessageID string `json:"inline_message_id,omitempty"`
     // The query that was used to obtain the result
     Query string `json:"query"`
@@ -4761,11 +5215,11 @@ type ChosenInlineResult struct {
 ```
 
 <a name="CloseForumTopicParams"></a>
-## type [CloseForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2945-L2950>)
+## type [CloseForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3066-L3071>)
 
 CloseForumTopicParams is the parameter set for CloseForumTopic.
 
-Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights, unless it is the creator of the topic. Returns True on success.
+Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right, unless it is the creator of the topic. Returns True on success.
 
 ```go
 type CloseForumTopicParams struct {
@@ -4777,11 +5231,11 @@ type CloseForumTopicParams struct {
 ```
 
 <a name="CloseGeneralForumTopicParams"></a>
-## type [CloseGeneralForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3030-L3033>)
+## type [CloseGeneralForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3151-L3154>)
 
 CloseGeneralForumTopicParams is the parameter set for CloseGeneralForumTopic.
 
-Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights. Returns True on success.
+Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right. Returns True on success.
 
 ```go
 type CloseGeneralForumTopicParams struct {
@@ -4803,13 +5257,13 @@ type CloseParams struct {
 ```
 
 <a name="Community"></a>
-## type [Community](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2805-L2810>)
+## type [Community](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3172-L3177>)
 
 Represents a community \(a group of chats\).
 
 ```go
 type Community struct {
-    // Unique identifier for this community. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+    // Unique identifier for this community. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
     ID  int64 `json:"id"`
     // Name of the community
     Name string `json:"name"`
@@ -4817,7 +5271,7 @@ type Community struct {
 ```
 
 <a name="CommunityChatAdded"></a>
-## type [CommunityChatAdded](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2232-L2235>)
+## type [CommunityChatAdded](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2363-L2366>)
 
 Describes a service message about a chat or a bot being added to a community.
 
@@ -4829,7 +5283,7 @@ type CommunityChatAdded struct {
 ```
 
 <a name="CommunityChatJoined"></a>
-## type [CommunityChatJoined](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2238-L2241>)
+## type [CommunityChatJoined](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2369-L2372>)
 
 Describes a service message about a chat being joined by a user from a community.
 
@@ -4841,7 +5295,7 @@ type CommunityChatJoined struct {
 ```
 
 <a name="CommunityChatRemoved"></a>
-## type [CommunityChatRemoved](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2244-L2245>)
+## type [CommunityChatRemoved](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2375-L2376>)
 
 Describes a service message about a chat or a bot being removed from a community. Currently holds no information.
 
@@ -4851,7 +5305,7 @@ type CommunityChatRemoved struct {
 ```
 
 <a name="Contact"></a>
-## type [Contact](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1310-L1321>)
+## type [Contact](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1441-L1452>)
 
 This object represents a phone contact.
 
@@ -4863,7 +5317,7 @@ type Contact struct {
     FirstName string `json:"first_name"`
     // Optional. Contact's last name
     LastName string `json:"last_name,omitempty"`
-    // Optional. Contact's user identifier in Telegram. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+    // Optional. Contact's user identifier in Telegram. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
     UserID *int64 `json:"user_id,omitempty"`
     // Optional. Additional data about the contact in the form of a vCard
     Vcard string `json:"vcard,omitempty"`
@@ -4871,7 +5325,7 @@ type Contact struct {
 ```
 
 <a name="ConvertGiftToStarsParams"></a>
-## type [ConvertGiftToStarsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3894-L3899>)
+## type [ConvertGiftToStarsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4098-L4103>)
 
 ConvertGiftToStarsParams is the parameter set for ConvertGiftToStars.
 
@@ -4891,17 +5345,17 @@ type ConvertGiftToStarsParams struct {
 
 CopyMessageParams is the parameter set for CopyMessage.
 
-Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, and invoice messages can't be copied. A quiz poll can be copied only if the value of the field correct\_option\_ids is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn't have a link to the original message. Returns the MessageId of the sent message on success.
+Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field correct\_option\_ids is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn't have a link to the original message. Returns the MessageId of the sent message on success.
 
 ```go
 type CopyMessageParams struct {
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
     ChatID ChatID `json:"chat_id"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
     DirectMessagesTopicID *int64 `json:"direct_messages_topic_id,omitempty"`
-    // Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup or channel in the format @username)
+    // Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format @username)
     FromChatID ChatID `json:"from_chat_id"`
     // Message identifier in the chat specified in from_chat_id
     MessageID int64 `json:"message_id"`
@@ -4937,17 +5391,17 @@ type CopyMessageParams struct {
 
 CopyMessagesParams is the parameter set for CopyMessages.
 
-Use this method to copy messages of any kind. If some of the specified messages can't be found or copied, they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, and invoice messages can't be copied. A quiz poll can be copied only if the value of the field correct\_option\_ids is known to the bot. The method is analogous to the method forwardMessages, but the copied messages don't have a link to the original message. Album grouping is kept for copied messages. On success, an Array of MessageId of the sent messages is returned.
+Use this method to copy messages of any kind. If some of the specified messages can't be found or copied, they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field correct\_option\_ids is known to the bot. The method is analogous to the method forwardMessages, but the copied messages don't have a link to the original message. Album grouping is kept for copied messages. On success, an Array of MessageId of the sent messages is returned.
 
 ```go
 type CopyMessagesParams struct {
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
     ChatID ChatID `json:"chat_id"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the messages will be sent; required if the messages are sent to a direct messages chat
     DirectMessagesTopicID *int64 `json:"direct_messages_topic_id,omitempty"`
-    // Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup or channel in the format @username)
+    // Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format @username)
     FromChatID ChatID `json:"from_chat_id"`
     // A JSON-serialized list of 1-100 identifiers of messages in the chat from_chat_id to copy. The identifiers must be specified in a strictly increasing order.
     MessageIds []int64 `json:"message_ids"`
@@ -4961,7 +5415,7 @@ type CopyMessagesParams struct {
 ```
 
 <a name="CopyTextButton"></a>
-## type [CopyTextButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2740-L2743>)
+## type [CopyTextButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2889-L2892>)
 
 This object represents an inline keyboard button that copies specified text to the clipboard.
 
@@ -4973,11 +5427,11 @@ type CopyTextButton struct {
 ```
 
 <a name="CreateChatInviteLinkParams"></a>
-## type [CreateChatInviteLinkParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2420-L2431>)
+## type [CreateChatInviteLinkParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2528-L2539>)
 
 CreateChatInviteLinkParams is the parameter set for CreateChatInviteLink.
 
-Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as ChatInviteLink object.
+Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
 
 ```go
 type CreateChatInviteLinkParams struct {
@@ -4995,11 +5449,11 @@ type CreateChatInviteLinkParams struct {
 ```
 
 <a name="CreateChatSubscriptionInviteLinkParams"></a>
-## type [CreateChatSubscriptionInviteLinkParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2468-L2477>)
+## type [CreateChatSubscriptionInviteLinkParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2576-L2585>)
 
 CreateChatSubscriptionInviteLinkParams is the parameter set for CreateChatSubscriptionInviteLink.
 
-Use this method to create a subscription invite link for a channel chat. The bot must have the can\_invite\_users administrator rights. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
+Use this method to create a subscription invite link for a channel chat. The bot must have the can\_invite\_users administrator right. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
 
 ```go
 type CreateChatSubscriptionInviteLinkParams struct {
@@ -5015,11 +5469,11 @@ type CreateChatSubscriptionInviteLinkParams struct {
 ```
 
 <a name="CreateForumTopicParams"></a>
-## type [CreateForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2903-L2912>)
+## type [CreateForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3024-L3033>)
 
 CreateForumTopicParams is the parameter set for CreateForumTopic.
 
-Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right. Returns information about the created topic as a ForumTopic object.
+Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right. In the case of a private chat, a link to the topic can be created in the format https://t.me/\<bot\_username\>/\<message\_thread\_id\>; the link opens the topic only for the user. Returns information about the created topic as a ForumTopic object.
 
 ```go
 type CreateForumTopicParams struct {
@@ -5035,7 +5489,7 @@ type CreateForumTopicParams struct {
 ```
 
 <a name="CreateInvoiceLinkParams"></a>
-## type [CreateInvoiceLinkParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5229-L5274>)
+## type [CreateInvoiceLinkParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5494-L5539>)
 
 CreateInvoiceLinkParams is the parameter set for CreateInvoiceLink.
 
@@ -5049,7 +5503,7 @@ type CreateInvoiceLinkParams struct {
     Title string `json:"title"`
     // Product description, 1-255 characters
     Description string `json:"description"`
-    // Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.
+    // Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
     Payload string `json:"payload"`
     // Payment provider token, obtained via @BotFather. Pass an empty string for payments in Telegram Stars.
     ProviderToken string `json:"provider_token,omitempty"`
@@ -5057,13 +5511,13 @@ type CreateInvoiceLinkParams struct {
     Currency string `json:"currency"`
     // Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in Telegram Stars.
     Prices []LabeledPrice `json:"prices"`
-    // The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must no exceed 10000 Telegram Stars.
+    // The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must not exceed 10000 Telegram Stars.
     SubscriptionPeriod *int64 `json:"subscription_period,omitempty"`
-    // The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
+    // The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
     MaxTipAmount *int64 `json:"max_tip_amount,omitempty"`
-    // A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed max_tip_amount.
+    // A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed max_tip_amount.
     SuggestedTipAmounts []int64 `json:"suggested_tip_amounts,omitempty"`
-    // JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider.
+    // JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
     ProviderData string `json:"provider_data,omitempty"`
     // URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service.
     PhotoURL string `json:"photo_url,omitempty"`
@@ -5091,7 +5545,7 @@ type CreateInvoiceLinkParams struct {
 ```
 
 <a name="CreateNewStickerSetParams"></a>
-## type [CreateNewStickerSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4817-L4830>)
+## type [CreateNewStickerSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5082-L5095>)
 
 CreateNewStickerSetParams is the parameter set for CreateNewStickerSet.
 
@@ -5115,7 +5569,7 @@ type CreateNewStickerSetParams struct {
 ```
 
 <a name="DeclineChatJoinRequestParams"></a>
-## type [DeclineChatJoinRequestParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2542-L2547>)
+## type [DeclineChatJoinRequestParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2650-L2655>)
 
 DeclineChatJoinRequestParams is the parameter set for DeclineChatJoinRequest.
 
@@ -5131,7 +5585,7 @@ type DeclineChatJoinRequestParams struct {
 ```
 
 <a name="DeclineSuggestedPostParams"></a>
-## type [DeclineSuggestedPostParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4514-L4521>)
+## type [DeclineSuggestedPostParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4777-L4784>)
 
 DeclineSuggestedPostParams is the parameter set for DeclineSuggestedPost.
 
@@ -5149,7 +5603,7 @@ type DeclineSuggestedPostParams struct {
 ```
 
 <a name="DeleteAllMessageReactionsParams"></a>
-## type [DeleteAllMessageReactionsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4607-L4614>)
+## type [DeleteAllMessageReactionsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4870-L4877>)
 
 DeleteAllMessageReactionsParams is the parameter set for DeleteAllMessageReactions.
 
@@ -5166,12 +5620,28 @@ type DeleteAllMessageReactionsParams struct {
 }
 ```
 
+<a name="DeleteBusinessAccountGiftParams"></a>
+## type [DeleteBusinessAccountGiftParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4157-L4162>)
+
+DeleteBusinessAccountGiftParams is the parameter set for DeleteBusinessAccountGift.
+
+Deletes a regular gift owned by a managed business account without receiving Telegram Stars for it. Requires the can\_convert\_gifts\_to\_stars business bot right. The gift can be deleted only if it isn't limited \(the field total\_count of the Gift is omitted\) and wasn't refunded. Returns True on success.
+
+```go
+type DeleteBusinessAccountGiftParams struct {
+    // Unique identifier of the business connection
+    BusinessConnectionID string `json:"business_connection_id"`
+    // Unique identifier of the regular gift that should be deleted
+    OwnedGiftID string `json:"owned_gift_id"`
+}
+```
+
 <a name="DeleteBusinessMessagesParams"></a>
-## type [DeleteBusinessMessagesParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3636-L3641>)
+## type [DeleteBusinessMessagesParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3825-L3830>)
 
 DeleteBusinessMessagesParams is the parameter set for DeleteBusinessMessages.
 
-Delete messages on behalf of a business account. Requires the can\_delete\_sent\_messages business bot right to delete messages sent by the bot itself, or the can\_delete\_all\_messages business bot right to delete any message. Returns True on success.
+Deletes messages on behalf of a business account. Requires the can\_delete\_sent\_messages business bot right to delete messages sent by the bot itself, or the can\_delete\_all\_messages business bot right to delete any message. Returns True on success.
 
 ```go
 type DeleteBusinessMessagesParams struct {
@@ -5183,7 +5653,7 @@ type DeleteBusinessMessagesParams struct {
 ```
 
 <a name="DeleteChatPhotoParams"></a>
-## type [DeleteChatPhotoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2638-L2641>)
+## type [DeleteChatPhotoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2746-L2749>)
 
 DeleteChatPhotoParams is the parameter set for DeleteChatPhoto.
 
@@ -5197,7 +5667,7 @@ type DeleteChatPhotoParams struct {
 ```
 
 <a name="DeleteChatStickerSetParams"></a>
-## type [DeleteChatStickerSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2875-L2878>)
+## type [DeleteChatStickerSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2996-L2999>)
 
 DeleteChatStickerSetParams is the parameter set for DeleteChatStickerSet.
 
@@ -5211,7 +5681,7 @@ type DeleteChatStickerSetParams struct {
 ```
 
 <a name="DeleteEphemeralMessageParams"></a>
-## type [DeleteEphemeralMessageParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4567-L4574>)
+## type [DeleteEphemeralMessageParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4830-L4837>)
 
 DeleteEphemeralMessageParams is the parameter set for DeleteEphemeralMessage.
 
@@ -5229,11 +5699,11 @@ type DeleteEphemeralMessageParams struct {
 ```
 
 <a name="DeleteForumTopicParams"></a>
-## type [DeleteForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2979-L2984>)
+## type [DeleteForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3100-L3105>)
 
 DeleteForumTopicParams is the parameter set for DeleteForumTopic.
 
-Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can\_delete\_messages administrator rights. Returns True on success.
+Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can\_delete\_messages administrator right. Returns True on success.
 
 ```go
 type DeleteForumTopicParams struct {
@@ -5245,15 +5715,15 @@ type DeleteForumTopicParams struct {
 ```
 
 <a name="DeleteMessageParams"></a>
-## type [DeleteMessageParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4533-L4538>)
+## type [DeleteMessageParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4796-L4801>)
 
 DeleteMessageParams is the parameter set for DeleteMessage.
 
-Use this method to delete a message, including service messages, with the following limitations:\- A message can only be deleted if it was sent less than 48 hours ago.\- Service messages about a supergroup, channel, or forum topic creation can't be deleted.\- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.\- Bots can delete outgoing messages in private chats, groups, and supergroups.\- Bots can delete incoming messages in private chats.\- Bots granted can\_post\_messages permissions can delete outgoing messages in channels.\- If the bot is an administrator of a group, it can delete any message there.\- If the bot has can\_delete\_messages administrator right in a supergroup or a channel, it can delete any message there.\- If the bot has can\_manage\_direct\_messages administrator right in a channel, it can delete any message in the corresponding direct messages chat.Returns True on success.
+Use this method to delete a message, including service messages, with the following limitations:\- A message can only be deleted if it was sent less than 48 hours ago.\- Service messages about a supergroup, channel, or forum topic creation can't be deleted.\- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.\- Bots can delete outgoing messages in private chats, groups, and supergroups.\- Bots can delete incoming messages in private chats.\- Bots granted can\_post\_messages permissions can delete outgoing messages in channels.\- If the bot is an administrator of a group, it can delete any message there.\- If the bot has the can\_delete\_messages administrator right in a supergroup or a channel, it can delete any message there.\- If the bot has the can\_manage\_direct\_messages administrator right in a channel, it can delete any message in the corresponding direct messages chat.Returns True on success.
 
 ```go
 type DeleteMessageParams struct {
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
     ChatID ChatID `json:"chat_id"`
     // Identifier of the message to delete
     MessageID int64 `json:"message_id"`
@@ -5261,7 +5731,7 @@ type DeleteMessageParams struct {
 ```
 
 <a name="DeleteMessageReactionParams"></a>
-## type [DeleteMessageReactionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4586-L4595>)
+## type [DeleteMessageReactionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4849-L4858>)
 
 DeleteMessageReactionParams is the parameter set for DeleteMessageReaction.
 
@@ -5281,7 +5751,7 @@ type DeleteMessageReactionParams struct {
 ```
 
 <a name="DeleteMessagesParams"></a>
-## type [DeleteMessagesParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4550-L4555>)
+## type [DeleteMessagesParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4813-L4818>)
 
 DeleteMessagesParams is the parameter set for DeleteMessages.
 
@@ -5289,7 +5759,7 @@ Use this method to delete multiple messages simultaneously. If some of the speci
 
 ```go
 type DeleteMessagesParams struct {
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
     ChatID ChatID `json:"chat_id"`
     // A JSON-serialized list of 1-100 identifiers of messages to delete. See deleteMessage for limitations on which messages can be deleted.
     MessageIds []int64 `json:"message_ids"`
@@ -5297,7 +5767,7 @@ type DeleteMessagesParams struct {
 ```
 
 <a name="DeleteMyCommandsParams"></a>
-## type [DeleteMyCommandsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3262-L3267>)
+## type [DeleteMyCommandsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3443-L3448>)
 
 DeleteMyCommandsParams is the parameter set for DeleteMyCommands.
 
@@ -5313,7 +5783,7 @@ type DeleteMyCommandsParams struct {
 ```
 
 <a name="DeleteStickerFromSetParams"></a>
-## type [DeleteStickerFromSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4878-L4881>)
+## type [DeleteStickerFromSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5143-L5146>)
 
 DeleteStickerFromSetParams is the parameter set for DeleteStickerFromSet.
 
@@ -5327,7 +5797,7 @@ type DeleteStickerFromSetParams struct {
 ```
 
 <a name="DeleteStickerSetParams"></a>
-## type [DeleteStickerSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5050-L5053>)
+## type [DeleteStickerSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5315-L5318>)
 
 DeleteStickerSetParams is the parameter set for DeleteStickerSet.
 
@@ -5341,7 +5811,7 @@ type DeleteStickerSetParams struct {
 ```
 
 <a name="DeleteStoryParams"></a>
-## type [DeleteStoryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4036-L4041>)
+## type [DeleteStoryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4257-L4262>)
 
 DeleteStoryParams is the parameter set for DeleteStory.
 
@@ -5371,7 +5841,7 @@ type DeleteWebhookParams struct {
 ```
 
 <a name="Dice"></a>
-## type [Dice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1324-L1329>)
+## type [Dice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1455-L1460>)
 
 This object represents an animated emoji that displays a random value.
 
@@ -5407,7 +5877,7 @@ const (
 ```
 
 <a name="DirectMessagePriceChanged"></a>
-## type [DirectMessagePriceChanged](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2358-L2363>)
+## type [DirectMessagePriceChanged](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2491-L2496>)
 
 Describes a service message about a change in the price of direct messages sent to a channel chat.
 
@@ -5421,13 +5891,13 @@ type DirectMessagePriceChanged struct {
 ```
 
 <a name="DirectMessagesTopic"></a>
-## type [DirectMessagesTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2520-L2525>)
+## type [DirectMessagesTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2669-L2674>)
 
 Describes a topic of a direct messages chat.
 
 ```go
 type DirectMessagesTopic struct {
-    // Unique identifier of the topic. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+    // Unique identifier of the topic. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
     TopicID int64 `json:"topic_id"`
     // Optional. Information about the user that created the topic. Currently, it is always present.
     User *User `json:"user,omitempty"`
@@ -5435,7 +5905,7 @@ type DirectMessagesTopic struct {
 ```
 
 <a name="DisabledButton"></a>
-## type [DisabledButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2746-L2747>)
+## type [DisabledButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2895-L2896>)
 
 This object represents a disabled button which does nothing. Currently holds no information.
 
@@ -5445,7 +5915,7 @@ type DisabledButton struct {
 ```
 
 <a name="Document"></a>
-## type [Document](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1004-L1017>)
+## type [Document](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1119-L1132>)
 
 This object represents a general file \(as opposed to photos, voice messages and audio files\).
 
@@ -5461,13 +5931,13 @@ type Document struct {
     FileName string `json:"file_name,omitempty"`
     // Optional. MIME type of the file as defined by the sender
     MimeType string `json:"mime_type,omitempty"`
-    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
     FileSize *int64 `json:"file_size,omitempty"`
 }
 ```
 
 <a name="EditChatInviteLinkParams"></a>
-## type [EditChatInviteLinkParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2443-L2456>)
+## type [EditChatInviteLinkParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2551-L2564>)
 
 EditChatInviteLinkParams is the parameter set for EditChatInviteLink.
 
@@ -5491,11 +5961,11 @@ type EditChatInviteLinkParams struct {
 ```
 
 <a name="EditChatSubscriptionInviteLinkParams"></a>
-## type [EditChatSubscriptionInviteLinkParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2489-L2496>)
+## type [EditChatSubscriptionInviteLinkParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2597-L2604>)
 
 EditChatSubscriptionInviteLinkParams is the parameter set for EditChatSubscriptionInviteLink.
 
-Use this method to edit a subscription invite link created by the bot. The bot must have the can\_invite\_users administrator rights. Returns the edited invite link as a ChatInviteLink object.
+Use this method to edit a subscription invite link created by the bot. The bot must have the can\_invite\_users administrator right. Returns the edited invite link as a ChatInviteLink object.
 
 ```go
 type EditChatSubscriptionInviteLinkParams struct {
@@ -5509,7 +5979,7 @@ type EditChatSubscriptionInviteLinkParams struct {
 ```
 
 <a name="EditEphemeralMessageCaptionParams"></a>
-## type [EditEphemeralMessageCaptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4445-L4462>)
+## type [EditEphemeralMessageCaptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4708-L4725>)
 
 EditEphemeralMessageCaptionParams is the parameter set for EditEphemeralMessageCaption.
 
@@ -5529,7 +5999,7 @@ type EditEphemeralMessageCaptionParams struct {
     ParseMode ParseMode `json:"parse_mode,omitempty"`
     // A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
     CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
-    // Pass True if the caption must be shown above the message media. Supported only for animation, photo and video messages.
+    // Pass True if the caption must be shown above the message media. Supported only for animation, live photo, photo and video messages.
     ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
     // A JSON-serialized object for an inline keyboard
     ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
@@ -5537,7 +6007,7 @@ type EditEphemeralMessageCaptionParams struct {
 ```
 
 <a name="EditEphemeralMessageMediaParams"></a>
-## type [EditEphemeralMessageMediaParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4394-L4405>)
+## type [EditEphemeralMessageMediaParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4657-L4668>)
 
 EditEphemeralMessageMediaParams is the parameter set for EditEphemeralMessageMedia.
 
@@ -5559,7 +6029,7 @@ type EditEphemeralMessageMediaParams struct {
 ```
 
 <a name="EditEphemeralMessageMediaParams.HasFile"></a>
-### func \(\*EditEphemeralMessageMediaParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4408>)
+### func \(\*EditEphemeralMessageMediaParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4671>)
 
 ```go
 func (p *EditEphemeralMessageMediaParams) HasFile() bool
@@ -5568,7 +6038,7 @@ func (p *EditEphemeralMessageMediaParams) HasFile() bool
 HasFile reports whether a multipart upload is required.
 
 <a name="EditEphemeralMessageMediaParams.MultipartFields"></a>
-### func \(\*EditEphemeralMessageMediaParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4413>)
+### func \(\*EditEphemeralMessageMediaParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4676>)
 
 ```go
 func (p *EditEphemeralMessageMediaParams) MultipartFields() map[string]string
@@ -5577,7 +6047,7 @@ func (p *EditEphemeralMessageMediaParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="EditEphemeralMessageMediaParams.MultipartFiles"></a>
-### func \(\*EditEphemeralMessageMediaParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4430>)
+### func \(\*EditEphemeralMessageMediaParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4693>)
 
 ```go
 func (p *EditEphemeralMessageMediaParams) MultipartFiles() []client.MultipartFile
@@ -5586,7 +6056,7 @@ func (p *EditEphemeralMessageMediaParams) MultipartFiles() []client.MultipartFil
 MultipartFiles returns the file parts.
 
 <a name="EditEphemeralMessageReplyMarkupParams"></a>
-## type [EditEphemeralMessageReplyMarkupParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4474-L4483>)
+## type [EditEphemeralMessageReplyMarkupParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4737-L4746>)
 
 EditEphemeralMessageReplyMarkupParams is the parameter set for EditEphemeralMessageReplyMarkup.
 
@@ -5606,7 +6076,7 @@ type EditEphemeralMessageReplyMarkupParams struct {
 ```
 
 <a name="EditEphemeralMessageTextParams"></a>
-## type [EditEphemeralMessageTextParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4363-L4382>)
+## type [EditEphemeralMessageTextParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4626-L4645>)
 
 EditEphemeralMessageTextParams is the parameter set for EditEphemeralMessageText.
 
@@ -5636,11 +6106,11 @@ type EditEphemeralMessageTextParams struct {
 ```
 
 <a name="EditForumTopicParams"></a>
-## type [EditForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2924-L2933>)
+## type [EditForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3045-L3054>)
 
 EditForumTopicParams is the parameter set for EditForumTopic.
 
-Use this method to edit name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights, unless it is the creator of the topic. Returns True on success.
+Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right, unless it is the creator of the topic. Returns True on success.
 
 ```go
 type EditForumTopicParams struct {
@@ -5656,11 +6126,11 @@ type EditForumTopicParams struct {
 ```
 
 <a name="EditGeneralForumTopicParams"></a>
-## type [EditGeneralForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3013-L3018>)
+## type [EditGeneralForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3134-L3139>)
 
 EditGeneralForumTopicParams is the parameter set for EditGeneralForumTopic.
 
-Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights. Returns True on success.
+Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right. Returns True on success.
 
 ```go
 type EditGeneralForumTopicParams struct {
@@ -5672,17 +6142,17 @@ type EditGeneralForumTopicParams struct {
 ```
 
 <a name="EditMessageCaptionParams"></a>
-## type [EditMessageCaptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4145-L4164>)
+## type [EditMessageCaptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4366-L4385>)
 
 EditMessageCaptionParams is the parameter set for EditMessageCaption.
 
-Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
 
 ```go
 type EditMessageCaptionParams struct {
     // Unique identifier of the business connection on behalf of which the message to be edited was sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username.
+    // Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
     ChatID *ChatID `json:"chat_id,omitempty"`
     // Required if inline_message_id is not specified. Identifier of the message to edit.
     MessageID *int64 `json:"message_id,omitempty"`
@@ -5694,7 +6164,7 @@ type EditMessageCaptionParams struct {
     ParseMode ParseMode `json:"parse_mode,omitempty"`
     // A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
     CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
-    // Pass True if the caption must be shown above the message media. Supported only for animation, photo and video messages.
+    // Pass True if the caption must be shown above the message media. Supported only for animation, live photo, paid media, photo, video and widget messages.
     ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
     // A JSON-serialized object for an inline keyboard
     ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
@@ -5702,7 +6172,7 @@ type EditMessageCaptionParams struct {
 ```
 
 <a name="EditMessageChecklistParams"></a>
-## type [EditMessageChecklistParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4296-L4307>)
+## type [EditMessageChecklistParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4517-L4528>)
 
 EditMessageChecklistParams is the parameter set for EditMessageChecklist.
 
@@ -5710,7 +6180,7 @@ Use this method to edit a checklist on behalf of a connected business account. O
 
 ```go
 type EditMessageChecklistParams struct {
-    // Unique identifier of the business connection on behalf of which the message will be sent
+    // Unique identifier of the business connection on behalf of which the message to be edited was sent
     BusinessConnectionID string `json:"business_connection_id"`
     // Unique identifier for the target chat or username of the target bot in the format @username
     ChatID ChatID `json:"chat_id"`
@@ -5724,17 +6194,17 @@ type EditMessageChecklistParams struct {
 ```
 
 <a name="EditMessageLiveLocationParams"></a>
-## type [EditMessageLiveLocationParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4238-L4261>)
+## type [EditMessageLiveLocationParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4459-L4482>)
 
 EditMessageLiveLocationParams is the parameter set for EditMessageLiveLocation.
 
-Use this method to edit live location messages. A location can be edited until its live\_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned.
+Use this method to edit live location messages. A location can be edited until its live\_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned.
 
 ```go
 type EditMessageLiveLocationParams struct {
     // Unique identifier of the business connection on behalf of which the message to be edited was sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username.
+    // Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
     ChatID *ChatID `json:"chat_id,omitempty"`
     // Required if inline_message_id is not specified. Identifier of the message to edit.
     MessageID *int64 `json:"message_id,omitempty"`
@@ -5758,17 +6228,17 @@ type EditMessageLiveLocationParams struct {
 ```
 
 <a name="EditMessageMediaParams"></a>
-## type [EditMessageMediaParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4176-L4189>)
+## type [EditMessageMediaParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4397-L4410>)
 
 EditMessageMediaParams is the parameter set for EditMessageMedia.
 
-Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with a media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file\_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file\_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
 
 ```go
 type EditMessageMediaParams struct {
     // Unique identifier of the business connection on behalf of which the message to be edited was sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username.
+    // Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
     ChatID *ChatID `json:"chat_id,omitempty"`
     // Required if inline_message_id is not specified. Identifier of the message to edit.
     MessageID *int64 `json:"message_id,omitempty"`
@@ -5782,7 +6252,7 @@ type EditMessageMediaParams struct {
 ```
 
 <a name="EditMessageMediaParams.HasFile"></a>
-### func \(\*EditMessageMediaParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4192>)
+### func \(\*EditMessageMediaParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4413>)
 
 ```go
 func (p *EditMessageMediaParams) HasFile() bool
@@ -5791,7 +6261,7 @@ func (p *EditMessageMediaParams) HasFile() bool
 HasFile reports whether a multipart upload is required.
 
 <a name="EditMessageMediaParams.MultipartFields"></a>
-### func \(\*EditMessageMediaParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4197>)
+### func \(\*EditMessageMediaParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4418>)
 
 ```go
 func (p *EditMessageMediaParams) MultipartFields() map[string]string
@@ -5800,7 +6270,7 @@ func (p *EditMessageMediaParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="EditMessageMediaParams.MultipartFiles"></a>
-### func \(\*EditMessageMediaParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4223>)
+### func \(\*EditMessageMediaParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4444>)
 
 ```go
 func (p *EditMessageMediaParams) MultipartFiles() []client.MultipartFile
@@ -5809,17 +6279,17 @@ func (p *EditMessageMediaParams) MultipartFiles() []client.MultipartFile
 MultipartFiles returns the file parts.
 
 <a name="EditMessageReplyMarkupParams"></a>
-## type [EditMessageReplyMarkupParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4319-L4330>)
+## type [EditMessageReplyMarkupParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4582-L4593>)
 
 EditMessageReplyMarkupParams is the parameter set for EditMessageReplyMarkup.
 
-Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
 
 ```go
 type EditMessageReplyMarkupParams struct {
     // Unique identifier of the business connection on behalf of which the message to be edited was sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username.
+    // Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
     ChatID *ChatID `json:"chat_id,omitempty"`
     // Required if inline_message_id is not specified. Identifier of the message to edit.
     MessageID *int64 `json:"message_id,omitempty"`
@@ -5831,17 +6301,17 @@ type EditMessageReplyMarkupParams struct {
 ```
 
 <a name="EditMessageTextParams"></a>
-## type [EditMessageTextParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4112-L4133>)
+## type [EditMessageTextParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4333-L4354>)
 
 EditMessageTextParams is the parameter set for EditMessageText.
 
-Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
 
 ```go
 type EditMessageTextParams struct {
     // Unique identifier of the business connection on behalf of which the message to be edited was sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username.
+    // Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
     ChatID *ChatID `json:"chat_id,omitempty"`
     // Required if inline_message_id is not specified. Identifier of the message to edit.
     MessageID *int64 `json:"message_id,omitempty"`
@@ -5855,15 +6325,55 @@ type EditMessageTextParams struct {
     Entities []MessageEntity `json:"entities,omitempty"`
     // Link preview generation options for the message
     LinkPreviewOptions *LinkPreviewOptions `json:"link_preview_options,omitempty"`
-    // New rich content of the message; required if text isn't specified. Direct upload of new files and explicit upload of files by a URL isn't supported when an inline message is edited.
+    // New rich content of the message; required if text isn't specified. Direct upload of new files and explicit upload of files by a URL aren't supported when an inline message is edited.
     RichMessage *InputRichMessage `json:"rich_message,omitempty"`
     // A JSON-serialized object for an inline keyboard
     ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 }
 ```
 
+<a name="EditMessageWidgetDataParams"></a>
+## type [EditMessageWidgetDataParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4540-L4551>)
+
+EditMessageWidgetDataParams is the parameter set for EditMessageWidgetData.
+
+Use this method to edit data of a widget in a message sent by the bot or via the bot \(for inline bots\). Public data of a shared widget can be changed at most once per second. On success, True is returned.
+
+```go
+type EditMessageWidgetDataParams struct {
+    // Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target supergroup in the format @username.
+    ChatID *ChatID `json:"chat_id,omitempty"`
+    // Required if inline_message_id is not specified. Identifier of the message with the widget.
+    MessageID *int64 `json:"message_id,omitempty"`
+    // Required if chat_id and message_id are not specified. Identifier of the inline message.
+    InlineMessageID string `json:"inline_message_id,omitempty"`
+    // New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data. If omitted, then the public data isn't changed.
+    PublicData string `json:"public_data,omitempty"`
+    // New data of the widget, which is specific to the message, 0-1024 bytes; pass an empty string to remove the data. If omitted, then the data isn't changed.
+    ChatData string `json:"chat_data,omitempty"`
+}
+```
+
+<a name="EditSharedWidgetDataParams"></a>
+## type [EditSharedWidgetDataParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4563-L4570>)
+
+EditSharedWidgetDataParams is the parameter set for EditSharedWidgetData.
+
+Use this method to edit public data of a shared widget created by the bot. A shared widget can be edited at most once per second. On success, True is returned.
+
+```go
+type EditSharedWidgetDataParams struct {
+    // Unique identifier of the shared widget
+    WidgetID string `json:"widget_id"`
+    // New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data
+    PublicData string `json:"public_data"`
+    // The maximum amount of time in seconds that the public data of the widget may be cached client-side; 5-3600. If omitted, then the current value is kept, which is 30 by default.
+    CacheTime *int64 `json:"cache_time,omitempty"`
+}
+```
+
 <a name="EditStoryParams"></a>
-## type [EditStoryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4009-L4024>)
+## type [EditStoryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4230-L4245>)
 
 EditStoryParams is the parameter set for EditStory.
 
@@ -5889,7 +6399,7 @@ type EditStoryParams struct {
 ```
 
 <a name="EditUserStarSubscriptionParams"></a>
-## type [EditUserStarSubscriptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5373-L5380>)
+## type [EditUserStarSubscriptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5638-L5645>)
 
 EditUserStarSubscriptionParams is the parameter set for EditUserStarSubscription.
 
@@ -5906,8 +6416,97 @@ type EditUserStarSubscriptionParams struct {
 }
 ```
 
+<a name="EmojiType"></a>
+## type [EmojiType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3783>)
+
+EmojiType is a union type. The following concrete variants implement it:
+
+- EmojiTypeEmoji
+- EmojiTypeCustomEmoji
+
+This object describes an emoji. Currently, it can be one of
+
+```go
+type EmojiType interface {
+    // contains filtered or unexported methods
+}
+```
+
+<a name="UnmarshalEmojiType"></a>
+### func [UnmarshalEmojiType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3793>)
+
+```go
+func UnmarshalEmojiType(data []byte) (EmojiType, error)
+```
+
+UnmarshalEmojiType decodes a EmojiType from JSON by inspecting the "type" field and dispatching to the correct concrete type.
+
+<a name="EmojiTypeCustomEmoji"></a>
+## type [EmojiTypeCustomEmoji](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3840-L3845>)
+
+A custom emoji.
+
+```go
+type EmojiTypeCustomEmoji struct {
+    // Type of the emoji, always “custom_emoji”
+    Type EmojiTypeKind `json:"type"`
+    // Identifier of the custom emoji. Use getCustomEmojiStickers to get full information about the sticker.
+    CustomEmojiID string `json:"custom_emoji_id"`
+}
+```
+
+<a name="EmojiTypeCustomEmoji.MarshalJSON"></a>
+### func \(\*EmojiTypeCustomEmoji\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3852>)
+
+```go
+func (v *EmojiTypeCustomEmoji) MarshalJSON() ([]byte, error)
+```
+
+MarshalJSON encodes EmojiTypeCustomEmoji with the discriminator field "type" forced to "custom\_emoji". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
+
+<a name="EmojiTypeEmoji"></a>
+## type [EmojiTypeEmoji](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3816-L3821>)
+
+A regular emoji.
+
+```go
+type EmojiTypeEmoji struct {
+    // Type of the emoji, always “emoji”
+    Type EmojiTypeKind `json:"type"`
+    // The emoji
+    Emoji string `json:"emoji"`
+}
+```
+
+<a name="EmojiTypeEmoji.MarshalJSON"></a>
+### func \(\*EmojiTypeEmoji\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3828>)
+
+```go
+func (v *EmojiTypeEmoji) MarshalJSON() ([]byte, error)
+```
+
+MarshalJSON encodes EmojiTypeEmoji with the discriminator field "type" forced to "emoji". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
+
+<a name="EmojiTypeKind"></a>
+## type [EmojiTypeKind](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L87>)
+
+
+
+```go
+type EmojiTypeKind string
+```
+
+<a name="EmojiTypeKindEmoji"></a>
+
+```go
+const (
+    EmojiTypeKindEmoji       EmojiTypeKind = "emoji"
+    EmojiTypeKindCustomEmoji EmojiTypeKind = "custom_emoji"
+)
+```
+
 <a name="EncryptedCredentials"></a>
-## type [EncryptedCredentials](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11580-L11587>)
+## type [EncryptedCredentials](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12337-L12344>)
 
 Describes data required for decrypting and authenticating EncryptedPassportElement. See the Telegram Passport Documentation for a complete description of the data decryption and authentication processes.
 
@@ -5923,7 +6522,7 @@ type EncryptedCredentials struct {
 ```
 
 <a name="EncryptedPassportElement"></a>
-## type [EncryptedPassportElement](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11556-L11577>)
+## type [EncryptedPassportElement](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12313-L12334>)
 
 Describes documents or other Telegram Passport elements shared with the bot by the user.
 
@@ -5953,7 +6552,7 @@ type EncryptedPassportElement struct {
 ```
 
 <a name="EncryptedPassportElementType"></a>
-## type [EncryptedPassportElementType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L72>)
+## type [EncryptedPassportElementType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L94>)
 
 
 
@@ -5982,15 +6581,15 @@ const (
 ```
 
 <a name="EphemeralMessageParameters"></a>
-## type [EphemeralMessageParameters](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L776-L783>)
+## type [EphemeralMessageParameters](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L891-L898>)
 
-
+Describes the parameters of an ephemeral message to be sent.
 
 ```go
 type EphemeralMessageParameters struct {
-    // Identifier of the user who will receive the message. It is not guaranteed that the user will receive the message, especially if they are offline. See here for more details.
-    ReceiverUserID int64 `json:"receiver_user_id"`
-    // Optional. Identifier of the callback query which triggered the message, if any
+    // Optional. Identifier of the user who will receive the message; required unless the message is sent as an ephemeral reply to a callback query. If omitted, then the parameter chat_id of the method is ignored. If specified together with callback_query_id, then it must be the identifier of the user who pressed the button. Must be omitted for messages sent in chats where the bot isn't a member, unless the message is a reply to an ephemeral message. It is not guaranteed that the user will receive the message, especially if they are offline. See here for more details.
+    ReceiverUserID *int64 `json:"receiver_user_id,omitempty"`
+    // Optional. Identifier of the callback query which triggered the message, if any. If specified and receiver_user_id is omitted, then the message is sent as an ephemeral reply to the callback query and will be shown only to the user who pressed the button. Ephemeral replies can't be sent to callback queries from messages in channel direct messages chats. The bot must still answer the callback query using answerCallbackQuery.
     CallbackQueryID string `json:"callback_query_id,omitempty"`
     // Optional. Pass True if the ephemeral message must be shown in place of the original message. Must be False for callback queries from ephemeral messages, which must be edited using regular editEphemeralMessage… methods.
     ReplaceCallbackQueryMessage *bool `json:"replace_callback_query_message,omitempty"`
@@ -5998,7 +6597,7 @@ type EphemeralMessageParameters struct {
 ```
 
 <a name="ExportChatInviteLinkParams"></a>
-## type [ExportChatInviteLinkParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2404-L2407>)
+## type [ExportChatInviteLinkParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2512-L2515>)
 
 ExportChatInviteLinkParams is the parameter set for ExportChatInviteLink.
 
@@ -6012,7 +6611,7 @@ type ExportChatInviteLinkParams struct {
 ```
 
 <a name="ExternalReplyInfo"></a>
-## type [ExternalReplyInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L673-L726>)
+## type [ExternalReplyInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L751-L806>)
 
 This object contains information about a message that is being replied to, which may come from another chat or forum topic.
 
@@ -6048,6 +6647,8 @@ type ExternalReplyInfo struct {
     VideoNote *VideoNote `json:"video_note,omitempty"`
     // Optional. Message is a voice message, information about the file
     Voice *Voice `json:"voice,omitempty"`
+    // Optional. Message is an HTML widget, information about the widget
+    Widget *Widget `json:"widget,omitempty"`
     // Optional. True, if the message media is covered by a spoiler animation
     HasMediaSpoiler *bool `json:"has_media_spoiler,omitempty"`
     // Optional. Message is a checklist
@@ -6074,7 +6675,7 @@ type ExternalReplyInfo struct {
 ```
 
 <a name="ExternalReplyInfo.UnmarshalJSON"></a>
-### func \(\*ExternalReplyInfo\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L730>)
+### func \(\*ExternalReplyInfo\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L810>)
 
 ```go
 func (m *ExternalReplyInfo) UnmarshalJSON(data []byte) error
@@ -6083,7 +6684,7 @@ func (m *ExternalReplyInfo) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes ExternalReplyInfo by dispatching union\-typed fields \(Origin\) through their concrete UnmarshalXxx helpers.
 
 <a name="File"></a>
-## type [File](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2545-L2554>)
+## type [File](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2694-L2703>)
 
 This object represents a file ready to be downloaded. The file can be downloaded via the link https://api.telegram.org/file/bot\<token\>/\<file\_path\>. It is guaranteed that the link will be valid for at least 1 hour. When the link expires, a new one can be requested by calling getFile. The maximum file size to download is 20 MB
 
@@ -6093,7 +6694,7 @@ type File struct {
     FileID string `json:"file_id"`
     // Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
     FileUniqueID string `json:"file_unique_id"`
-    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
     FileSize *int64 `json:"file_size,omitempty"`
     // Optional. File path. Use https://api.telegram.org/file/bot<token>/<file_path> to get the file.
     FilePath string `json:"file_path,omitempty"`
@@ -6114,7 +6715,7 @@ The returned io.ReadCloser must be closed by the caller. The size of the file is
 For files larger than 20 MB, Telegram requires a self\-hosted Bot API server \(default api.telegram.org has a 20 MB limit on getFile\).
 
 <a name="GetFile"></a>
-### func [GetFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2189>)
+### func [GetFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2297>)
 
 ```go
 func GetFile(ctx context.Context, b *client.Bot, p *GetFileParams) (*File, error)
@@ -6125,7 +6726,7 @@ GetFile calls the getFile Telegram Bot API method.
 Use this method to get basic information about a file and prepare it for downloading. For the moment, bots can download files of up to 20MB in size. On success, a File object is returned. The file can then be downloaded via the link https://api.telegram.org/file/bot\<token\>/\<file\_path\>, where \<file\_path\> is taken from the response. It is guaranteed that the link will be valid for at least 1 hour. When the link expires, a new one can be requested by calling getFile again. Note: This function may not preserve the original file name and MIME type. You should save the file's MIME type and name \(if available\) when the File object is received.
 
 <a name="UploadStickerFile"></a>
-### func [UploadStickerFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4810>)
+### func [UploadStickerFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5075>)
 
 ```go
 func UploadStickerFile(ctx context.Context, b *client.Bot, p *UploadStickerFileParams) (*File, error)
@@ -6136,9 +6737,9 @@ UploadStickerFile calls the uploadStickerFile Telegram Bot API method.
 Use this method to upload a file with a sticker for later use in the createNewStickerSet, addStickerToSet, or replaceStickerInSet methods \(the file can be used multiple times\). Returns the uploaded File on success.
 
 <a name="ForceReply"></a>
-## type [ForceReply](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2795-L2802>)
+## type [ForceReply](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3162-L3169>)
 
-Upon receiving a message with this object, Telegram clients will display a reply interface to the user \(act as if the user has selected the bot's message and tapped 'Reply'\). This can be extremely useful if you want to create user\-friendly step\-by\-step interfaces without having to sacrifice privacy mode. Not supported in channels and for messages sent on behalf of a user account. Example: A poll bot for groups runs in privacy mode \(only receives commands, replies to its messages and mentions\). There could be two ways to create a new poll: The last option is definitely more attractive. And if you use ForceReply in your bot's questions, it will receive the user's answers even if it only receives replies, commands and mentions \- without any extra work for the user.
+Upon receiving a message with this object, Telegram clients will display a reply interface to the user \(act as if the user has selected the bot's message and tapped 'Reply'\). This can be extremely useful if you want to create user\-friendly step\-by\-step interfaces without having to sacrifice privacy mode. Not supported in channels and for messages sent on behalf of a business account. Example: A poll bot for groups runs in privacy mode \(only receives commands, replies to its messages and mentions\). There could be two ways to create a new poll: The last option is definitely more attractive. And if you use ForceReply in your bot's questions, it will receive the user's answers even if it only receives replies, commands and mentions \- without any extra work for the user.
 
 ```go
 type ForceReply struct {
@@ -6152,7 +6753,7 @@ type ForceReply struct {
 ```
 
 <a name="ForumTopic"></a>
-## type [ForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3855-L3866>)
+## type [ForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4490-L4501>)
 
 This object represents a forum topic.
 
@@ -6172,7 +6773,7 @@ type ForumTopic struct {
 ```
 
 <a name="CreateForumTopic"></a>
-### func [CreateForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2917>)
+### func [CreateForumTopic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3038>)
 
 ```go
 func CreateForumTopic(ctx context.Context, b *client.Bot, p *CreateForumTopicParams) (*ForumTopic, error)
@@ -6180,10 +6781,10 @@ func CreateForumTopic(ctx context.Context, b *client.Bot, p *CreateForumTopicPar
 
 CreateForumTopic calls the createForumTopic Telegram Bot API method.
 
-Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right. Returns information about the created topic as a ForumTopic object.
+Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right. In the case of a private chat, a link to the topic can be created in the format https://t.me/\<bot\_username\>/\<message\_thread\_id\>; the link opens the topic only for the user. Returns information about the created topic as a ForumTopic object.
 
 <a name="ForumTopicClosed"></a>
-## type [ForumTopicClosed](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2260-L2261>)
+## type [ForumTopicClosed](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2391-L2392>)
 
 This object represents a service message about a forum topic closed in the chat. Currently holds no information.
 
@@ -6193,7 +6794,7 @@ type ForumTopicClosed struct {
 ```
 
 <a name="ForumTopicCreated"></a>
-## type [ForumTopicCreated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2248-L2257>)
+## type [ForumTopicCreated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2379-L2388>)
 
 This object represents a service message about a new forum topic created in the chat.
 
@@ -6211,7 +6812,7 @@ type ForumTopicCreated struct {
 ```
 
 <a name="ForumTopicEdited"></a>
-## type [ForumTopicEdited](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2264-L2269>)
+## type [ForumTopicEdited](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2395-L2400>)
 
 This object represents a service message about an edited forum topic.
 
@@ -6225,7 +6826,7 @@ type ForumTopicEdited struct {
 ```
 
 <a name="ForumTopicReopened"></a>
-## type [ForumTopicReopened](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2272-L2273>)
+## type [ForumTopicReopened](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2403-L2404>)
 
 This object represents a service message about a forum topic reopened in the chat. Currently holds no information.
 
@@ -6243,13 +6844,13 @@ Use this method to forward messages of any kind. Service messages and messages w
 
 ```go
 type ForwardMessageParams struct {
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
     ChatID ChatID `json:"chat_id"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be forwarded; required if the message is forwarded to a direct messages chat
     DirectMessagesTopicID *int64 `json:"direct_messages_topic_id,omitempty"`
-    // Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup or channel in the format @username)
+    // Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format @username)
     FromChatID ChatID `json:"from_chat_id"`
     // New start timestamp for the forwarded video in the message
     VideoStartTimestamp *int64 `json:"video_start_timestamp,omitempty"`
@@ -6275,13 +6876,13 @@ Use this method to forward multiple messages of any kind. If some of the specifi
 
 ```go
 type ForwardMessagesParams struct {
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
     ChatID ChatID `json:"chat_id"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the messages will be forwarded; required if the messages are forwarded to a direct messages chat
     DirectMessagesTopicID *int64 `json:"direct_messages_topic_id,omitempty"`
-    // Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup or channel in the format @username)
+    // Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format @username)
     FromChatID ChatID `json:"from_chat_id"`
     // A JSON-serialized list of 1-100 identifiers of messages in the chat from_chat_id to forward. The identifiers must be specified in a strictly increasing order.
     MessageIds []int64 `json:"message_ids"`
@@ -6293,9 +6894,9 @@ type ForwardMessagesParams struct {
 ```
 
 <a name="Game"></a>
-## type [Game](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11924-L11937>)
+## type [Game](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12681-L12694>)
 
-This object represents a game. Use BotFather to create and edit games, their short names will act as unique identifiers.
+This object represents a game. Use BotFather to create and edit games; their short names will act as unique identifiers.
 
 ```go
 type Game struct {
@@ -6315,7 +6916,7 @@ type Game struct {
 ```
 
 <a name="GameHighScore"></a>
-## type [GameHighScore](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11945-L11952>)
+## type [GameHighScore](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12702-L12709>)
 
 This object represents one row of the high scores table for a game. And that's about all we've got for now.If you've got any questions, please check out our Bot FAQ »
 
@@ -6331,7 +6932,7 @@ type GameHighScore struct {
 ```
 
 <a name="GetGameHighScores"></a>
-### func [GetGameHighScores](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5487>)
+### func [GetGameHighScores](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5752>)
 
 ```go
 func GetGameHighScores(ctx context.Context, b *client.Bot, p *GetGameHighScoresParams) ([]GameHighScore, error)
@@ -6342,9 +6943,9 @@ GetGameHighScores calls the getGameHighScores Telegram Bot API method.
 Use this method to get data for high score tables. Will return the score of the specified user and several of their neighbors in a game. Returns an Array of GameHighScore objects. This method will currently return scores for the target user, plus two of their closest neighbors on each side. Will also return the top three users if the user and their neighbors are not among them. Please note that this behavior is subject to change.
 
 <a name="GeneralForumTopicHidden"></a>
-## type [GeneralForumTopicHidden](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2276-L2277>)
+## type [GeneralForumTopicHidden](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2407-L2408>)
 
-This object represents a service message about General forum topic hidden in the chat. Currently holds no information.
+This object represents a service message about the General forum topic hidden in the chat. Currently holds no information.
 
 ```go
 type GeneralForumTopicHidden struct {
@@ -6352,9 +6953,9 @@ type GeneralForumTopicHidden struct {
 ```
 
 <a name="GeneralForumTopicUnhidden"></a>
-## type [GeneralForumTopicUnhidden](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2280-L2281>)
+## type [GeneralForumTopicUnhidden](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2411-L2412>)
 
-This object represents a service message about General forum topic unhidden in the chat. Currently holds no information.
+This object represents a service message about the General forum topic unhidden in the chat. Currently holds no information.
 
 ```go
 type GeneralForumTopicUnhidden struct {
@@ -6362,7 +6963,7 @@ type GeneralForumTopicUnhidden struct {
 ```
 
 <a name="GetAvailableGiftsParams"></a>
-## type [GetAvailableGiftsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3488-L3489>)
+## type [GetAvailableGiftsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3669-L3670>)
 
 GetAvailableGiftsParams is the parameter set for GetAvailableGifts.
 
@@ -6374,7 +6975,7 @@ type GetAvailableGiftsParams struct {
 ```
 
 <a name="GetBusinessAccountGiftsParams"></a>
-## type [GetBusinessAccountGiftsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3793-L3816>)
+## type [GetBusinessAccountGiftsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3982-L4005>)
 
 GetBusinessAccountGiftsParams is the parameter set for GetBusinessAccountGifts.
 
@@ -6400,7 +7001,7 @@ type GetBusinessAccountGiftsParams struct {
     ExcludeFromBlockchain *bool `json:"exclude_from_blockchain,omitempty"`
     // Pass True to sort results by gift price instead of send date. Sorting is applied before pagination.
     SortByPrice *bool `json:"sort_by_price,omitempty"`
-    // Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+    // Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
     Offset string `json:"offset,omitempty"`
     // The maximum number of gifts to be returned; 1-100. Defaults to 100.
     Limit *int64 `json:"limit,omitempty"`
@@ -6408,7 +7009,7 @@ type GetBusinessAccountGiftsParams struct {
 ```
 
 <a name="GetBusinessAccountStarBalanceParams"></a>
-## type [GetBusinessAccountStarBalanceParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3761-L3764>)
+## type [GetBusinessAccountStarBalanceParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3950-L3953>)
 
 GetBusinessAccountStarBalanceParams is the parameter set for GetBusinessAccountStarBalance.
 
@@ -6422,7 +7023,7 @@ type GetBusinessAccountStarBalanceParams struct {
 ```
 
 <a name="GetBusinessConnectionParams"></a>
-## type [GetBusinessConnectionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3164-L3167>)
+## type [GetBusinessConnectionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3302-L3305>)
 
 GetBusinessConnectionParams is the parameter set for GetBusinessConnection.
 
@@ -6436,7 +7037,7 @@ type GetBusinessConnectionParams struct {
 ```
 
 <a name="GetChatAdministratorsParams"></a>
-## type [GetChatAdministratorsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2772-L2777>)
+## type [GetChatAdministratorsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2880-L2885>)
 
 GetChatAdministratorsParams is the parameter set for GetChatAdministrators.
 
@@ -6452,7 +7053,7 @@ type GetChatAdministratorsParams struct {
 ```
 
 <a name="GetChatGiftsParams"></a>
-## type [GetChatGiftsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3859-L3882>)
+## type [GetChatGiftsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4048-L4071>)
 
 GetChatGiftsParams is the parameter set for GetChatGifts.
 
@@ -6486,7 +7087,7 @@ type GetChatGiftsParams struct {
 ```
 
 <a name="GetChatMemberCountParams"></a>
-## type [GetChatMemberCountParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2805-L2808>)
+## type [GetChatMemberCountParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2913-L2916>)
 
 GetChatMemberCountParams is the parameter set for GetChatMemberCount.
 
@@ -6500,7 +7101,7 @@ type GetChatMemberCountParams struct {
 ```
 
 <a name="GetChatMemberParams"></a>
-## type [GetChatMemberParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2820-L2825>)
+## type [GetChatMemberParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2928-L2933>)
 
 GetChatMemberParams is the parameter set for GetChatMember.
 
@@ -6516,7 +7117,7 @@ type GetChatMemberParams struct {
 ```
 
 <a name="GetChatMenuButtonParams"></a>
-## type [GetChatMenuButtonParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3437-L3440>)
+## type [GetChatMenuButtonParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3618-L3621>)
 
 GetChatMenuButtonParams is the parameter set for GetChatMenuButton.
 
@@ -6530,7 +7131,7 @@ type GetChatMenuButtonParams struct {
 ```
 
 <a name="GetChatParams"></a>
-## type [GetChatParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2757-L2760>)
+## type [GetChatParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2865-L2868>)
 
 GetChatParams is the parameter set for GetChat.
 
@@ -6543,8 +7144,20 @@ type GetChatParams struct {
 }
 ```
 
+<a name="GetChatShareThemeBackdropsParams"></a>
+## type [GetChatShareThemeBackdropsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2949-L2950>)
+
+GetChatShareThemeBackdropsParams is the parameter set for GetChatShareThemeBackdrops.
+
+Use this method to get the list of backdrops, which can be used as the background of a theme of the screen for sharing a link to a user or a chat. Requires no parameters. Returns a ChatShareThemeBackdrops object.
+
+```go
+type GetChatShareThemeBackdropsParams struct {
+}
+```
+
 <a name="GetCustomEmojiStickersParams"></a>
-## type [GetCustomEmojiStickersParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4754-L4757>)
+## type [GetCustomEmojiStickersParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5019-L5022>)
 
 GetCustomEmojiStickersParams is the parameter set for GetCustomEmojiStickers.
 
@@ -6558,7 +7171,7 @@ type GetCustomEmojiStickersParams struct {
 ```
 
 <a name="GetFileParams"></a>
-## type [GetFileParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2180-L2183>)
+## type [GetFileParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2288-L2291>)
 
 GetFileParams is the parameter set for GetFile.
 
@@ -6572,7 +7185,7 @@ type GetFileParams struct {
 ```
 
 <a name="GetForumTopicIconStickersParams"></a>
-## type [GetForumTopicIconStickersParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2890-L2891>)
+## type [GetForumTopicIconStickersParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3011-L3012>)
 
 GetForumTopicIconStickersParams is the parameter set for GetForumTopicIconStickers.
 
@@ -6584,7 +7197,7 @@ type GetForumTopicIconStickersParams struct {
 ```
 
 <a name="GetGameHighScoresParams"></a>
-## type [GetGameHighScoresParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5472-L5481>)
+## type [GetGameHighScoresParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5737-L5746>)
 
 GetGameHighScoresParams is the parameter set for GetGameHighScores.
 
@@ -6604,7 +7217,7 @@ type GetGameHighScoresParams struct {
 ```
 
 <a name="GetManagedBotAccessSettingsParams"></a>
-## type [GetManagedBotAccessSettingsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3209-L3212>)
+## type [GetManagedBotAccessSettingsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3347-L3350>)
 
 GetManagedBotAccessSettingsParams is the parameter set for GetManagedBotAccessSettings.
 
@@ -6618,7 +7231,7 @@ type GetManagedBotAccessSettingsParams struct {
 ```
 
 <a name="GetManagedBotTokenParams"></a>
-## type [GetManagedBotTokenParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3179-L3182>)
+## type [GetManagedBotTokenParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3317-L3320>)
 
 GetManagedBotTokenParams is the parameter set for GetManagedBotToken.
 
@@ -6636,7 +7249,7 @@ type GetManagedBotTokenParams struct {
 
 GetMeParams is the parameter set for GetMe.
 
-A simple method for testing your bot's authentication token. Requires no parameters. Returns basic information about the bot in form of a User object.
+A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a BotFullInfo object.
 
 ```go
 type GetMeParams struct {
@@ -6644,7 +7257,7 @@ type GetMeParams struct {
 ```
 
 <a name="GetMyCommandsParams"></a>
-## type [GetMyCommandsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3279-L3284>)
+## type [GetMyCommandsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3460-L3465>)
 
 GetMyCommandsParams is the parameter set for GetMyCommands.
 
@@ -6660,7 +7273,7 @@ type GetMyCommandsParams struct {
 ```
 
 <a name="GetMyDefaultAdministratorRightsParams"></a>
-## type [GetMyDefaultAdministratorRightsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3473-L3476>)
+## type [GetMyDefaultAdministratorRightsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3654-L3657>)
 
 GetMyDefaultAdministratorRightsParams is the parameter set for GetMyDefaultAdministratorRights.
 
@@ -6668,13 +7281,13 @@ Use this method to get the current default administrator rights of the bot. Retu
 
 ```go
 type GetMyDefaultAdministratorRightsParams struct {
-    // Pass True to get default administrator rights of the bot in channels. Otherwise, default administrator rights of the bot for groups and supergroups will be returned.
+    // Pass True to get the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be returned.
     ForChannels *bool `json:"for_channels,omitempty"`
 }
 ```
 
 <a name="GetMyDescriptionParams"></a>
-## type [GetMyDescriptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3345-L3348>)
+## type [GetMyDescriptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3526-L3529>)
 
 GetMyDescriptionParams is the parameter set for GetMyDescription.
 
@@ -6688,7 +7301,7 @@ type GetMyDescriptionParams struct {
 ```
 
 <a name="GetMyNameParams"></a>
-## type [GetMyNameParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3313-L3316>)
+## type [GetMyNameParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3494-L3497>)
 
 GetMyNameParams is the parameter set for GetMyName.
 
@@ -6702,7 +7315,7 @@ type GetMyNameParams struct {
 ```
 
 <a name="GetMyShortDescriptionParams"></a>
-## type [GetMyShortDescriptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3377-L3380>)
+## type [GetMyShortDescriptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3558-L3561>)
 
 GetMyShortDescriptionParams is the parameter set for GetMyShortDescription.
 
@@ -6716,7 +7329,7 @@ type GetMyShortDescriptionParams struct {
 ```
 
 <a name="GetMyStarBalanceParams"></a>
-## type [GetMyStarBalanceParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5326-L5327>)
+## type [GetMyStarBalanceParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5591-L5592>)
 
 GetMyStarBalanceParams is the parameter set for GetMyStarBalance.
 
@@ -6728,7 +7341,7 @@ type GetMyStarBalanceParams struct {
 ```
 
 <a name="GetStarTransactionsParams"></a>
-## type [GetStarTransactionsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5339-L5344>)
+## type [GetStarTransactionsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5604-L5609>)
 
 GetStarTransactionsParams is the parameter set for GetStarTransactions.
 
@@ -6744,7 +7357,7 @@ type GetStarTransactionsParams struct {
 ```
 
 <a name="GetStickerSetParams"></a>
-## type [GetStickerSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4739-L4742>)
+## type [GetStickerSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5004-L5007>)
 
 GetStickerSetParams is the parameter set for GetStickerSet.
 
@@ -6753,6 +7366,20 @@ Use this method to get a sticker set. On success, a StickerSet object is returne
 ```go
 type GetStickerSetParams struct {
     // Name of the sticker set
+    Name string `json:"name"`
+}
+```
+
+<a name="GetUniqueGiftParams"></a>
+## type [GetUniqueGiftParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4083-L4086>)
+
+GetUniqueGiftParams is the parameter set for GetUniqueGift.
+
+Use this method to get information about a unique gift by its name. Returns a UniqueGift object on success.
+
+```go
+type GetUniqueGiftParams struct {
+    // Unique name of the gift
     Name string `json:"name"`
 }
 ```
@@ -6770,7 +7397,7 @@ type GetUpdatesParams struct {
     Offset *int64 `json:"offset,omitempty"`
     // Limits the number of updates to be retrieved. Values between 1-100 are accepted. Defaults to 100.
     Limit *int64 `json:"limit,omitempty"`
-    // Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive, short polling should be used for testing purposes only.
+    // Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive; short polling should be used for testing purposes only.
     Timeout *int64 `json:"timeout,omitempty"`
     // A JSON-serialized list of the update types you want your bot to receive. For example, specify ["message", "edited_channel_post", "callback_query"] to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all update types except chat_member, message_reaction, and message_reaction_count (default). If not specified, the previous setting will be used.Please note that this parameter doesn't affect updates created before the call to getUpdates, so unwanted updates may be received for a short period of time.
     AllowedUpdates []UpdateType `json:"allowed_updates,omitempty"`
@@ -6778,7 +7405,7 @@ type GetUpdatesParams struct {
 ```
 
 <a name="GetUserChatBoostsParams"></a>
-## type [GetUserChatBoostsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3147-L3152>)
+## type [GetUserChatBoostsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3285-L3290>)
 
 GetUserChatBoostsParams is the parameter set for GetUserChatBoosts.
 
@@ -6794,7 +7421,7 @@ type GetUserChatBoostsParams struct {
 ```
 
 <a name="GetUserGiftsParams"></a>
-## type [GetUserGiftsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3828-L3847>)
+## type [GetUserGiftsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4017-L4036>)
 
 GetUserGiftsParams is the parameter set for GetUserGifts.
 
@@ -6824,7 +7451,7 @@ type GetUserGiftsParams struct {
 ```
 
 <a name="GetUserPersonalChatMessagesParams"></a>
-## type [GetUserPersonalChatMessagesParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2841-L2846>)
+## type [GetUserPersonalChatMessagesParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2962-L2967>)
 
 GetUserPersonalChatMessagesParams is the parameter set for GetUserPersonalChatMessages.
 
@@ -6840,7 +7467,7 @@ type GetUserPersonalChatMessagesParams struct {
 ```
 
 <a name="GetUserProfileAudiosParams"></a>
-## type [GetUserProfileAudiosParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2141-L2148>)
+## type [GetUserProfileAudiosParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2249-L2256>)
 
 GetUserProfileAudiosParams is the parameter set for GetUserProfileAudios.
 
@@ -6858,7 +7485,7 @@ type GetUserProfileAudiosParams struct {
 ```
 
 <a name="GetUserProfilePhotosParams"></a>
-## type [GetUserProfilePhotosParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2122-L2129>)
+## type [GetUserProfilePhotosParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2230-L2237>)
 
 GetUserProfilePhotosParams is the parameter set for GetUserProfilePhotos.
 
@@ -6880,7 +7507,7 @@ type GetUserProfilePhotosParams struct {
 
 GetWebhookInfoParams is the parameter set for GetWebhookInfo.
 
-Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, will return an object with the url field empty.
+Use this method to get the current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, it will return an object with the url field empty.
 
 ```go
 type GetWebhookInfoParams struct {
@@ -6888,7 +7515,7 @@ type GetWebhookInfoParams struct {
 ```
 
 <a name="Gift"></a>
-## type [Gift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3879-L3906>)
+## type [Gift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4514-L4541>)
 
 This object represents a gift that can be sent by the bot.
 
@@ -6924,7 +7551,7 @@ type Gift struct {
 ```
 
 <a name="GiftBackground"></a>
-## type [GiftBackground](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3869-L3876>)
+## type [GiftBackground](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4504-L4511>)
 
 This object describes the background of a gift.
 
@@ -6940,7 +7567,7 @@ type GiftBackground struct {
 ```
 
 <a name="GiftInfo"></a>
-## type [GiftInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4003-L4024>)
+## type [GiftInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4638-L4659>)
 
 Describes a service message about a regular gift that was sent or received.
 
@@ -6970,7 +7597,7 @@ type GiftInfo struct {
 ```
 
 <a name="GiftPremiumSubscriptionParams"></a>
-## type [GiftPremiumSubscriptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3528-L3541>)
+## type [GiftPremiumSubscriptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3709-L3722>)
 
 GiftPremiumSubscriptionParams is the parameter set for GiftPremiumSubscription.
 
@@ -6994,9 +7621,9 @@ type GiftPremiumSubscriptionParams struct {
 ```
 
 <a name="Gifts"></a>
-## type [Gifts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3909-L3912>)
+## type [Gifts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4544-L4547>)
 
-This object represent a list of gifts.
+This object represents a list of gifts.
 
 ```go
 type Gifts struct {
@@ -7006,7 +7633,7 @@ type Gifts struct {
 ```
 
 <a name="GetAvailableGifts"></a>
-### func [GetAvailableGifts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3494>)
+### func [GetAvailableGifts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3675>)
 
 ```go
 func GetAvailableGifts(ctx context.Context, b *client.Bot, p *GetAvailableGiftsParams) (*Gifts, error)
@@ -7017,7 +7644,7 @@ GetAvailableGifts calls the getAvailableGifts Telegram Bot API method.
 Returns the list of gifts that can be sent by the bot to users and channel chats. Requires no parameters. Returns a Gifts object.
 
 <a name="Giveaway"></a>
-## type [Giveaway](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2418-L2437>)
+## type [Giveaway](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2567-L2586>)
 
 This object represents a message about a scheduled giveaway.
 
@@ -7027,13 +7654,13 @@ type Giveaway struct {
     Chats []Chat `json:"chats"`
     // Point in time (Unix timestamp) when winners of the giveaway will be selected
     WinnersSelectionDate int64 `json:"winners_selection_date"`
-    // The number of users which are supposed to be selected as winners of the giveaway
+    // The number of users who are supposed to be selected as winners of the giveaway
     WinnerCount int64 `json:"winner_count"`
     // Optional. True, if only users who join the chats after the giveaway started should be eligible to win
     OnlyNewMembers *bool `json:"only_new_members,omitempty"`
     // Optional. True, if the list of giveaway winners will be visible to everyone
     HasPublicWinners *bool `json:"has_public_winners,omitempty"`
-    // Optional. Description of additional giveaway prize
+    // Optional. Description of an additional giveaway prize
     PrizeDescription string `json:"prize_description,omitempty"`
     // Optional. A list of two-letter ISO 3166-1 alpha-2 country codes indicating the countries from which eligible users for the giveaway must come. If empty, then all users can participate in the giveaway. Users with a phone number that was bought on Fragment can always participate in giveaways.
     CountryCodes []string `json:"country_codes,omitempty"`
@@ -7045,7 +7672,7 @@ type Giveaway struct {
 ```
 
 <a name="GiveawayCompleted"></a>
-## type [GiveawayCompleted](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2468-L2477>)
+## type [GiveawayCompleted](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2617-L2626>)
 
 This object represents a service message about the completion of a giveaway without public winners.
 
@@ -7063,7 +7690,7 @@ type GiveawayCompleted struct {
 ```
 
 <a name="GiveawayCreated"></a>
-## type [GiveawayCreated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2412-L2415>)
+## type [GiveawayCreated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2561-L2564>)
 
 This object represents a service message about the creation of a scheduled giveaway.
 
@@ -7075,7 +7702,7 @@ type GiveawayCreated struct {
 ```
 
 <a name="GiveawayWinners"></a>
-## type [GiveawayWinners](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2440-L2465>)
+## type [GiveawayWinners](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2589-L2614>)
 
 This object represents a message about the completion of a giveaway with public winners.
 
@@ -7103,17 +7730,17 @@ type GiveawayWinners struct {
     OnlyNewMembers *bool `json:"only_new_members,omitempty"`
     // Optional. True, if the giveaway was canceled because the payment for it was refunded
     WasRefunded *bool `json:"was_refunded,omitempty"`
-    // Optional. Description of additional giveaway prize
+    // Optional. Description of an additional giveaway prize
     PrizeDescription string `json:"prize_description,omitempty"`
 }
 ```
 
 <a name="HideGeneralForumTopicParams"></a>
-## type [HideGeneralForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3060-L3063>)
+## type [HideGeneralForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3181-L3184>)
 
 HideGeneralForumTopicParams is the parameter set for HideGeneralForumTopic.
 
-Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights. The topic will be automatically closed if it was open. Returns True on success.
+Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right. The topic will be automatically closed if it was open. Returns True on success.
 
 ```go
 type HideGeneralForumTopicParams struct {
@@ -7123,7 +7750,7 @@ type HideGeneralForumTopicParams struct {
 ```
 
 <a name="InaccessibleMessage"></a>
-## type [InaccessibleMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L590-L597>)
+## type [InaccessibleMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L634-L641>)
 
 This object describes a message that was deleted or is otherwise inaccessible to the bot.
 
@@ -7139,7 +7766,7 @@ type InaccessibleMessage struct {
 ```
 
 <a name="InlineKeyboardButton"></a>
-## type [InlineKeyboardButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2681-L2710>)
+## type [InlineKeyboardButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2830-L2859>)
 
 This object represents one button of an inline keyboard. Exactly one of the fields other than text, icon\_custom\_emoji\_id, and style must be used to specify the type of the button.
 
@@ -7155,7 +7782,7 @@ type InlineKeyboardButton struct {
     URL string `json:"url,omitempty"`
     // Optional. Data to be sent in a callback query to the bot when the button is pressed, 1-64 bytes
     CallbackData string `json:"callback_data,omitempty"`
-    // Optional. Description of the Web App that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method answerWebAppQuery. Available only in private chats between a user and the bot. Not supported for messages sent on behalf of a business account.
+    // Optional. Description of the Web App that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method answerWebAppQuery. Available only in private chats between a user and the bot. Not supported for messages sent on behalf of a business account and ephemeral messages.
     WebApp *WebAppInfo `json:"web_app,omitempty"`
     // Optional. An HTTPS URL used to automatically authorize the user. Can be used as a replacement for the Telegram Login Widget. Not supported for ephemeral messages.
     LoginURL *LoginUrl `json:"login_url,omitempty"`
@@ -7169,7 +7796,7 @@ type InlineKeyboardButton struct {
     CopyText *CopyTextButton `json:"copy_text,omitempty"`
     // Optional. Description of the game that will be launched when the user presses the button.NOTE: This type of button must always be the first button in the first row.
     CallbackGame *CallbackGame `json:"callback_game,omitempty"`
-    // Optional. Specify True, to send a Pay button. Substrings “” and “XTR” in the buttons's text will be replaced with a Telegram Star icon.NOTE: This type of button must always be the first button in the first row and can only be used in invoice messages.
+    // Optional. Specify True to send a Pay button. Substrings “” and “XTR” in the button's text will be replaced with a Telegram Star icon.NOTE: This type of button must always be the first button in the first row and can only be used in invoice messages.
     Pay *bool `json:"pay,omitempty"`
     // Optional. If set, then the button is disabled and does nothing
     Disabled *DisabledButton `json:"disabled,omitempty"`
@@ -7177,7 +7804,7 @@ type InlineKeyboardButton struct {
 ```
 
 <a name="InlineKeyboardMarkup"></a>
-## type [InlineKeyboardMarkup](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2673-L2678>)
+## type [InlineKeyboardMarkup](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2822-L2827>)
 
 This object represents an inline keyboard that appears right next to the message it belongs to.
 
@@ -7191,7 +7818,7 @@ type InlineKeyboardMarkup struct {
 ```
 
 <a name="InlineQuery"></a>
-## type [InlineQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9797-L9810>)
+## type [InlineQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10504-L10517>)
 
 This object represents an incoming inline query. When the user sends an empty query, your bot could return some default or trending results.
 
@@ -7205,15 +7832,15 @@ type InlineQuery struct {
     Query string `json:"query"`
     // Offset of the results to be returned, can be controlled by the bot
     Offset string `json:"offset"`
-    // Optional. Type of the chat from which the inline query was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”. The chat type should be always known for requests sent from official clients and most third-party clients, unless the request was sent from a secret chat.
+    // Optional. Type of the chat from which the inline query was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”. The chat type should always be known for requests sent from official clients and most third-party clients, unless the request was sent from a secret chat.
     ChatType InlineQueryChatType `json:"chat_type,omitempty"`
-    // Optional. Sender location, only for bots that request user location
+    // Optional. Sender location, only for bots that enabled user location requests via @BotFather or using the parameter needs_inline_query_location of the method setMySettings
     Location *Location `json:"location,omitempty"`
 }
 ```
 
 <a name="InlineQueryChatType"></a>
-## type [InlineQueryChatType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L90>)
+## type [InlineQueryChatType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L112>)
 
 
 
@@ -7234,7 +7861,7 @@ const (
 ```
 
 <a name="InlineQueryResult"></a>
-## type [InlineQueryResult](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9847>)
+## type [InlineQueryResult](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10554>)
 
 InlineQueryResult is a union type. The following concrete variants implement it:
 
@@ -7268,7 +7895,7 @@ type InlineQueryResult interface {
 ```
 
 <a name="InlineQueryResultArticle"></a>
-## type [InlineQueryResultArticle](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9910-L9931>)
+## type [InlineQueryResultArticle](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10617-L10638>)
 
 Represents a link to an article or web page.
 
@@ -7298,7 +7925,7 @@ type InlineQueryResultArticle struct {
 ```
 
 <a name="InlineQueryResultArticle.MarshalJSON"></a>
-### func \(\*InlineQueryResultArticle\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9938>)
+### func \(\*InlineQueryResultArticle\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10645>)
 
 ```go
 func (v *InlineQueryResultArticle) MarshalJSON() ([]byte, error)
@@ -7307,7 +7934,7 @@ func (v *InlineQueryResultArticle) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultArticle with the discriminator field "type" forced to "article". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultAudio"></a>
-## type [InlineQueryResultAudio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10151-L10174>)
+## type [InlineQueryResultAudio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10858-L10881>)
 
 Represents a link to an MP3 audio file. By default, this audio file will be sent by the user. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the audio.
 
@@ -7339,7 +7966,7 @@ type InlineQueryResultAudio struct {
 ```
 
 <a name="InlineQueryResultAudio.MarshalJSON"></a>
-### func \(\*InlineQueryResultAudio\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10181>)
+### func \(\*InlineQueryResultAudio\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10888>)
 
 ```go
 func (v *InlineQueryResultAudio) MarshalJSON() ([]byte, error)
@@ -7348,7 +7975,7 @@ func (v *InlineQueryResultAudio) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultAudio with the discriminator field "type" forced to "audio". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultCachedAudio"></a>
-## type [InlineQueryResultCachedAudio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10721-L10738>)
+## type [InlineQueryResultCachedAudio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11428-L11445>)
 
 Represents a link to an MP3 audio file stored on the Telegram servers. By default, this audio file will be sent by the user. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the audio.
 
@@ -7374,7 +8001,7 @@ type InlineQueryResultCachedAudio struct {
 ```
 
 <a name="InlineQueryResultCachedAudio.MarshalJSON"></a>
-### func \(\*InlineQueryResultCachedAudio\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10745>)
+### func \(\*InlineQueryResultCachedAudio\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11452>)
 
 ```go
 func (v *InlineQueryResultCachedAudio) MarshalJSON() ([]byte, error)
@@ -7383,7 +8010,7 @@ func (v *InlineQueryResultCachedAudio) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultCachedAudio with the discriminator field "type" forced to "audio". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultCachedDocument"></a>
-## type [InlineQueryResultCachedDocument](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10601-L10622>)
+## type [InlineQueryResultCachedDocument](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11308-L11329>)
 
 Represents a link to a file stored on the Telegram servers. By default, this file will be sent by the user with an optional caption. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the file.
 
@@ -7413,7 +8040,7 @@ type InlineQueryResultCachedDocument struct {
 ```
 
 <a name="InlineQueryResultCachedDocument.MarshalJSON"></a>
-### func \(\*InlineQueryResultCachedDocument\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10629>)
+### func \(\*InlineQueryResultCachedDocument\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11336>)
 
 ```go
 func (v *InlineQueryResultCachedDocument) MarshalJSON() ([]byte, error)
@@ -7422,9 +8049,9 @@ func (v *InlineQueryResultCachedDocument) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultCachedDocument with the discriminator field "type" forced to "document". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultCachedGif"></a>
-## type [InlineQueryResultCachedGif](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10491-L10512>)
+## type [InlineQueryResultCachedGif](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11198-L11219>)
 
-Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input\_message\_content to send a message with specified content instead of the animation.
+Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the animation.
 
 ```go
 type InlineQueryResultCachedGif struct {
@@ -7452,7 +8079,7 @@ type InlineQueryResultCachedGif struct {
 ```
 
 <a name="InlineQueryResultCachedGif.MarshalJSON"></a>
-### func \(\*InlineQueryResultCachedGif\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10519>)
+### func \(\*InlineQueryResultCachedGif\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11226>)
 
 ```go
 func (v *InlineQueryResultCachedGif) MarshalJSON() ([]byte, error)
@@ -7461,7 +8088,7 @@ func (v *InlineQueryResultCachedGif) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultCachedGif with the discriminator field "type" forced to "gif". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultCachedMpeg4Gif"></a>
-## type [InlineQueryResultCachedMpeg4Gif](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10531-L10552>)
+## type [InlineQueryResultCachedMpeg4Gif](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11238-L11259>)
 
 Represents a link to a video animation \(H.264/MPEG\-4 AVC video without sound\) stored on the Telegram servers. By default, this animated MPEG\-4 file will be sent by the user with an optional caption. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the animation.
 
@@ -7491,7 +8118,7 @@ type InlineQueryResultCachedMpeg4Gif struct {
 ```
 
 <a name="InlineQueryResultCachedMpeg4Gif.MarshalJSON"></a>
-### func \(\*InlineQueryResultCachedMpeg4Gif\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10559>)
+### func \(\*InlineQueryResultCachedMpeg4Gif\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11266>)
 
 ```go
 func (v *InlineQueryResultCachedMpeg4Gif) MarshalJSON() ([]byte, error)
@@ -7500,7 +8127,7 @@ func (v *InlineQueryResultCachedMpeg4Gif) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultCachedMpeg4Gif with the discriminator field "type" forced to "mpeg4\_gif". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultCachedPhoto"></a>
-## type [InlineQueryResultCachedPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10449-L10472>)
+## type [InlineQueryResultCachedPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11156-L11179>)
 
 Represents a link to a photo stored on the Telegram servers. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the photo.
 
@@ -7532,7 +8159,7 @@ type InlineQueryResultCachedPhoto struct {
 ```
 
 <a name="InlineQueryResultCachedPhoto.MarshalJSON"></a>
-### func \(\*InlineQueryResultCachedPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10479>)
+### func \(\*InlineQueryResultCachedPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11186>)
 
 ```go
 func (v *InlineQueryResultCachedPhoto) MarshalJSON() ([]byte, error)
@@ -7541,7 +8168,7 @@ func (v *InlineQueryResultCachedPhoto) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultCachedPhoto with the discriminator field "type" forced to "photo". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultCachedSticker"></a>
-## type [InlineQueryResultCachedSticker](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10571-L10582>)
+## type [InlineQueryResultCachedSticker](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11278-L11289>)
 
 Represents a link to a sticker stored on the Telegram servers. By default, this sticker will be sent by the user. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the sticker.
 
@@ -7561,7 +8188,7 @@ type InlineQueryResultCachedSticker struct {
 ```
 
 <a name="InlineQueryResultCachedSticker.MarshalJSON"></a>
-### func \(\*InlineQueryResultCachedSticker\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10589>)
+### func \(\*InlineQueryResultCachedSticker\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11296>)
 
 ```go
 func (v *InlineQueryResultCachedSticker) MarshalJSON() ([]byte, error)
@@ -7570,7 +8197,7 @@ func (v *InlineQueryResultCachedSticker) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultCachedSticker with the discriminator field "type" forced to "sticker". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultCachedVideo"></a>
-## type [InlineQueryResultCachedVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10641-L10664>)
+## type [InlineQueryResultCachedVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11348-L11371>)
 
 Represents a link to a video file stored on the Telegram servers. By default, this video file will be sent by the user with an optional caption. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the video.
 
@@ -7602,7 +8229,7 @@ type InlineQueryResultCachedVideo struct {
 ```
 
 <a name="InlineQueryResultCachedVideo.MarshalJSON"></a>
-### func \(\*InlineQueryResultCachedVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10671>)
+### func \(\*InlineQueryResultCachedVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11378>)
 
 ```go
 func (v *InlineQueryResultCachedVideo) MarshalJSON() ([]byte, error)
@@ -7611,7 +8238,7 @@ func (v *InlineQueryResultCachedVideo) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultCachedVideo with the discriminator field "type" forced to "video". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultCachedVoice"></a>
-## type [InlineQueryResultCachedVoice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10683-L10702>)
+## type [InlineQueryResultCachedVoice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11390-L11409>)
 
 Represents a link to a voice message stored on the Telegram servers. By default, this voice message will be sent by the user. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the voice message.
 
@@ -7639,7 +8266,7 @@ type InlineQueryResultCachedVoice struct {
 ```
 
 <a name="InlineQueryResultCachedVoice.MarshalJSON"></a>
-### func \(\*InlineQueryResultCachedVoice\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10709>)
+### func \(\*InlineQueryResultCachedVoice\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11416>)
 
 ```go
 func (v *InlineQueryResultCachedVoice) MarshalJSON() ([]byte, error)
@@ -7648,7 +8275,7 @@ func (v *InlineQueryResultCachedVoice) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultCachedVoice with the discriminator field "type" forced to "voice". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultContact"></a>
-## type [InlineQueryResultContact](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10379-L10402>)
+## type [InlineQueryResultContact](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11086-L11109>)
 
 Represents a contact with a phone number. By default, this contact will be sent by the user. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the contact.
 
@@ -7680,7 +8307,7 @@ type InlineQueryResultContact struct {
 ```
 
 <a name="InlineQueryResultContact.MarshalJSON"></a>
-### func \(\*InlineQueryResultContact\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10409>)
+### func \(\*InlineQueryResultContact\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11116>)
 
 ```go
 func (v *InlineQueryResultContact) MarshalJSON() ([]byte, error)
@@ -7689,7 +8316,7 @@ func (v *InlineQueryResultContact) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultContact with the discriminator field "type" forced to "contact". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultDocument"></a>
-## type [InlineQueryResultDocument](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10233-L10262>)
+## type [InlineQueryResultDocument](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10940-L10969>)
 
 Represents a link to a file. By default, this file will be sent by the user with an optional caption. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the file. Currently, only .PDF and .ZIP files can be sent using this method.
 
@@ -7727,7 +8354,7 @@ type InlineQueryResultDocument struct {
 ```
 
 <a name="InlineQueryResultDocument.MarshalJSON"></a>
-### func \(\*InlineQueryResultDocument\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10269>)
+### func \(\*InlineQueryResultDocument\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10976>)
 
 ```go
 func (v *InlineQueryResultDocument) MarshalJSON() ([]byte, error)
@@ -7736,7 +8363,7 @@ func (v *InlineQueryResultDocument) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultDocument with the discriminator field "type" forced to "document". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultDocumentMimeType"></a>
-## type [InlineQueryResultDocumentMimeType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L100>)
+## type [InlineQueryResultDocumentMimeType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L122>)
 
 
 
@@ -7754,7 +8381,7 @@ const (
 ```
 
 <a name="InlineQueryResultGame"></a>
-## type [InlineQueryResultGame](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10421-L10430>)
+## type [InlineQueryResultGame](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11128-L11137>)
 
 Represents a Game.
 
@@ -7772,7 +8399,7 @@ type InlineQueryResultGame struct {
 ```
 
 <a name="InlineQueryResultGame.MarshalJSON"></a>
-### func \(\*InlineQueryResultGame\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10437>)
+### func \(\*InlineQueryResultGame\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11144>)
 
 ```go
 func (v *InlineQueryResultGame) MarshalJSON() ([]byte, error)
@@ -7781,9 +8408,9 @@ func (v *InlineQueryResultGame) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultGame with the discriminator field "type" forced to "game". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultGif"></a>
-## type [InlineQueryResultGif](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9998-L10029>)
+## type [InlineQueryResultGif](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10705-L10736>)
 
-Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with optional caption. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the animation.
+Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the animation.
 
 ```go
 type InlineQueryResultGif struct {
@@ -7821,7 +8448,7 @@ type InlineQueryResultGif struct {
 ```
 
 <a name="InlineQueryResultGif.MarshalJSON"></a>
-### func \(\*InlineQueryResultGif\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10036>)
+### func \(\*InlineQueryResultGif\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10743>)
 
 ```go
 func (v *InlineQueryResultGif) MarshalJSON() ([]byte, error)
@@ -7830,7 +8457,7 @@ func (v *InlineQueryResultGif) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultGif with the discriminator field "type" forced to "gif". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultGifThumbnailMimeType"></a>
-## type [InlineQueryResultGifThumbnailMimeType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L107>)
+## type [InlineQueryResultGifThumbnailMimeType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L129>)
 
 
 
@@ -7849,7 +8476,7 @@ const (
 ```
 
 <a name="InlineQueryResultLocation"></a>
-## type [InlineQueryResultLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10281-L10310>)
+## type [InlineQueryResultLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10988-L11017>)
 
 Represents a location on a map. By default, the location will be sent by the user. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the location.
 
@@ -7887,7 +8514,7 @@ type InlineQueryResultLocation struct {
 ```
 
 <a name="InlineQueryResultLocation.MarshalJSON"></a>
-### func \(\*InlineQueryResultLocation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10317>)
+### func \(\*InlineQueryResultLocation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11024>)
 
 ```go
 func (v *InlineQueryResultLocation) MarshalJSON() ([]byte, error)
@@ -7896,9 +8523,9 @@ func (v *InlineQueryResultLocation) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultLocation with the discriminator field "type" forced to "location". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultMpeg4Gif"></a>
-## type [InlineQueryResultMpeg4Gif](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10048-L10079>)
+## type [InlineQueryResultMpeg4Gif](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10755-L10786>)
 
-Represents a link to a video animation \(H.264/MPEG\-4 AVC video without sound\). By default, this animated MPEG\-4 file will be sent by the user with optional caption. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the animation.
+Represents a link to a video animation \(H.264/MPEG\-4 AVC video without sound\). By default, this animated MPEG\-4 file will be sent by the user with an optional caption. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the animation.
 
 ```go
 type InlineQueryResultMpeg4Gif struct {
@@ -7936,7 +8563,7 @@ type InlineQueryResultMpeg4Gif struct {
 ```
 
 <a name="InlineQueryResultMpeg4Gif.MarshalJSON"></a>
-### func \(\*InlineQueryResultMpeg4Gif\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10086>)
+### func \(\*InlineQueryResultMpeg4Gif\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10793>)
 
 ```go
 func (v *InlineQueryResultMpeg4Gif) MarshalJSON() ([]byte, error)
@@ -7945,9 +8572,9 @@ func (v *InlineQueryResultMpeg4Gif) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultMpeg4Gif with the discriminator field "type" forced to "mpeg4\_gif". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultPhoto"></a>
-## type [InlineQueryResultPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9950-L9979>)
+## type [InlineQueryResultPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10657-L10686>)
 
-Represents a link to a photo. By default, this photo will be sent by the user with optional caption. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the photo.
+Represents a link to a photo. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the photo.
 
 ```go
 type InlineQueryResultPhoto struct {
@@ -7983,7 +8610,7 @@ type InlineQueryResultPhoto struct {
 ```
 
 <a name="InlineQueryResultPhoto.MarshalJSON"></a>
-### func \(\*InlineQueryResultPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9986>)
+### func \(\*InlineQueryResultPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10693>)
 
 ```go
 func (v *InlineQueryResultPhoto) MarshalJSON() ([]byte, error)
@@ -7992,7 +8619,7 @@ func (v *InlineQueryResultPhoto) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultPhoto with the discriminator field "type" forced to "photo". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultType"></a>
-## type [InlineQueryResultType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L115>)
+## type [InlineQueryResultType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L137>)
 
 
 
@@ -8021,7 +8648,7 @@ const (
 ```
 
 <a name="InlineQueryResultVenue"></a>
-## type [InlineQueryResultVenue](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10329-L10360>)
+## type [InlineQueryResultVenue](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11036-L11067>)
 
 Represents a venue. By default, the venue will be sent by the user. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the venue.
 
@@ -8061,7 +8688,7 @@ type InlineQueryResultVenue struct {
 ```
 
 <a name="InlineQueryResultVenue.MarshalJSON"></a>
-### func \(\*InlineQueryResultVenue\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10367>)
+### func \(\*InlineQueryResultVenue\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11074>)
 
 ```go
 func (v *InlineQueryResultVenue) MarshalJSON() ([]byte, error)
@@ -8070,7 +8697,7 @@ func (v *InlineQueryResultVenue) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultVenue with the discriminator field "type" forced to "venue". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultVideo"></a>
-## type [InlineQueryResultVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10099-L10132>)
+## type [InlineQueryResultVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10806-L10839>)
 
 Represents a link to a page containing an embedded video player or a video file. By default, this video file will be sent by the user with an optional caption. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the video. If an InlineQueryResultVideo message contains an embedded video \(e.g., YouTube\), you must replace its content using input\_message\_content.
 
@@ -8106,13 +8733,13 @@ type InlineQueryResultVideo struct {
     Description string `json:"description,omitempty"`
     // Optional. Inline keyboard attached to the message
     ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
-    // Optional. Content of the message to be sent instead of the video. This field is required if InlineQueryResultVideo is used to send an HTML-page as a result (e.g., a YouTube video).
+    // Optional. Content of the message to be sent instead of the video. This field is required if InlineQueryResultVideo is used to send an HTML page as a result (e.g., a YouTube video).
     InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
 ```
 
 <a name="InlineQueryResultVideo.MarshalJSON"></a>
-### func \(\*InlineQueryResultVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10139>)
+### func \(\*InlineQueryResultVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10846>)
 
 ```go
 func (v *InlineQueryResultVideo) MarshalJSON() ([]byte, error)
@@ -8121,9 +8748,9 @@ func (v *InlineQueryResultVideo) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultVideo with the discriminator field "type" forced to "video". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultVoice"></a>
-## type [InlineQueryResultVoice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10193-L10214>)
+## type [InlineQueryResultVoice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10900-L10921>)
 
-Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the the voice message.
+Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use input\_message\_content to send a message with the specified content instead of the voice message.
 
 ```go
 type InlineQueryResultVoice struct {
@@ -8151,7 +8778,7 @@ type InlineQueryResultVoice struct {
 ```
 
 <a name="InlineQueryResultVoice.MarshalJSON"></a>
-### func \(\*InlineQueryResultVoice\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10221>)
+### func \(\*InlineQueryResultVoice\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10928>)
 
 ```go
 func (v *InlineQueryResultVoice) MarshalJSON() ([]byte, error)
@@ -8160,7 +8787,7 @@ func (v *InlineQueryResultVoice) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InlineQueryResultVoice with the discriminator field "type" forced to "voice". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InlineQueryResultsButton"></a>
-## type [InlineQueryResultsButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9813-L9820>)
+## type [InlineQueryResultsButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10520-L10527>)
 
 This object represents a button to be shown above inline query results. You must use exactly one of the optional fields.
 
@@ -8176,7 +8803,7 @@ type InlineQueryResultsButton struct {
 ```
 
 <a name="InputChecklist"></a>
-## type [InputChecklist](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1668-L1681>)
+## type [InputChecklist](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1799-L1812>)
 
 Describes a checklist to create.
 
@@ -8198,7 +8825,7 @@ type InputChecklist struct {
 ```
 
 <a name="InputChecklistTask"></a>
-## type [InputChecklistTask](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1656-L1665>)
+## type [InputChecklistTask](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1787-L1796>)
 
 Describes a task to add to a checklist.
 
@@ -8216,7 +8843,7 @@ type InputChecklistTask struct {
 ```
 
 <a name="InputContactMessageContent"></a>
-## type [InputContactMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10841-L10850>)
+## type [InputContactMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11556-L11565>)
 
 Represents the content of a contact message to be sent as the result of an inline query.
 
@@ -8261,7 +8888,7 @@ func (f *InputFile) IsLocalUpload() bool
 IsLocalUpload reports whether this InputFile triggers a multipart upload.
 
 <a name="InputInvoiceMessageContent"></a>
-## type [InputInvoiceMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10853-L10894>)
+## type [InputInvoiceMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11568-L11609>)
 
 Represents the content of an invoice message to be sent as the result of an inline query.
 
@@ -8271,7 +8898,7 @@ type InputInvoiceMessageContent struct {
     Title string `json:"title"`
     // Product description, 1-255 characters
     Description string `json:"description"`
-    // Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.
+    // Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
     Payload string `json:"payload"`
     // Optional. Payment provider token, obtained via @BotFather. Pass an empty string for payments in Telegram Stars.
     ProviderToken string `json:"provider_token,omitempty"`
@@ -8279,9 +8906,9 @@ type InputInvoiceMessageContent struct {
     Currency string `json:"currency"`
     // Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in Telegram Stars.
     Prices []LabeledPrice `json:"prices"`
-    // Optional. The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
+    // Optional. The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
     MaxTipAmount *int64 `json:"max_tip_amount,omitempty"`
-    // Optional. A JSON-serialized Array of suggested amounts of tip in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed max_tip_amount.
+    // Optional. A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed max_tip_amount.
     SuggestedTipAmounts []int64 `json:"suggested_tip_amounts,omitempty"`
     // Optional. A JSON-serialized object for data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
     ProviderData string `json:"provider_data,omitempty"`
@@ -8311,7 +8938,7 @@ type InputInvoiceMessageContent struct {
 ```
 
 <a name="InputLocationMessageContent"></a>
-## type [InputLocationMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10805-L10818>)
+## type [InputLocationMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11520-L11533>)
 
 Represents the content of a location message to be sent as the result of an inline query.
 
@@ -8333,7 +8960,7 @@ type InputLocationMessageContent struct {
 ```
 
 <a name="InputMedia"></a>
-## type [InputMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4935>)
+## type [InputMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5570>)
 
 InputMedia is a union type. The following concrete variants implement it:
 
@@ -8353,7 +8980,7 @@ type InputMedia interface {
 ```
 
 <a name="UnmarshalInputMedia"></a>
-### func [UnmarshalInputMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4957>)
+### func [UnmarshalInputMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5592>)
 
 ```go
 func UnmarshalInputMedia(data []byte) (InputMedia, error)
@@ -8362,7 +8989,7 @@ func UnmarshalInputMedia(data []byte) (InputMedia, error)
 UnmarshalInputMedia decodes a InputMedia from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="InputMediaAnimation"></a>
-## type [InputMediaAnimation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4988-L5011>)
+## type [InputMediaAnimation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5623-L5646>)
 
 Represents an animation file \(GIF or H.264/MPEG\-4 AVC video without sound\) to be sent.
 
@@ -8372,7 +8999,7 @@ type InputMediaAnimation struct {
     Type InputMediaType `json:"type"`
     // File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
     Media string `json:"media"`
-    // Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+    // Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
     Thumbnail string `json:"thumbnail,omitempty"`
     // Optional. Caption of the animation to be sent, 0-1024 characters after entities parsing
     Caption string `json:"caption,omitempty"`
@@ -8394,7 +9021,7 @@ type InputMediaAnimation struct {
 ```
 
 <a name="InputMediaAnimation.MarshalJSON"></a>
-### func \(\*InputMediaAnimation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5018>)
+### func \(\*InputMediaAnimation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5653>)
 
 ```go
 func (v *InputMediaAnimation) MarshalJSON() ([]byte, error)
@@ -8403,7 +9030,7 @@ func (v *InputMediaAnimation) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputMediaAnimation with the discriminator field "type" forced to "animation". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputMediaAudio"></a>
-## type [InputMediaAudio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5030-L5049>)
+## type [InputMediaAudio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5665-L5684>)
 
 Represents an audio file to be treated as music to be sent.
 
@@ -8413,7 +9040,7 @@ type InputMediaAudio struct {
     Type InputMediaType `json:"type"`
     // File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
     Media string `json:"media"`
-    // Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+    // Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
     Thumbnail string `json:"thumbnail,omitempty"`
     // Optional. Caption of the audio to be sent, 0-1024 characters after entities parsing
     Caption string `json:"caption,omitempty"`
@@ -8431,7 +9058,7 @@ type InputMediaAudio struct {
 ```
 
 <a name="InputMediaAudio.MarshalJSON"></a>
-### func \(\*InputMediaAudio\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5056>)
+### func \(\*InputMediaAudio\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5691>)
 
 ```go
 func (v *InputMediaAudio) MarshalJSON() ([]byte, error)
@@ -8440,7 +9067,7 @@ func (v *InputMediaAudio) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputMediaAudio with the discriminator field "type" forced to "audio". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputMediaDocument"></a>
-## type [InputMediaDocument](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5068-L5083>)
+## type [InputMediaDocument](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5703-L5718>)
 
 Represents a general file to be sent.
 
@@ -8450,7 +9077,7 @@ type InputMediaDocument struct {
     Type InputMediaType `json:"type"`
     // File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
     Media string `json:"media"`
-    // Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+    // Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
     Thumbnail string `json:"thumbnail,omitempty"`
     // Optional. Caption of the document to be sent, 0-1024 characters after entities parsing
     Caption string `json:"caption,omitempty"`
@@ -8464,7 +9091,7 @@ type InputMediaDocument struct {
 ```
 
 <a name="InputMediaDocument.MarshalJSON"></a>
-### func \(\*InputMediaDocument\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5090>)
+### func \(\*InputMediaDocument\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5725>)
 
 ```go
 func (v *InputMediaDocument) MarshalJSON() ([]byte, error)
@@ -8473,7 +9100,7 @@ func (v *InputMediaDocument) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputMediaDocument with the discriminator field "type" forced to "document". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputMediaLink"></a>
-## type [InputMediaLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5102-L5107>)
+## type [InputMediaLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5737-L5742>)
 
 Represents an HTTP link to be sent.
 
@@ -8487,7 +9114,7 @@ type InputMediaLink struct {
 ```
 
 <a name="InputMediaLink.MarshalJSON"></a>
-### func \(\*InputMediaLink\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5114>)
+### func \(\*InputMediaLink\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5749>)
 
 ```go
 func (v *InputMediaLink) MarshalJSON() ([]byte, error)
@@ -8496,7 +9123,7 @@ func (v *InputMediaLink) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputMediaLink with the discriminator field "type" forced to "link". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputMediaLivePhoto"></a>
-## type [InputMediaLivePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5126-L5143>)
+## type [InputMediaLivePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5761-L5778>)
 
 Represents a live photo to be sent.
 
@@ -8522,7 +9149,7 @@ type InputMediaLivePhoto struct {
 ```
 
 <a name="InputMediaLivePhoto.MarshalJSON"></a>
-### func \(\*InputMediaLivePhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5150>)
+### func \(\*InputMediaLivePhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5785>)
 
 ```go
 func (v *InputMediaLivePhoto) MarshalJSON() ([]byte, error)
@@ -8531,7 +9158,7 @@ func (v *InputMediaLivePhoto) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputMediaLivePhoto with the discriminator field "type" forced to "live\_photo". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputMediaLocation"></a>
-## type [InputMediaLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5162-L5171>)
+## type [InputMediaLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5797-L5806>)
 
 Represents a location to be sent.
 
@@ -8549,7 +9176,7 @@ type InputMediaLocation struct {
 ```
 
 <a name="InputMediaLocation.MarshalJSON"></a>
-### func \(\*InputMediaLocation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5178>)
+### func \(\*InputMediaLocation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5813>)
 
 ```go
 func (v *InputMediaLocation) MarshalJSON() ([]byte, error)
@@ -8558,7 +9185,7 @@ func (v *InputMediaLocation) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputMediaLocation with the discriminator field "type" forced to "location". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputMediaPhoto"></a>
-## type [InputMediaPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5190-L5205>)
+## type [InputMediaPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5825-L5840>)
 
 Represents a photo to be sent.
 
@@ -8582,7 +9209,7 @@ type InputMediaPhoto struct {
 ```
 
 <a name="InputMediaPhoto.MarshalJSON"></a>
-### func \(\*InputMediaPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5212>)
+### func \(\*InputMediaPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5847>)
 
 ```go
 func (v *InputMediaPhoto) MarshalJSON() ([]byte, error)
@@ -8591,7 +9218,7 @@ func (v *InputMediaPhoto) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputMediaPhoto with the discriminator field "type" forced to "photo". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputMediaSticker"></a>
-## type [InputMediaSticker](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5224-L5231>)
+## type [InputMediaSticker](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5859-L5866>)
 
 Represents a sticker file to be sent.
 
@@ -8607,7 +9234,7 @@ type InputMediaSticker struct {
 ```
 
 <a name="InputMediaSticker.MarshalJSON"></a>
-### func \(\*InputMediaSticker\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5238>)
+### func \(\*InputMediaSticker\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5873>)
 
 ```go
 func (v *InputMediaSticker) MarshalJSON() ([]byte, error)
@@ -8616,7 +9243,7 @@ func (v *InputMediaSticker) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputMediaSticker with the discriminator field "type" forced to "sticker". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputMediaType"></a>
-## type [InputMediaType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L133>)
+## type [InputMediaType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L155>)
 
 
 
@@ -8638,7 +9265,7 @@ const (
 ```
 
 <a name="InputMediaVenue"></a>
-## type [InputMediaVenue](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5250-L5269>)
+## type [InputMediaVenue](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5885-L5904>)
 
 Represents a venue to be sent.
 
@@ -8666,7 +9293,7 @@ type InputMediaVenue struct {
 ```
 
 <a name="InputMediaVenue.MarshalJSON"></a>
-### func \(\*InputMediaVenue\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5276>)
+### func \(\*InputMediaVenue\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5911>)
 
 ```go
 func (v *InputMediaVenue) MarshalJSON() ([]byte, error)
@@ -8675,7 +9302,7 @@ func (v *InputMediaVenue) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputMediaVenue with the discriminator field "type" forced to "venue". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputMediaVideo"></a>
-## type [InputMediaVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5288-L5317>)
+## type [InputMediaVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5923-L5952>)
 
 Represents a video to be sent.
 
@@ -8685,7 +9312,7 @@ type InputMediaVideo struct {
     Type InputMediaType `json:"type"`
     // File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
     Media string `json:"media"`
-    // Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+    // Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
     Thumbnail string `json:"thumbnail,omitempty"`
     // Optional. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
     Cover string `json:"cover,omitempty"`
@@ -8713,7 +9340,7 @@ type InputMediaVideo struct {
 ```
 
 <a name="InputMediaVideo.MarshalJSON"></a>
-### func \(\*InputMediaVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5324>)
+### func \(\*InputMediaVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5959>)
 
 ```go
 func (v *InputMediaVideo) MarshalJSON() ([]byte, error)
@@ -8722,7 +9349,7 @@ func (v *InputMediaVideo) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputMediaVideo with the discriminator field "type" forced to "video". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputMediaVoiceNote"></a>
-## type [InputMediaVoiceNote](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5336-L5349>)
+## type [InputMediaVoiceNote](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5971-L5984>)
 
 Represents a voice message file to be sent.
 
@@ -8730,7 +9357,7 @@ Represents a voice message file to be sent.
 type InputMediaVoiceNote struct {
     // Type of the media, must be voice_note
     Type InputMediaVoiceNoteType `json:"type"`
-    // File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://<file_attach_name>" to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
+    // File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
     Media string `json:"media"`
     // Optional. Caption of the voice message to be sent, 0-1024 characters after entities parsing
     Caption string `json:"caption,omitempty"`
@@ -8744,7 +9371,7 @@ type InputMediaVoiceNote struct {
 ```
 
 <a name="InputMediaVoiceNoteType"></a>
-## type [InputMediaVoiceNoteType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L144>)
+## type [InputMediaVoiceNoteType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L166>)
 
 
 
@@ -8761,7 +9388,7 @@ const (
 ```
 
 <a name="InputMessageContent"></a>
-## type [InputMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10766>)
+## type [InputMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11475>)
 
 InputMessageContent is a union type. The following concrete variants implement it:
 
@@ -8771,6 +9398,8 @@ InputMessageContent is a union type. The following concrete variants implement i
 - InputVenueMessageContent
 - InputContactMessageContent
 - InputInvoiceMessageContent
+- InputWidgetMessageContent
+- InputSharedWidgetMessageContent
 
 This object represents the content of a message to be sent as a result of an inline query. Telegram clients currently support the following types:
 
@@ -8781,7 +9410,7 @@ type InputMessageContent interface {
 ```
 
 <a name="InputPaidMedia"></a>
-## type [InputPaidMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5358>)
+## type [InputPaidMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5993>)
 
 InputPaidMedia is a union type. The following concrete variants implement it:
 
@@ -8798,7 +9427,7 @@ type InputPaidMedia interface {
 ```
 
 <a name="UnmarshalInputPaidMedia"></a>
-### func [UnmarshalInputPaidMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5371>)
+### func [UnmarshalInputPaidMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6006>)
 
 ```go
 func UnmarshalInputPaidMedia(data []byte) (InputPaidMedia, error)
@@ -8807,7 +9436,7 @@ func UnmarshalInputPaidMedia(data []byte) (InputPaidMedia, error)
 UnmarshalInputPaidMedia decodes a InputPaidMedia from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="InputPaidMediaLivePhoto"></a>
-## type [InputPaidMediaLivePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5396-L5403>)
+## type [InputPaidMediaLivePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6031-L6038>)
 
 The paid media to send is a live photo.
 
@@ -8823,7 +9452,7 @@ type InputPaidMediaLivePhoto struct {
 ```
 
 <a name="InputPaidMediaLivePhoto.MarshalJSON"></a>
-### func \(\*InputPaidMediaLivePhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5410>)
+### func \(\*InputPaidMediaLivePhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6045>)
 
 ```go
 func (v *InputPaidMediaLivePhoto) MarshalJSON() ([]byte, error)
@@ -8832,7 +9461,7 @@ func (v *InputPaidMediaLivePhoto) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputPaidMediaLivePhoto with the discriminator field "type" forced to "live\_photo". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputPaidMediaPhoto"></a>
-## type [InputPaidMediaPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5422-L5427>)
+## type [InputPaidMediaPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6057-L6062>)
 
 The paid media to send is a photo.
 
@@ -8846,7 +9475,7 @@ type InputPaidMediaPhoto struct {
 ```
 
 <a name="InputPaidMediaPhoto.MarshalJSON"></a>
-### func \(\*InputPaidMediaPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5434>)
+### func \(\*InputPaidMediaPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6069>)
 
 ```go
 func (v *InputPaidMediaPhoto) MarshalJSON() ([]byte, error)
@@ -8855,7 +9484,7 @@ func (v *InputPaidMediaPhoto) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputPaidMediaPhoto with the discriminator field "type" forced to "photo". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputPaidMediaType"></a>
-## type [InputPaidMediaType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L150>)
+## type [InputPaidMediaType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L172>)
 
 
 
@@ -8874,7 +9503,7 @@ const (
 ```
 
 <a name="InputPaidMediaVideo"></a>
-## type [InputPaidMediaVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5446-L5465>)
+## type [InputPaidMediaVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6081-L6100>)
 
 The paid media to send is a video.
 
@@ -8884,7 +9513,7 @@ type InputPaidMediaVideo struct {
     Type InputPaidMediaType `json:"type"`
     // File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
     Media string `json:"media"`
-    // Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+    // Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
     Thumbnail string `json:"thumbnail,omitempty"`
     // Optional. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
     Cover string `json:"cover,omitempty"`
@@ -8902,7 +9531,7 @@ type InputPaidMediaVideo struct {
 ```
 
 <a name="InputPaidMediaVideo.MarshalJSON"></a>
-### func \(\*InputPaidMediaVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5472>)
+### func \(\*InputPaidMediaVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6107>)
 
 ```go
 func (v *InputPaidMediaVideo) MarshalJSON() ([]byte, error)
@@ -8911,7 +9540,7 @@ func (v *InputPaidMediaVideo) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputPaidMediaVideo with the discriminator field "type" forced to "video". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputPollMedia"></a>
-## type [InputPollMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1373>)
+## type [InputPollMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1504>)
 
 InputPollMedia is a union type. The following concrete variants implement it:
 
@@ -8933,7 +9562,7 @@ type InputPollMedia interface {
 ```
 
 <a name="UnmarshalInputPollMedia"></a>
-### func [UnmarshalInputPollMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1401>)
+### func [UnmarshalInputPollMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1532>)
 
 ```go
 func UnmarshalInputPollMedia(data []byte) (InputPollMedia, error)
@@ -8942,7 +9571,7 @@ func UnmarshalInputPollMedia(data []byte) (InputPollMedia, error)
 UnmarshalInputPollMedia decodes a InputPollMedia from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="InputPollMediaType"></a>
-## type [InputPollMediaType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L158>)
+## type [InputPollMediaType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L180>)
 
 
 
@@ -8966,7 +9595,7 @@ const (
 ```
 
 <a name="InputPollOption"></a>
-## type [InputPollOption](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1530-L1539>)
+## type [InputPollOption](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1661-L1670>)
 
 This object contains information about one answer option in a poll to be sent.
 
@@ -8984,7 +9613,7 @@ type InputPollOption struct {
 ```
 
 <a name="InputPollOption.UnmarshalJSON"></a>
-### func \(\*InputPollOption\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1543>)
+### func \(\*InputPollOption\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1674>)
 
 ```go
 func (m *InputPollOption) UnmarshalJSON(data []byte) error
@@ -8993,7 +9622,7 @@ func (m *InputPollOption) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes InputPollOption by dispatching union\-typed fields \(Media\) through their concrete UnmarshalXxx helpers.
 
 <a name="InputPollOptionMedia"></a>
-## type [InputPollOptionMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1447>)
+## type [InputPollOptionMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1578>)
 
 InputPollOptionMedia is a union type. The following concrete variants implement it:
 
@@ -9015,7 +9644,7 @@ type InputPollOptionMedia interface {
 ```
 
 <a name="UnmarshalInputPollOptionMedia"></a>
-### func [UnmarshalInputPollOptionMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1475>)
+### func [UnmarshalInputPollOptionMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1606>)
 
 ```go
 func UnmarshalInputPollOptionMedia(data []byte) (InputPollOptionMedia, error)
@@ -9024,7 +9653,7 @@ func UnmarshalInputPollOptionMedia(data []byte) (InputPollOptionMedia, error)
 UnmarshalInputPollOptionMedia decodes a InputPollOptionMedia from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="InputPollOptionMediaType"></a>
-## type [InputPollOptionMediaType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L171>)
+## type [InputPollOptionMediaType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L193>)
 
 
 
@@ -9048,7 +9677,7 @@ const (
 ```
 
 <a name="InputProfilePhoto"></a>
-## type [InputProfilePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5489>)
+## type [InputProfilePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6124>)
 
 InputProfilePhoto is a union type. The following concrete variants implement it:
 
@@ -9064,7 +9693,7 @@ type InputProfilePhoto interface {
 ```
 
 <a name="UnmarshalInputProfilePhoto"></a>
-### func [UnmarshalInputProfilePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5499>)
+### func [UnmarshalInputProfilePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6134>)
 
 ```go
 func UnmarshalInputProfilePhoto(data []byte) (InputProfilePhoto, error)
@@ -9073,7 +9702,7 @@ func UnmarshalInputProfilePhoto(data []byte) (InputProfilePhoto, error)
 UnmarshalInputProfilePhoto decodes a InputProfilePhoto from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="InputProfilePhotoAnimated"></a>
-## type [InputProfilePhotoAnimated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5546-L5553>)
+## type [InputProfilePhotoAnimated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6181-L6188>)
 
 An animated profile photo in the MPEG4 format.
 
@@ -9089,7 +9718,7 @@ type InputProfilePhotoAnimated struct {
 ```
 
 <a name="InputProfilePhotoAnimated.MarshalJSON"></a>
-### func \(\*InputProfilePhotoAnimated\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5560>)
+### func \(\*InputProfilePhotoAnimated\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6195>)
 
 ```go
 func (v *InputProfilePhotoAnimated) MarshalJSON() ([]byte, error)
@@ -9098,7 +9727,7 @@ func (v *InputProfilePhotoAnimated) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputProfilePhotoAnimated with the discriminator field "type" forced to "animated". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputProfilePhotoStatic"></a>
-## type [InputProfilePhotoStatic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5522-L5527>)
+## type [InputProfilePhotoStatic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6157-L6162>)
 
 A static profile photo in the .JPG format.
 
@@ -9112,7 +9741,7 @@ type InputProfilePhotoStatic struct {
 ```
 
 <a name="InputProfilePhotoStatic.MarshalJSON"></a>
-### func \(\*InputProfilePhotoStatic\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5534>)
+### func \(\*InputProfilePhotoStatic\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6169>)
 
 ```go
 func (v *InputProfilePhotoStatic) MarshalJSON() ([]byte, error)
@@ -9121,7 +9750,7 @@ func (v *InputProfilePhotoStatic) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputProfilePhotoStatic with the discriminator field "type" forced to "static". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputProfilePhotoType"></a>
-## type [InputProfilePhotoType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L184>)
+## type [InputProfilePhotoType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L206>)
 
 
 
@@ -9139,7 +9768,7 @@ const (
 ```
 
 <a name="InputRichBlock"></a>
-## type [InputRichBlock](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8672>)
+## type [InputRichBlock](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9371>)
 
 InputRichBlock is a union type. The following concrete variants implement it:
 
@@ -9177,7 +9806,7 @@ type InputRichBlock interface {
 ```
 
 <a name="UnmarshalInputRichBlock"></a>
-### func [UnmarshalInputRichBlock](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8748>)
+### func [UnmarshalInputRichBlock](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9447>)
 
 ```go
 func UnmarshalInputRichBlock(data []byte) (InputRichBlock, error)
@@ -9186,7 +9815,7 @@ func UnmarshalInputRichBlock(data []byte) (InputRichBlock, error)
 UnmarshalInputRichBlock decodes a InputRichBlock from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="InputRichBlockAnchor"></a>
-## type [InputRichBlockAnchor](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9057-L9062>)
+## type [InputRichBlockAnchor](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9756-L9761>)
 
 A block with an anchor, corresponding to the HTML tag \<a\> with the attribute name.
 
@@ -9200,7 +9829,7 @@ type InputRichBlockAnchor struct {
 ```
 
 <a name="InputRichBlockAnchor.MarshalJSON"></a>
-### func \(\*InputRichBlockAnchor\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9069>)
+### func \(\*InputRichBlockAnchor\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9768>)
 
 ```go
 func (v *InputRichBlockAnchor) MarshalJSON() ([]byte, error)
@@ -9209,7 +9838,7 @@ func (v *InputRichBlockAnchor) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockAnchor with the discriminator field "type" forced to "anchor". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockAnimation"></a>
-## type [InputRichBlockAnimation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9593-L9600>)
+## type [InputRichBlockAnimation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10300-L10307>)
 
 A block with an animation, corresponding to the HTML tag \<video\>.
 
@@ -9225,7 +9854,7 @@ type InputRichBlockAnimation struct {
 ```
 
 <a name="InputRichBlockAnimation.MarshalJSON"></a>
-### func \(\*InputRichBlockAnimation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9607>)
+### func \(\*InputRichBlockAnimation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10314>)
 
 ```go
 func (v *InputRichBlockAnimation) MarshalJSON() ([]byte, error)
@@ -9234,7 +9863,7 @@ func (v *InputRichBlockAnimation) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockAnimation with the discriminator field "type" forced to "animation". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockAudio"></a>
-## type [InputRichBlockAudio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9619-L9626>)
+## type [InputRichBlockAudio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10326-L10333>)
 
 A block with a music file, corresponding to the HTML tag \<audio\>.
 
@@ -9250,7 +9879,7 @@ type InputRichBlockAudio struct {
 ```
 
 <a name="InputRichBlockAudio.MarshalJSON"></a>
-### func \(\*InputRichBlockAudio\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9633>)
+### func \(\*InputRichBlockAudio\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10340>)
 
 ```go
 func (v *InputRichBlockAudio) MarshalJSON() ([]byte, error)
@@ -9259,7 +9888,7 @@ func (v *InputRichBlockAudio) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockAudio with the discriminator field "type" forced to "audio". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockBlockQuotation"></a>
-## type [InputRichBlockBlockQuotation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9105-L9112>)
+## type [InputRichBlockBlockQuotation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9804-L9811>)
 
 A block quotation, corresponding to the HTML tag \<blockquote\>.
 
@@ -9275,7 +9904,7 @@ type InputRichBlockBlockQuotation struct {
 ```
 
 <a name="InputRichBlockBlockQuotation.MarshalJSON"></a>
-### func \(\*InputRichBlockBlockQuotation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9119>)
+### func \(\*InputRichBlockBlockQuotation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9818>)
 
 ```go
 func (v *InputRichBlockBlockQuotation) MarshalJSON() ([]byte, error)
@@ -9284,7 +9913,7 @@ func (v *InputRichBlockBlockQuotation) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockBlockQuotation with the discriminator field "type" forced to "blockquote". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockBlockQuotation.UnmarshalJSON"></a>
-### func \(\*InputRichBlockBlockQuotation\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9132>)
+### func \(\*InputRichBlockBlockQuotation\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9831>)
 
 ```go
 func (m *InputRichBlockBlockQuotation) UnmarshalJSON(data []byte) error
@@ -9293,7 +9922,7 @@ func (m *InputRichBlockBlockQuotation) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes InputRichBlockBlockQuotation by dispatching union\-typed fields \(Blocks, Credit\) through their concrete UnmarshalXxx helpers.
 
 <a name="InputRichBlockButtons"></a>
-## type [InputRichBlockButtons](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9567-L9574>)
+## type [InputRichBlockButtons](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10274-L10281>)
 
 A block containing a list of buttons that are shown in one row, corresponding to the custom HTML tag \<tg\-button\-row\>.
 
@@ -9309,7 +9938,7 @@ type InputRichBlockButtons struct {
 ```
 
 <a name="InputRichBlockButtons.MarshalJSON"></a>
-### func \(\*InputRichBlockButtons\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9581>)
+### func \(\*InputRichBlockButtons\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10288>)
 
 ```go
 func (v *InputRichBlockButtons) MarshalJSON() ([]byte, error)
@@ -9318,7 +9947,7 @@ func (v *InputRichBlockButtons) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockButtons with the discriminator field "type" forced to "buttons". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockCollage"></a>
-## type [InputRichBlockCollage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9293-L9300>)
+## type [InputRichBlockCollage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10000-L10007>)
 
 A collage, corresponding to the custom HTML tag \<tg\-collage\>.
 
@@ -9334,7 +9963,7 @@ type InputRichBlockCollage struct {
 ```
 
 <a name="InputRichBlockCollage.MarshalJSON"></a>
-### func \(\*InputRichBlockCollage\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9307>)
+### func \(\*InputRichBlockCollage\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10014>)
 
 ```go
 func (v *InputRichBlockCollage) MarshalJSON() ([]byte, error)
@@ -9343,7 +9972,7 @@ func (v *InputRichBlockCollage) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockCollage with the discriminator field "type" forced to "collage". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockCollage.UnmarshalJSON"></a>
-### func \(\*InputRichBlockCollage\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9320>)
+### func \(\*InputRichBlockCollage\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10027>)
 
 ```go
 func (m *InputRichBlockCollage) UnmarshalJSON(data []byte) error
@@ -9352,7 +9981,7 @@ func (m *InputRichBlockCollage) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes InputRichBlockCollage by dispatching union\-typed fields \(Blocks\) through their concrete UnmarshalXxx helpers.
 
 <a name="InputRichBlockDetails"></a>
-## type [InputRichBlockDetails](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9465-L9474>)
+## type [InputRichBlockDetails](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10172-L10181>)
 
 An expandable block for details disclosure, corresponding to the HTML tag \<details\>.
 
@@ -9370,7 +9999,7 @@ type InputRichBlockDetails struct {
 ```
 
 <a name="InputRichBlockDetails.MarshalJSON"></a>
-### func \(\*InputRichBlockDetails\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9481>)
+### func \(\*InputRichBlockDetails\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10188>)
 
 ```go
 func (v *InputRichBlockDetails) MarshalJSON() ([]byte, error)
@@ -9379,7 +10008,7 @@ func (v *InputRichBlockDetails) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockDetails with the discriminator field "type" forced to "details". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockDetails.UnmarshalJSON"></a>
-### func \(\*InputRichBlockDetails\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9494>)
+### func \(\*InputRichBlockDetails\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10201>)
 
 ```go
 func (m *InputRichBlockDetails) UnmarshalJSON(data []byte) error
@@ -9388,7 +10017,7 @@ func (m *InputRichBlockDetails) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes InputRichBlockDetails by dispatching union\-typed fields \(Summary, Blocks\) through their concrete UnmarshalXxx helpers.
 
 <a name="InputRichBlockDivider"></a>
-## type [InputRichBlockDivider](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9011-L9014>)
+## type [InputRichBlockDivider](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9710-L9713>)
 
 A divider, corresponding to the HTML tag \<hr/\>.
 
@@ -9400,7 +10029,7 @@ type InputRichBlockDivider struct {
 ```
 
 <a name="InputRichBlockDivider.MarshalJSON"></a>
-### func \(\*InputRichBlockDivider\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9021>)
+### func \(\*InputRichBlockDivider\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9720>)
 
 ```go
 func (v *InputRichBlockDivider) MarshalJSON() ([]byte, error)
@@ -9409,7 +10038,7 @@ func (v *InputRichBlockDivider) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockDivider with the discriminator field "type" forced to "divider". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockDocument"></a>
-## type [InputRichBlockDocument](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9645-L9652>)
+## type [InputRichBlockDocument](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10352-L10359>)
 
 A block with a general file, corresponding to the custom HTML tag \<tg\-document\>.
 
@@ -9425,7 +10054,7 @@ type InputRichBlockDocument struct {
 ```
 
 <a name="InputRichBlockDocument.MarshalJSON"></a>
-### func \(\*InputRichBlockDocument\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9659>)
+### func \(\*InputRichBlockDocument\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10366>)
 
 ```go
 func (v *InputRichBlockDocument) MarshalJSON() ([]byte, error)
@@ -9434,23 +10063,23 @@ func (v *InputRichBlockDocument) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockDocument with the discriminator field "type" forced to "document". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockExpandableBlockQuotation"></a>
-## type [InputRichBlockExpandableBlockQuotation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9173-L9180>)
+## type [InputRichBlockExpandableBlockQuotation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9872-L9879>)
 
-A block quotation, corresponding to the HTML tag \<blockquote\> with custom attribute "expandable".
+A block quotation, corresponding to the HTML tag \<blockquote\> with the custom attribute "expandable".
 
 ```go
 type InputRichBlockExpandableBlockQuotation struct {
     // Type of the block, always “expandable_blockquote”
     Type InputRichBlockType `json:"type"`
     // Content of the block
-    Text RichText `json:"text"`
+    Blocks []InputRichBlock `json:"blocks"`
     // Optional. Credit of the block
     Credit RichText `json:"credit,omitempty"`
 }
 ```
 
 <a name="InputRichBlockExpandableBlockQuotation.MarshalJSON"></a>
-### func \(\*InputRichBlockExpandableBlockQuotation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9187>)
+### func \(\*InputRichBlockExpandableBlockQuotation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9886>)
 
 ```go
 func (v *InputRichBlockExpandableBlockQuotation) MarshalJSON() ([]byte, error)
@@ -9459,16 +10088,16 @@ func (v *InputRichBlockExpandableBlockQuotation) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockExpandableBlockQuotation with the discriminator field "type" forced to "expandable\_blockquote". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockExpandableBlockQuotation.UnmarshalJSON"></a>
-### func \(\*InputRichBlockExpandableBlockQuotation\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9200>)
+### func \(\*InputRichBlockExpandableBlockQuotation\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9899>)
 
 ```go
 func (m *InputRichBlockExpandableBlockQuotation) UnmarshalJSON(data []byte) error
 ```
 
-UnmarshalJSON decodes InputRichBlockExpandableBlockQuotation by dispatching union\-typed fields \(Text, Credit\) through their concrete UnmarshalXxx helpers.
+UnmarshalJSON decodes InputRichBlockExpandableBlockQuotation by dispatching union\-typed fields \(Blocks, Credit\) through their concrete UnmarshalXxx helpers.
 
 <a name="InputRichBlockFooter"></a>
-## type [InputRichBlockFooter](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8963-L8968>)
+## type [InputRichBlockFooter](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9662-L9667>)
 
 A footer, corresponding to the HTML tag \<footer\>.
 
@@ -9482,7 +10111,7 @@ type InputRichBlockFooter struct {
 ```
 
 <a name="InputRichBlockFooter.MarshalJSON"></a>
-### func \(\*InputRichBlockFooter\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8975>)
+### func \(\*InputRichBlockFooter\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9674>)
 
 ```go
 func (v *InputRichBlockFooter) MarshalJSON() ([]byte, error)
@@ -9491,7 +10120,7 @@ func (v *InputRichBlockFooter) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockFooter with the discriminator field "type" forced to "footer". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockFooter.UnmarshalJSON"></a>
-### func \(\*InputRichBlockFooter\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8988>)
+### func \(\*InputRichBlockFooter\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9687>)
 
 ```go
 func (m *InputRichBlockFooter) UnmarshalJSON(data []byte) error
@@ -9500,7 +10129,7 @@ func (m *InputRichBlockFooter) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes InputRichBlockFooter by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="InputRichBlockList"></a>
-## type [InputRichBlockList](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9081-L9086>)
+## type [InputRichBlockList](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9780-L9785>)
 
 A list of blocks, corresponding to the HTML tag \<ul\> or \<ol\> with multiple nested tags \<li\>.
 
@@ -9514,7 +10143,7 @@ type InputRichBlockList struct {
 ```
 
 <a name="InputRichBlockList.MarshalJSON"></a>
-### func \(\*InputRichBlockList\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9093>)
+### func \(\*InputRichBlockList\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9792>)
 
 ```go
 func (v *InputRichBlockList) MarshalJSON() ([]byte, error)
@@ -9523,7 +10152,7 @@ func (v *InputRichBlockList) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockList with the discriminator field "type" forced to "list". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockListItem"></a>
-## type [InputRichBlockListItem](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8599-L8610>)
+## type [InputRichBlockListItem](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9298-L9309>)
 
 An item of a list to be sent.
 
@@ -9543,7 +10172,7 @@ type InputRichBlockListItem struct {
 ```
 
 <a name="InputRichBlockListItem.UnmarshalJSON"></a>
-### func \(\*InputRichBlockListItem\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8614>)
+### func \(\*InputRichBlockListItem\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9313>)
 
 ```go
 func (m *InputRichBlockListItem) UnmarshalJSON(data []byte) error
@@ -9552,7 +10181,7 @@ func (m *InputRichBlockListItem) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes InputRichBlockListItem by dispatching union\-typed fields \(Blocks\) through their concrete UnmarshalXxx helpers.
 
 <a name="InputRichBlockMap"></a>
-## type [InputRichBlockMap](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9535-L9548>)
+## type [InputRichBlockMap](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10242-L10255>)
 
 A block with a map, corresponding to the custom HTML tag \<tg\-map\>. The map's width and height must not exceed 10000 in total. The width and height ratio must be at most 20.
 
@@ -9574,7 +10203,7 @@ type InputRichBlockMap struct {
 ```
 
 <a name="InputRichBlockMap.MarshalJSON"></a>
-### func \(\*InputRichBlockMap\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9555>)
+### func \(\*InputRichBlockMap\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10262>)
 
 ```go
 func (v *InputRichBlockMap) MarshalJSON() ([]byte, error)
@@ -9583,7 +10212,7 @@ func (v *InputRichBlockMap) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockMap with the discriminator field "type" forced to "map". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockMathematicalExpression"></a>
-## type [InputRichBlockMathematicalExpression](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9033-L9038>)
+## type [InputRichBlockMathematicalExpression](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9732-L9737>)
 
 A block with a mathematical expression in LaTeX format, corresponding to the custom HTML tag \<tg\-math\-block\>.
 
@@ -9597,7 +10226,7 @@ type InputRichBlockMathematicalExpression struct {
 ```
 
 <a name="InputRichBlockMathematicalExpression.MarshalJSON"></a>
-### func \(\*InputRichBlockMathematicalExpression\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9045>)
+### func \(\*InputRichBlockMathematicalExpression\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9744>)
 
 ```go
 func (v *InputRichBlockMathematicalExpression) MarshalJSON() ([]byte, error)
@@ -9606,7 +10235,7 @@ func (v *InputRichBlockMathematicalExpression) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockMathematicalExpression with the discriminator field "type" forced to "mathematical\_expression". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockParagraph"></a>
-## type [InputRichBlockParagraph](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8815-L8820>)
+## type [InputRichBlockParagraph](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9514-L9519>)
 
 A text paragraph, corresponding to the HTML tag \<p\>.
 
@@ -9620,7 +10249,7 @@ type InputRichBlockParagraph struct {
 ```
 
 <a name="InputRichBlockParagraph.MarshalJSON"></a>
-### func \(\*InputRichBlockParagraph\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8827>)
+### func \(\*InputRichBlockParagraph\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9526>)
 
 ```go
 func (v *InputRichBlockParagraph) MarshalJSON() ([]byte, error)
@@ -9629,7 +10258,7 @@ func (v *InputRichBlockParagraph) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockParagraph with the discriminator field "type" forced to "paragraph". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockParagraph.UnmarshalJSON"></a>
-### func \(\*InputRichBlockParagraph\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8840>)
+### func \(\*InputRichBlockParagraph\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9539>)
 
 ```go
 func (m *InputRichBlockParagraph) UnmarshalJSON(data []byte) error
@@ -9638,7 +10267,7 @@ func (m *InputRichBlockParagraph) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes InputRichBlockParagraph by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="InputRichBlockPhoto"></a>
-## type [InputRichBlockPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9671-L9678>)
+## type [InputRichBlockPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10378-L10385>)
 
 A block with a photo, corresponding to the HTML tag \<img\>.
 
@@ -9654,7 +10283,7 @@ type InputRichBlockPhoto struct {
 ```
 
 <a name="InputRichBlockPhoto.MarshalJSON"></a>
-### func \(\*InputRichBlockPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9685>)
+### func \(\*InputRichBlockPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10392>)
 
 ```go
 func (v *InputRichBlockPhoto) MarshalJSON() ([]byte, error)
@@ -9663,7 +10292,7 @@ func (v *InputRichBlockPhoto) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockPhoto with the discriminator field "type" forced to "photo". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockPreformatted"></a>
-## type [InputRichBlockPreformatted](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8913-L8920>)
+## type [InputRichBlockPreformatted](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9612-L9619>)
 
 A preformatted text block, corresponding to the nested HTML tags \<pre\> and \<code\>.
 
@@ -9679,7 +10308,7 @@ type InputRichBlockPreformatted struct {
 ```
 
 <a name="InputRichBlockPreformatted.MarshalJSON"></a>
-### func \(\*InputRichBlockPreformatted\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8927>)
+### func \(\*InputRichBlockPreformatted\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9626>)
 
 ```go
 func (v *InputRichBlockPreformatted) MarshalJSON() ([]byte, error)
@@ -9688,7 +10317,7 @@ func (v *InputRichBlockPreformatted) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockPreformatted with the discriminator field "type" forced to "pre". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockPreformatted.UnmarshalJSON"></a>
-### func \(\*InputRichBlockPreformatted\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8940>)
+### func \(\*InputRichBlockPreformatted\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9639>)
 
 ```go
 func (m *InputRichBlockPreformatted) UnmarshalJSON(data []byte) error
@@ -9697,7 +10326,7 @@ func (m *InputRichBlockPreformatted) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes InputRichBlockPreformatted by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="InputRichBlockPullQuotation"></a>
-## type [InputRichBlockPullQuotation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9233-L9240>)
+## type [InputRichBlockPullQuotation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9940-L9947>)
 
 A quotation with centered text, loosely corresponding to the HTML tag \<aside\>.
 
@@ -9713,7 +10342,7 @@ type InputRichBlockPullQuotation struct {
 ```
 
 <a name="InputRichBlockPullQuotation.MarshalJSON"></a>
-### func \(\*InputRichBlockPullQuotation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9247>)
+### func \(\*InputRichBlockPullQuotation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9954>)
 
 ```go
 func (v *InputRichBlockPullQuotation) MarshalJSON() ([]byte, error)
@@ -9722,7 +10351,7 @@ func (v *InputRichBlockPullQuotation) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockPullQuotation with the discriminator field "type" forced to "pullquote". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockPullQuotation.UnmarshalJSON"></a>
-### func \(\*InputRichBlockPullQuotation\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9260>)
+### func \(\*InputRichBlockPullQuotation\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9967>)
 
 ```go
 func (m *InputRichBlockPullQuotation) UnmarshalJSON(data []byte) error
@@ -9731,7 +10360,7 @@ func (m *InputRichBlockPullQuotation) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes InputRichBlockPullQuotation by dispatching union\-typed fields \(Text, Credit\) through their concrete UnmarshalXxx helpers.
 
 <a name="InputRichBlockSectionHeading"></a>
-## type [InputRichBlockSectionHeading](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8863-L8870>)
+## type [InputRichBlockSectionHeading](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9562-L9569>)
 
 A section heading, corresponding to the HTML tags \<h1\>, \<h2\>, \<h3\>, \<h4\>, \<h5\>, or \<h6\>.
 
@@ -9747,7 +10376,7 @@ type InputRichBlockSectionHeading struct {
 ```
 
 <a name="InputRichBlockSectionHeading.MarshalJSON"></a>
-### func \(\*InputRichBlockSectionHeading\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8877>)
+### func \(\*InputRichBlockSectionHeading\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9576>)
 
 ```go
 func (v *InputRichBlockSectionHeading) MarshalJSON() ([]byte, error)
@@ -9756,7 +10385,7 @@ func (v *InputRichBlockSectionHeading) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockSectionHeading with the discriminator field "type" forced to "heading". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockSectionHeading.UnmarshalJSON"></a>
-### func \(\*InputRichBlockSectionHeading\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8890>)
+### func \(\*InputRichBlockSectionHeading\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9589>)
 
 ```go
 func (m *InputRichBlockSectionHeading) UnmarshalJSON(data []byte) error
@@ -9765,7 +10394,7 @@ func (m *InputRichBlockSectionHeading) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes InputRichBlockSectionHeading by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="InputRichBlockSlideshow"></a>
-## type [InputRichBlockSlideshow](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9351-L9358>)
+## type [InputRichBlockSlideshow](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10058-L10065>)
 
 A slideshow, corresponding to the custom HTML tag \<tg\-slideshow\>.
 
@@ -9781,7 +10410,7 @@ type InputRichBlockSlideshow struct {
 ```
 
 <a name="InputRichBlockSlideshow.MarshalJSON"></a>
-### func \(\*InputRichBlockSlideshow\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9365>)
+### func \(\*InputRichBlockSlideshow\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10072>)
 
 ```go
 func (v *InputRichBlockSlideshow) MarshalJSON() ([]byte, error)
@@ -9790,7 +10419,7 @@ func (v *InputRichBlockSlideshow) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockSlideshow with the discriminator field "type" forced to "slideshow". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockSlideshow.UnmarshalJSON"></a>
-### func \(\*InputRichBlockSlideshow\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9378>)
+### func \(\*InputRichBlockSlideshow\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10085>)
 
 ```go
 func (m *InputRichBlockSlideshow) UnmarshalJSON(data []byte) error
@@ -9799,7 +10428,7 @@ func (m *InputRichBlockSlideshow) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes InputRichBlockSlideshow by dispatching union\-typed fields \(Blocks\) through their concrete UnmarshalXxx helpers.
 
 <a name="InputRichBlockTable"></a>
-## type [InputRichBlockTable](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9409-L9422>)
+## type [InputRichBlockTable](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10116-L10129>)
 
 A table, corresponding to the HTML tag \<table\>.
 
@@ -9821,7 +10450,7 @@ type InputRichBlockTable struct {
 ```
 
 <a name="InputRichBlockTable.MarshalJSON"></a>
-### func \(\*InputRichBlockTable\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9429>)
+### func \(\*InputRichBlockTable\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10136>)
 
 ```go
 func (v *InputRichBlockTable) MarshalJSON() ([]byte, error)
@@ -9830,7 +10459,7 @@ func (v *InputRichBlockTable) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockTable with the discriminator field "type" forced to "table". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockTable.UnmarshalJSON"></a>
-### func \(\*InputRichBlockTable\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9442>)
+### func \(\*InputRichBlockTable\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10149>)
 
 ```go
 func (m *InputRichBlockTable) UnmarshalJSON(data []byte) error
@@ -9839,9 +10468,9 @@ func (m *InputRichBlockTable) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes InputRichBlockTable by dispatching union\-typed fields \(Caption\) through their concrete UnmarshalXxx helpers.
 
 <a name="InputRichBlockThinking"></a>
-## type [InputRichBlockThinking](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9749-L9754>)
+## type [InputRichBlockThinking](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10456-L10461>)
 
-A block with a “Thinking…” placeholder, corresponding to the custom HTML tag \<tg\-thinking\>. The block may be used only in sendRichMessageDraft, therefore it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
+A block with a “Thinking…” placeholder, corresponding to the custom HTML tag \<tg\-thinking\>. The block may be used only in sendRichMessageDraft; therefore, it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
 
 ```go
 type InputRichBlockThinking struct {
@@ -9853,7 +10482,7 @@ type InputRichBlockThinking struct {
 ```
 
 <a name="InputRichBlockThinking.MarshalJSON"></a>
-### func \(\*InputRichBlockThinking\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9761>)
+### func \(\*InputRichBlockThinking\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10468>)
 
 ```go
 func (v *InputRichBlockThinking) MarshalJSON() ([]byte, error)
@@ -9862,7 +10491,7 @@ func (v *InputRichBlockThinking) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockThinking with the discriminator field "type" forced to "thinking". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockThinking.UnmarshalJSON"></a>
-### func \(\*InputRichBlockThinking\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9774>)
+### func \(\*InputRichBlockThinking\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10481>)
 
 ```go
 func (m *InputRichBlockThinking) UnmarshalJSON(data []byte) error
@@ -9871,7 +10500,7 @@ func (m *InputRichBlockThinking) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes InputRichBlockThinking by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="InputRichBlockType"></a>
-## type [InputRichBlockType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L191>)
+## type [InputRichBlockType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L213>)
 
 
 
@@ -9911,7 +10540,7 @@ const (
 ```
 
 <a name="InputRichBlockVideo"></a>
-## type [InputRichBlockVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9697-L9704>)
+## type [InputRichBlockVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10404-L10411>)
 
 A block with a video, corresponding to the HTML tag \<video\>.
 
@@ -9927,7 +10556,7 @@ type InputRichBlockVideo struct {
 ```
 
 <a name="InputRichBlockVideo.MarshalJSON"></a>
-### func \(\*InputRichBlockVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9711>)
+### func \(\*InputRichBlockVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10418>)
 
 ```go
 func (v *InputRichBlockVideo) MarshalJSON() ([]byte, error)
@@ -9936,7 +10565,7 @@ func (v *InputRichBlockVideo) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockVideo with the discriminator field "type" forced to "video". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichBlockVoiceNote"></a>
-## type [InputRichBlockVoiceNote](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9723-L9730>)
+## type [InputRichBlockVoiceNote](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10430-L10437>)
 
 A block with a voice note, corresponding to the HTML tag \<audio\>.
 
@@ -9952,7 +10581,7 @@ type InputRichBlockVoiceNote struct {
 ```
 
 <a name="InputRichBlockVoiceNote.MarshalJSON"></a>
-### func \(\*InputRichBlockVoiceNote\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9737>)
+### func \(\*InputRichBlockVoiceNote\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10444>)
 
 ```go
 func (v *InputRichBlockVoiceNote) MarshalJSON() ([]byte, error)
@@ -9961,7 +10590,7 @@ func (v *InputRichBlockVoiceNote) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputRichBlockVoiceNote with the discriminator field "type" forced to "voice\_note". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputRichMessage"></a>
-## type [InputRichMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5778-L5791>)
+## type [InputRichMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6413-L6426>)
 
 Describes a rich message to be sent. Exactly one of the fields html, markdown, or blocks must be used.
 
@@ -9969,9 +10598,9 @@ Describes a rich message to be sent. Exactly one of the fields html, markdown, o
 type InputRichMessage struct {
     // Optional. Content of the rich message to send described as a list of blocks
     Blocks []InputRichBlock `json:"blocks,omitempty"`
-    // Optional. Content of the rich message to send described using HTML formatting. See rich message formatting options for more details. Use media field to specify the media used in the message.
+    // Optional. Content of the rich message to send described using HTML formatting. See rich message formatting options for more details. Use the media field to specify the media used in the message.
     HTML string `json:"html,omitempty"`
-    // Optional. Content of the rich message to send described using Markdown formatting. See rich message formatting options for more details. Use media field to specify the media used in the message.
+    // Optional. Content of the rich message to send described using Markdown formatting. See rich message formatting options for more details. Use the media field to specify the media used in the message.
     Markdown string `json:"markdown,omitempty"`
     // Optional. List of media that are specified in the markdown or html fields using tg://photo?id=, tg://video?id=, tg://document?id=, and tg://audio?id= links
     Media []InputRichMessageMedia `json:"media,omitempty"`
@@ -9983,7 +10612,7 @@ type InputRichMessage struct {
 ```
 
 <a name="InputRichMessage.UnmarshalJSON"></a>
-### func \(\*InputRichMessage\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5795>)
+### func \(\*InputRichMessage\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6430>)
 
 ```go
 func (m *InputRichMessage) UnmarshalJSON(data []byte) error
@@ -9992,7 +10621,7 @@ func (m *InputRichMessage) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes InputRichMessage by dispatching union\-typed fields \(Blocks\) through their concrete UnmarshalXxx helpers.
 
 <a name="InputRichMessageContent"></a>
-## type [InputRichMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10799-L10802>)
+## type [InputRichMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11514-L11517>)
 
 Represents the content of a rich message to be sent as the result of an inline query.
 
@@ -10004,7 +10633,7 @@ type InputRichMessageContent struct {
 ```
 
 <a name="InputRichMessageMedia"></a>
-## type [InputRichMessageMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5826-L5831>)
+## type [InputRichMessageMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6461-L6466>)
 
 Describes a media element embedded in an outgoing rich message.
 
@@ -10017,8 +10646,30 @@ type InputRichMessageMedia struct {
 }
 ```
 
+<a name="InputSharedWidgetMessageContent"></a>
+## type [InputSharedWidgetMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11638-L11651>)
+
+Represents the content of a message with a shared widget to be sent as the result of an inline query. Currently, widgets can't be sent in response to inline queries in the production environment.
+
+```go
+type InputSharedWidgetMessageContent struct {
+    // Unique identifier of the shared widget created by the bot
+    WidgetID string `json:"widget_id"`
+    // Optional. Data of the widget, which is specific to the message, 0-1024 bytes
+    ChatData string `json:"chat_data,omitempty"`
+    // Optional. Widget caption, 0-1024 characters after entities parsing
+    Caption string `json:"caption,omitempty"`
+    // Optional. Mode for parsing entities in the widget caption. See formatting options for more details.
+    ParseMode ParseMode `json:"parse_mode,omitempty"`
+    // Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
+    CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
+    // Optional. Pass True if the caption must be shown above the widget
+    ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
+}
+```
+
 <a name="InputSticker"></a>
-## type [InputSticker](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5724-L5735>)
+## type [InputSticker](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6359-L6370>)
 
 This object describes a sticker to be added to a sticker set.
 
@@ -10032,13 +10683,13 @@ type InputSticker struct {
     EmojiList []string `json:"emoji_list"`
     // Optional. Position where the mask should be placed on faces. For “mask” stickers only.
     MaskPosition *MaskPosition `json:"mask_position,omitempty"`
-    // Optional. List of 0-20 search keywords for the sticker with total length of up to 64 characters. For “regular” and “custom_emoji” stickers only.
+    // Optional. List of 0-20 search keywords for the sticker with a total length of up to 64 characters. For “regular” and “custom_emoji” stickers only.
     Keywords []string `json:"keywords,omitempty"`
 }
 ```
 
 <a name="InputStickerFormat"></a>
-## type [InputStickerFormat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L220>)
+## type [InputStickerFormat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L242>)
 
 
 
@@ -10057,7 +10708,7 @@ const (
 ```
 
 <a name="InputStoryContent"></a>
-## type [InputStoryContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5577>)
+## type [InputStoryContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6212>)
 
 InputStoryContent is a union type. The following concrete variants implement it:
 
@@ -10073,7 +10724,7 @@ type InputStoryContent interface {
 ```
 
 <a name="UnmarshalInputStoryContent"></a>
-### func [UnmarshalInputStoryContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5587>)
+### func [UnmarshalInputStoryContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6222>)
 
 ```go
 func UnmarshalInputStoryContent(data []byte) (InputStoryContent, error)
@@ -10082,7 +10733,7 @@ func UnmarshalInputStoryContent(data []byte) (InputStoryContent, error)
 UnmarshalInputStoryContent decodes a InputStoryContent from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="InputStoryContentPhoto"></a>
-## type [InputStoryContentPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5610-L5615>)
+## type [InputStoryContentPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6245-L6250>)
 
 Describes a photo to post as a story.
 
@@ -10096,7 +10747,7 @@ type InputStoryContentPhoto struct {
 ```
 
 <a name="InputStoryContentPhoto.MarshalJSON"></a>
-### func \(\*InputStoryContentPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5622>)
+### func \(\*InputStoryContentPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6257>)
 
 ```go
 func (v *InputStoryContentPhoto) MarshalJSON() ([]byte, error)
@@ -10105,7 +10756,7 @@ func (v *InputStoryContentPhoto) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputStoryContentPhoto with the discriminator field "type" forced to "photo". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputStoryContentType"></a>
-## type [InputStoryContentType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L228>)
+## type [InputStoryContentType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L250>)
 
 
 
@@ -10123,7 +10774,7 @@ const (
 ```
 
 <a name="InputStoryContentVideo"></a>
-## type [InputStoryContentVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5634-L5645>)
+## type [InputStoryContentVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6269-L6280>)
 
 Describes a video to post as a story.
 
@@ -10143,7 +10794,7 @@ type InputStoryContentVideo struct {
 ```
 
 <a name="InputStoryContentVideo.MarshalJSON"></a>
-### func \(\*InputStoryContentVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5652>)
+### func \(\*InputStoryContentVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6287>)
 
 ```go
 func (v *InputStoryContentVideo) MarshalJSON() ([]byte, error)
@@ -10152,7 +10803,7 @@ func (v *InputStoryContentVideo) MarshalJSON() ([]byte, error)
 MarshalJSON encodes InputStoryContentVideo with the discriminator field "type" forced to "video". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="InputTextMessageContent"></a>
-## type [InputTextMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10787-L10796>)
+## type [InputTextMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11502-L11511>)
 
 Represents the content of a text message to be sent as the result of an inline query.
 
@@ -10170,7 +10821,7 @@ type InputTextMessageContent struct {
 ```
 
 <a name="InputVenueMessageContent"></a>
-## type [InputVenueMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10821-L10838>)
+## type [InputVenueMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11536-L11553>)
 
 Represents the content of a venue message to be sent as the result of an inline query.
 
@@ -10195,8 +10846,40 @@ type InputVenueMessageContent struct {
 }
 ```
 
+<a name="InputWidgetMessageContent"></a>
+## type [InputWidgetMessageContent](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11612-L11635>)
+
+Represents the content of a message with an HTML widget to be sent as the result of an inline query. Currently, widgets can't be sent in response to inline queries in the production environment.
+
+```go
+type InputWidgetMessageContent struct {
+    // HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level.
+    HTML string `json:"html"`
+    // Optional. Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble.
+    Width *int64 `json:"width,omitempty"`
+    // Optional. Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600.
+    Height *int64 `json:"height,omitempty"`
+    // Optional. Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data.
+    PublicData string `json:"public_data,omitempty"`
+    // Optional. Data of the widget, which is specific to the message, 0-1024 bytes
+    ChatData string `json:"chat_data,omitempty"`
+    // Optional. Widget caption, 0-1024 characters after entities parsing
+    Caption string `json:"caption,omitempty"`
+    // Optional. Mode for parsing entities in the widget caption. See formatting options for more details.
+    ParseMode ParseMode `json:"parse_mode,omitempty"`
+    // Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
+    CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
+    // Optional. Pass True if the caption must be shown above the widget
+    ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
+    // Optional. Pass True to allow the widget to send queries to the bot
+    AllowQueries *bool `json:"allow_queries,omitempty"`
+    // Optional. Pass True to create a shared widget. Each message sent from the result creates a separate shared widget, whose identifier is received by the bot only in the field widget_id of queries from the widget. To send an existing shared widget in response to an inline query, use InputSharedWidgetMessageContent instead.
+    IsShared *bool `json:"is_shared,omitempty"`
+}
+```
+
 <a name="Invoice"></a>
-## type [Invoice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10920-L10931>)
+## type [Invoice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11677-L11688>)
 
 This object contains basic information about an invoice.
 
@@ -10210,13 +10893,13 @@ type Invoice struct {
     StartParameter string `json:"start_parameter"`
     // Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars
     Currency string `json:"currency"`
-    // Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45 pass amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+    // Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45, total_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
     TotalAmount int64 `json:"total_amount"`
 }
 ```
 
 <a name="KeyboardButton"></a>
-## type [KeyboardButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2581-L2602>)
+## type [KeyboardButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2730-L2751>)
 
 This object represents one button of the reply keyboard. At most one of the fields other than text, icon\_custom\_emoji\_id, and style must be used to specify the type of the button. For simple text buttons, String can be used instead of this object to specify the button text.
 
@@ -10232,7 +10915,7 @@ type KeyboardButton struct {
     RequestUsers *KeyboardButtonRequestUsers `json:"request_users,omitempty"`
     // Optional. If specified, pressing the button will open a list of suitable chats. Tapping on a chat will send its identifier to the bot in a “chat_shared” service message. Available in private chats only.
     RequestChat *KeyboardButtonRequestChat `json:"request_chat,omitempty"`
-    // Optional. If specified, pressing the button will ask the user to create and share a bot that will be managed by the current bot. Available for bots that enabled management of other bots in the @BotFather Mini App. Available in private chats only.
+    // Optional. If specified, pressing the button will ask the user to create and share a bot that will be managed by the current bot. Available for bots that enabled management of other bots in the @BotFather Mini App or using the parameter can_manage_bots of the method setMySettings. Available in private chats only.
     RequestManagedBot *KeyboardButtonRequestManagedBot `json:"request_managed_bot,omitempty"`
     // Optional. If True, the user's phone number will be sent as a contact when the button is pressed. Available in private chats only.
     RequestContact *bool `json:"request_contact,omitempty"`
@@ -10246,9 +10929,9 @@ type KeyboardButton struct {
 ```
 
 <a name="KeyboardButtonPollType"></a>
-## type [KeyboardButtonPollType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2659-L2662>)
+## type [KeyboardButtonPollType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2808-L2811>)
 
-This object represents type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
+This object represents the type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
 
 ```go
 type KeyboardButtonPollType struct {
@@ -10258,9 +10941,9 @@ type KeyboardButtonPollType struct {
 ```
 
 <a name="KeyboardButtonRequestChat"></a>
-## type [KeyboardButtonRequestChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2623-L2646>)
+## type [KeyboardButtonRequestChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2772-L2795>)
 
-This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted requested rights in the chat if appropriate. More about requesting chats ».
+This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted the requested rights in the chat if appropriate. More about requesting chats ».
 
 ```go
 type KeyboardButtonRequestChat struct {
@@ -10290,7 +10973,7 @@ type KeyboardButtonRequestChat struct {
 ```
 
 <a name="KeyboardButtonRequestManagedBot"></a>
-## type [KeyboardButtonRequestManagedBot](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2649-L2656>)
+## type [KeyboardButtonRequestManagedBot](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2798-L2805>)
 
 This object defines the parameters for the creation of a managed bot. Information about the created bot will be shared with the bot using the update managed\_bot and a Message with the field managed\_bot\_created.
 
@@ -10300,13 +10983,13 @@ type KeyboardButtonRequestManagedBot struct {
     RequestID int64 `json:"request_id"`
     // Optional. Suggested name for the bot
     SuggestedName string `json:"suggested_name,omitempty"`
-    // Optional. Suggested username for the bot
+    // Optional. Suggested username for the bot. The username must end with “bot”. If the user creating the bot has a Telegram Premium subscription, then the username can also end with “agent”, “ai”, “app”, “game”, or “gay”; in this case, the username will be assigned to the bot as a secondary username, and a regular username ending with “bot” will be assigned to the bot automatically.
     SuggestedUsername string `json:"suggested_username,omitempty"`
 }
 ```
 
 <a name="KeyboardButtonRequestUsers"></a>
-## type [KeyboardButtonRequestUsers](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2605-L2620>)
+## type [KeyboardButtonRequestUsers](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2754-L2769>)
 
 This object defines the criteria used to request suitable users. Information about the selected users will be shared with the bot when the corresponding button is pressed. More about requesting users »
 
@@ -10330,7 +11013,7 @@ type KeyboardButtonRequestUsers struct {
 ```
 
 <a name="KeyboardButtonStyle"></a>
-## type [KeyboardButtonStyle](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L235>)
+## type [KeyboardButtonStyle](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L257>)
 
 
 
@@ -10349,7 +11032,7 @@ const (
 ```
 
 <a name="LabeledPrice"></a>
-## type [LabeledPrice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10912-L10917>)
+## type [LabeledPrice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11669-L11674>)
 
 This object represents a portion of the price for goods or services.
 
@@ -10357,13 +11040,13 @@ This object represents a portion of the price for goods or services.
 type LabeledPrice struct {
     // Portion label
     Label string `json:"label"`
-    // Price of the product in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45 pass amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+    // Price of the product in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45 pass amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
     Amount int64 `json:"amount"`
 }
 ```
 
 <a name="LeaveChatParams"></a>
-## type [LeaveChatParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2742-L2745>)
+## type [LeaveChatParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2850-L2853>)
 
 LeaveChatParams is the parameter set for LeaveChat.
 
@@ -10377,7 +11060,7 @@ type LeaveChatParams struct {
 ```
 
 <a name="Link"></a>
-## type [Link](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1332-L1335>)
+## type [Link](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1463-L1466>)
 
 Represents an HTTP link.
 
@@ -10389,7 +11072,7 @@ type Link struct {
 ```
 
 <a name="LinkPreviewOptions"></a>
-## type [LinkPreviewOptions](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2480-L2491>)
+## type [LinkPreviewOptions](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2629-L2640>)
 
 Describes the options used for link preview generation.
 
@@ -10409,7 +11092,7 @@ type LinkPreviewOptions struct {
 ```
 
 <a name="LivePhoto"></a>
-## type [LivePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1020-L1037>)
+## type [LivePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1135-L1152>)
 
 This object represents a live photo.
 
@@ -10417,9 +11100,9 @@ This object represents a live photo.
 type LivePhoto struct {
     // Optional. Available sizes of the corresponding static photo
     Photo []PhotoSize `json:"photo,omitempty"`
-    // Identifier for the video file which can be used to download or reuse the file
+    // Identifier for the video file, which can be used to download or reuse the file
     FileID string `json:"file_id"`
-    // Unique identifier for the video file which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
+    // Unique identifier for the video file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
     FileUniqueID string `json:"file_unique_id"`
     // Video width as defined by the sender
     Width int64 `json:"width"`
@@ -10429,13 +11112,13 @@ type LivePhoto struct {
     Duration int64 `json:"duration"`
     // Optional. MIME type of the file as defined by the sender
     MimeType string `json:"mime_type,omitempty"`
-    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
     FileSize *int64 `json:"file_size,omitempty"`
 }
 ```
 
 <a name="Location"></a>
-## type [Location](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1684-L1697>)
+## type [Location](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1815-L1828>)
 
 This object represents a point on the map.
 
@@ -10449,7 +11132,7 @@ type Location struct {
     HorizontalAccuracy *float64 `json:"horizontal_accuracy,omitempty"`
     // Optional. Time relative to the message sending date, during which the location can be updated; in seconds. For active live locations only.
     LivePeriod *int64 `json:"live_period,omitempty"`
-    // Optional. The direction in which user is moving, in degrees; 1-360. For active live locations only.
+    // Optional. The direction in which the user is moving, in degrees; 1-360. For active live locations only.
     Heading *int64 `json:"heading,omitempty"`
     // Optional. The maximum distance for proximity alerts about approaching another chat member, in meters. For sent live locations only.
     ProximityAlertRadius *int64 `json:"proximity_alert_radius,omitempty"`
@@ -10457,7 +11140,7 @@ type Location struct {
 ```
 
 <a name="LocationAddress"></a>
-## type [LocationAddress](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3365-L3374>)
+## type [LocationAddress](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4000-L4009>)
 
 Describes the physical address of a location.
 
@@ -10479,7 +11162,7 @@ type LocationAddress struct {
 
 LogOutParams is the parameter set for LogOut.
 
-Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally, otherwise there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log in back to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.
+Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally; otherwise, there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log back in to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.
 
 ```go
 type LogOutParams struct {
@@ -10487,7 +11170,7 @@ type LogOutParams struct {
 ```
 
 <a name="LoginUrl"></a>
-## type [LoginUrl](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2714-L2723>)
+## type [LoginUrl](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2863-L2872>)
 
 This object represents a parameter of the inline keyboard button used to automatically authorize a user. It serves as a great replacement for the Telegram Login Widget when the user is coming from Telegram. All the user needs to do is tap/click a button and confirm that they want to log in: Sample bot: @DiscussBot
 
@@ -10505,7 +11188,7 @@ type LoginUrl struct {
 ```
 
 <a name="ManagedBotCreated"></a>
-## type [ManagedBotCreated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1742-L1745>)
+## type [ManagedBotCreated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1873-L1876>)
 
 This object contains information about the bot that was created to be managed by the current bot.
 
@@ -10517,7 +11200,7 @@ type ManagedBotCreated struct {
 ```
 
 <a name="ManagedBotUpdated"></a>
-## type [ManagedBotUpdated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1748-L1753>)
+## type [ManagedBotUpdated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1879-L1884>)
 
 This object contains information about the creation, token update, or owner update of a bot that is managed by the current bot.
 
@@ -10525,13 +11208,13 @@ This object contains information about the creation, token update, or owner upda
 type ManagedBotUpdated struct {
     // User that created the bot
     User User `json:"user"`
-    // Information about the bot. Token of the bot can be fetched using the method getManagedBotToken.
+    // Information about the bot. The token of the bot can be fetched using the method getManagedBotToken.
     Bot User `json:"bot"`
 }
 ```
 
 <a name="MaskPosition"></a>
-## type [MaskPosition](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5712-L5721>)
+## type [MaskPosition](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6347-L6356>)
 
 This object describes the position on faces where a mask should be placed by default.
 
@@ -10539,7 +11222,7 @@ This object describes the position on faces where a mask should be placed by def
 type MaskPosition struct {
     // The part of the face relative to which the mask should be placed. One of “forehead”, “eyes”, “mouth”, or “chin”.
     Point MaskPositionPoint `json:"point"`
-    // Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example, choosing -1.0 will place mask just to the left of the default mask position.
+    // Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example, choosing -1.0 will place the mask just to the left of the default mask position.
     XShift float64 `json:"x_shift"`
     // Shift by Y-axis measured in heights of the mask scaled to the face size, from top to bottom. For example, 1.0 will place the mask just below the default mask position.
     YShift float64 `json:"y_shift"`
@@ -10549,7 +11232,7 @@ type MaskPosition struct {
 ```
 
 <a name="MaskPositionPoint"></a>
-## type [MaskPositionPoint](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L243>)
+## type [MaskPositionPoint](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L265>)
 
 
 
@@ -10569,7 +11252,7 @@ const (
 ```
 
 <a name="MaybeInaccessibleMessage"></a>
-## type [MaybeInaccessibleMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L605>)
+## type [MaybeInaccessibleMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L649>)
 
 MaybeInaccessibleMessage is a union type. The following concrete variants implement it:
 
@@ -10585,7 +11268,7 @@ type MaybeInaccessibleMessage interface {
 ```
 
 <a name="UnmarshalMaybeInaccessibleMessage"></a>
-### func [UnmarshalMaybeInaccessibleMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L617>)
+### func [UnmarshalMaybeInaccessibleMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L661>)
 
 ```go
 func UnmarshalMaybeInaccessibleMessage(data []byte) (MaybeInaccessibleMessage, error)
@@ -10596,7 +11279,7 @@ UnmarshalMaybeInaccessibleMessage decodes a JSON object into the correct MaybeIn
 <a name="MeCache"></a>
 ## type [MeCache](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/me.go#L17-L20>)
 
-MeCache caches the result of GetMe across calls. Construct one per Bot and call Get to retrieve the cached User on subsequent invocations.
+MeCache caches the result of GetMe across calls. Construct one per Bot and call Get to retrieve the cached BotFullInfo on subsequent invocations.
 
 ```
 var meCache api.MeCache
@@ -10615,10 +11298,10 @@ type MeCache struct {
 ### func \(\*MeCache\) [Get](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/me.go#L24>)
 
 ```go
-func (c *MeCache) Get(ctx context.Context, b *client.Bot) (*User, error)
+func (c *MeCache) Get(ctx context.Context, b *client.Bot) (*BotFullInfo, error)
 ```
 
-Get returns the User from a cached GetMe call. If the cache is empty, it calls GetMe and populates the cache on success.
+Get returns the BotFullInfo from a cached GetMe call. If the cache is empty, it calls GetMe and populates the cache on success.
 
 <a name="MeCache.Reset"></a>
 ### func \(\*MeCache\) [Reset](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/me.go#L46>)
@@ -10630,7 +11313,7 @@ func (c *MeCache) Reset()
 Reset clears the cache. Useful in tests or after the bot's identity is known to have changed \(very rare\).
 
 <a name="MenuButton"></a>
-## type [MenuButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4514>)
+## type [MenuButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5149>)
 
 MenuButton is a union type. The following concrete variants implement it:
 
@@ -10647,7 +11330,7 @@ type MenuButton interface {
 ```
 
 <a name="GetChatMenuButton"></a>
-### func [GetChatMenuButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3445>)
+### func [GetChatMenuButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3626>)
 
 ```go
 func GetChatMenuButton(ctx context.Context, b *client.Bot, p *GetChatMenuButtonParams) (MenuButton, error)
@@ -10658,7 +11341,7 @@ GetChatMenuButton calls the getChatMenuButton Telegram Bot API method.
 Use this method to get the current value of the bot's menu button in a private chat, or the default menu button. Returns MenuButton on success.
 
 <a name="UnmarshalMenuButton"></a>
-### func [UnmarshalMenuButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4527>)
+### func [UnmarshalMenuButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5162>)
 
 ```go
 func UnmarshalMenuButton(data []byte) (MenuButton, error)
@@ -10667,7 +11350,7 @@ func UnmarshalMenuButton(data []byte) (MenuButton, error)
 UnmarshalMenuButton decodes a MenuButton from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="MenuButtonCommands"></a>
-## type [MenuButtonCommands](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4552-L4555>)
+## type [MenuButtonCommands](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5187-L5190>)
 
 Represents a menu button, which opens the bot's list of commands.
 
@@ -10679,7 +11362,7 @@ type MenuButtonCommands struct {
 ```
 
 <a name="MenuButtonCommands.MarshalJSON"></a>
-### func \(\*MenuButtonCommands\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4562>)
+### func \(\*MenuButtonCommands\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5197>)
 
 ```go
 func (v *MenuButtonCommands) MarshalJSON() ([]byte, error)
@@ -10688,7 +11371,7 @@ func (v *MenuButtonCommands) MarshalJSON() ([]byte, error)
 MarshalJSON encodes MenuButtonCommands with the discriminator field "type" forced to "commands". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="MenuButtonDefault"></a>
-## type [MenuButtonDefault](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4600-L4603>)
+## type [MenuButtonDefault](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5235-L5238>)
 
 Describes that no specific value for the menu button was set.
 
@@ -10700,7 +11383,7 @@ type MenuButtonDefault struct {
 ```
 
 <a name="MenuButtonDefault.MarshalJSON"></a>
-### func \(\*MenuButtonDefault\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4610>)
+### func \(\*MenuButtonDefault\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5245>)
 
 ```go
 func (v *MenuButtonDefault) MarshalJSON() ([]byte, error)
@@ -10709,7 +11392,7 @@ func (v *MenuButtonDefault) MarshalJSON() ([]byte, error)
 MarshalJSON encodes MenuButtonDefault with the discriminator field "type" forced to "default". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="MenuButtonType"></a>
-## type [MenuButtonType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L252>)
+## type [MenuButtonType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L274>)
 
 
 
@@ -10728,7 +11411,7 @@ const (
 ```
 
 <a name="MenuButtonWebApp"></a>
-## type [MenuButtonWebApp](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4574-L4581>)
+## type [MenuButtonWebApp](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5209-L5216>)
 
 Represents a menu button, which launches a Web App.
 
@@ -10744,7 +11427,7 @@ type MenuButtonWebApp struct {
 ```
 
 <a name="MenuButtonWebApp.MarshalJSON"></a>
-### func \(\*MenuButtonWebApp\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4588>)
+### func \(\*MenuButtonWebApp\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5223>)
 
 ```go
 func (v *MenuButtonWebApp) MarshalJSON() ([]byte, error)
@@ -10753,7 +11436,7 @@ func (v *MenuButtonWebApp) MarshalJSON() ([]byte, error)
 MarshalJSON encodes MenuButtonWebApp with the discriminator field "type" forced to "web\_app". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="Message"></a>
-## type [Message](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L306-L547>)
+## type [Message](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L344-L591>)
 
 This object represents a message.
 
@@ -10859,11 +11542,13 @@ type Message struct {
     VideoNote *VideoNote `json:"video_note,omitempty"`
     // Optional. Message is a voice message, information about the file
     Voice *Voice `json:"voice,omitempty"`
-    // Optional. Caption for the animation, audio, document, paid media, photo, video or voice
+    // Optional. Message is an HTML widget, information about the widget
+    Widget *Widget `json:"widget,omitempty"`
+    // Optional. Caption for the animation, audio, document, live photo, paid media, photo, video, voice, or widget
     Caption string `json:"caption,omitempty"`
     // Optional. For messages with a caption, special entities like usernames, URLs, bot commands, etc. that appear in the caption
     CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
-    // Optional. True, if the caption must be shown above the message media
+    // Optional. True, if the caption must be shown above the message media or the widget
     ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
     // Optional. True, if the message media is covered by a spoiler animation
     HasMediaSpoiler *bool `json:"has_media_spoiler,omitempty"`
@@ -10891,21 +11576,21 @@ type Message struct {
     ChatOwnerChanged *ChatOwnerChanged `json:"chat_owner_changed,omitempty"`
     // Optional. A chat title was changed to this value
     NewChatTitle string `json:"new_chat_title,omitempty"`
-    // Optional. A chat photo was change to this value
+    // Optional. A chat photo was changed to this value
     NewChatPhoto []PhotoSize `json:"new_chat_photo,omitempty"`
     // Optional. Service message: the chat photo was deleted
     DeleteChatPhoto *bool `json:"delete_chat_photo,omitempty"`
     // Optional. Service message: the group has been created
     GroupChatCreated *bool `json:"group_chat_created,omitempty"`
-    // Optional. Service message: the supergroup has been created. This field can't be received in a message coming through updates, because bot can't be a member of a supergroup when it is created. It can only be found in reply_to_message if someone replies to a very first message in a directly created supergroup.
+    // Optional. Service message: the supergroup has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a supergroup when it is created. It can only be found in reply_to_message if someone replies to the very first message in a directly created supergroup.
     SupergroupChatCreated *bool `json:"supergroup_chat_created,omitempty"`
-    // Optional. Service message: the channel has been created. This field can't be received in a message coming through updates, because bot can't be a member of a channel when it is created. It can only be found in reply_to_message if someone replies to a very first message in a channel.
+    // Optional. Service message: the channel has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a channel when it is created. It can only be found in reply_to_message if someone replies to the very first message in a channel.
     ChannelChatCreated *bool `json:"channel_chat_created,omitempty"`
     // Optional. Service message: auto-delete timer settings changed in the chat
     MessageAutoDeleteTimerChanged *MessageAutoDeleteTimerChanged `json:"message_auto_delete_timer_changed,omitempty"`
-    // Optional. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+    // Optional. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
     MigrateToChatID *int64 `json:"migrate_to_chat_id,omitempty"`
-    // Optional. The supergroup has been migrated from a group with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+    // Optional. The supergroup has been migrated from a group with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
     MigrateFromChatID *int64 `json:"migrate_from_chat_id,omitempty"`
     // Optional. Specified message was pinned. Note that the Message object in this field will not contain further reply_to_message fields even if it itself is a reply.
     PinnedMessage MaybeInaccessibleMessage `json:"pinned_message,omitempty"`
@@ -10927,7 +11612,7 @@ type Message struct {
     GiftUpgradeSent *GiftInfo `json:"gift_upgrade_sent,omitempty"`
     // Optional. The domain name of the website on which the user has logged in. More about Telegram Login »
     ConnectedWebsite string `json:"connected_website,omitempty"`
-    // Optional. Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess
+    // Optional. Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess, or the user was invited to the private chat with the bot by the owner of the bot
     WriteAccessAllowed *WriteAccessAllowed `json:"write_access_allowed,omitempty"`
     // Optional. Telegram Passport data
     PassportData *PassportData `json:"passport_data,omitempty"`
@@ -10973,6 +11658,8 @@ type Message struct {
     ManagedBotCreated *ManagedBotCreated `json:"managed_bot_created,omitempty"`
     // Optional. Service message: the price for paid messages has changed in the chat
     PaidMessagePriceChanged *PaidMessagePriceChanged `json:"paid_message_price_changed,omitempty"`
+    // Optional. Service message: the sender of the message used a link of the other user, which allows sending messages to the user without paying Telegram Stars
+    PaidMessagesWaived *PaidMessagesWaived `json:"paid_messages_waived,omitempty"`
     // Optional. Service message: answer option was added to a poll
     PollOptionAdded *PollOptionAdded `json:"poll_option_added,omitempty"`
     // Optional. Service message: answer option was deleted from a poll
@@ -10987,6 +11674,8 @@ type Message struct {
     SuggestedPostPaid *SuggestedPostPaid `json:"suggested_post_paid,omitempty"`
     // Optional. Service message: payment for a suggested post was refunded
     SuggestedPostRefunded *SuggestedPostRefunded `json:"suggested_post_refunded,omitempty"`
+    // Optional. Service message: a transfer with a TON wallet
+    TonWalletTransfer *TonWalletTransfer `json:"ton_wallet_transfer,omitempty"`
     // Optional. Service message: video chat scheduled
     VideoChatScheduled *VideoChatScheduled `json:"video_chat_scheduled,omitempty"`
     // Optional. Service message: video chat started
@@ -11003,7 +11692,7 @@ type Message struct {
 ```
 
 <a name="EditMessageChecklist"></a>
-### func [EditMessageChecklist](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4312>)
+### func [EditMessageChecklist](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4533>)
 
 ```go
 func EditMessageChecklist(ctx context.Context, b *client.Bot, p *EditMessageChecklistParams) (*Message, error)
@@ -11025,7 +11714,7 @@ ForwardMessage calls the forwardMessage Telegram Bot API method.
 Use this method to forward messages of any kind. Service messages and messages with protected content can't be forwarded. On success, the sent Message is returned.
 
 <a name="GetUserPersonalChatMessages"></a>
-### func [GetUserPersonalChatMessages](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2851>)
+### func [GetUserPersonalChatMessages](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2972>)
 
 ```go
 func GetUserPersonalChatMessages(ctx context.Context, b *client.Bot, p *GetUserPersonalChatMessagesParams) ([]Message, error)
@@ -11036,7 +11725,7 @@ GetUserPersonalChatMessages calls the getUserPersonalChatMessages Telegram Bot A
 Use this method to get the last messages from the personal chat \(i.e., the chat currently added to their profile\) of a given user. On success, an Array of Message objects is returned.
 
 <a name="SendAnimation"></a>
-### func [SendAnimation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1287>)
+### func [SendAnimation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1299>)
 
 ```go
 func SendAnimation(ctx context.Context, b *client.Bot, p *SendAnimationParams) (*Message, error)
@@ -11044,10 +11733,10 @@ func SendAnimation(ctx context.Context, b *client.Bot, p *SendAnimationParams) (
 
 SendAnimation calls the sendAnimation Telegram Bot API method.
 
-Use this method to send animation files \(GIF or H.264/MPEG\-4 AVC video without sound\). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send animation files \(GIF or H.264/MPEG\-4 AVC video without sound\). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed in the future.
 
 <a name="SendAudio"></a>
-### func [SendAudio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L799>)
+### func [SendAudio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L805>)
 
 ```go
 func SendAudio(ctx context.Context, b *client.Bot, p *SendAudioParams) (*Message, error)
@@ -11055,10 +11744,10 @@ func SendAudio(ctx context.Context, b *client.Bot, p *SendAudioParams) (*Message
 
 SendAudio calls the sendAudio Telegram Bot API method.
 
-Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size, this limit may be changed in the future. For sending voice messages, use the sendVoice method instead.
+Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size; this limit may be changed in the future. For sending voice messages, use the sendVoice method instead.
 
 <a name="SendChecklist"></a>
-### func [SendChecklist](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2003>)
+### func [SendChecklist](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2111>)
 
 ```go
 func SendChecklist(ctx context.Context, b *client.Bot, p *SendChecklistParams) (*Message, error)
@@ -11069,7 +11758,7 @@ SendChecklist calls the sendChecklist Telegram Bot API method.
 Use this method to send a checklist on behalf of a connected business account. On success, the sent Message is returned.
 
 <a name="SendContact"></a>
-### func [SendContact](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1893>)
+### func [SendContact](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2001>)
 
 ```go
 func SendContact(ctx context.Context, b *client.Bot, p *SendContactParams) (*Message, error)
@@ -11080,7 +11769,7 @@ SendContact calls the sendContact Telegram Bot API method.
 Use this method to send phone contacts. On success, the sent Message is returned.
 
 <a name="SendDice"></a>
-### func [SendDice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2040>)
+### func [SendDice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2148>)
 
 ```go
 func SendDice(ctx context.Context, b *client.Bot, p *SendDiceParams) (*Message, error)
@@ -11091,7 +11780,7 @@ SendDice calls the sendDice Telegram Bot API method.
 Use this method to send an animated emoji that will display a random value. On success, the sent Message is returned.
 
 <a name="SendDocument"></a>
-### func [SendDocument](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L941>)
+### func [SendDocument](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L949>)
 
 ```go
 func SendDocument(ctx context.Context, b *client.Bot, p *SendDocumentParams) (*Message, error)
@@ -11099,10 +11788,10 @@ func SendDocument(ctx context.Context, b *client.Bot, p *SendDocumentParams) (*M
 
 SendDocument calls the sendDocument Telegram Bot API method.
 
-Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.
 
 <a name="SendGame"></a>
-### func [SendGame](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5437>)
+### func [SendGame](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5702>)
 
 ```go
 func SendGame(ctx context.Context, b *client.Bot, p *SendGameParams) (*Message, error)
@@ -11113,7 +11802,7 @@ SendGame calls the sendGame Telegram Bot API method.
 Use this method to send a game. On success, the sent Message is returned.
 
 <a name="SendInvoice"></a>
-### func [SendInvoice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5222>)
+### func [SendInvoice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5487>)
 
 ```go
 func SendInvoice(ctx context.Context, b *client.Bot, p *SendInvoiceParams) (*Message, error)
@@ -11124,7 +11813,7 @@ SendInvoice calls the sendInvoice Telegram Bot API method.
 Use this method to send invoices. On success, the sent Message is returned.
 
 <a name="SendLivePhoto"></a>
-### func [SendLivePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L645>)
+### func [SendLivePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L649>)
 
 ```go
 func SendLivePhoto(ctx context.Context, b *client.Bot, p *SendLivePhotoParams) (*Message, error)
@@ -11135,7 +11824,7 @@ SendLivePhoto calls the sendLivePhoto Telegram Bot API method.
 Use this method to send live photos. On success, the sent Message is returned.
 
 <a name="SendLocation"></a>
-### func [SendLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1795>)
+### func [SendLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1903>)
 
 ```go
 func SendLocation(ctx context.Context, b *client.Bot, p *SendLocationParams) (*Message, error)
@@ -11143,10 +11832,10 @@ func SendLocation(ctx context.Context, b *client.Bot, p *SendLocationParams) (*M
 
 SendLocation calls the sendLocation Telegram Bot API method.
 
-Use this method to send point on the map. On success, the sent Message is returned.
+Use this method to send a point on the map. On success, the sent Message is returned.
 
 <a name="SendMediaGroup"></a>
-### func [SendMediaGroup](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1746>)
+### func [SendMediaGroup](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1854>)
 
 ```go
 func SendMediaGroup(ctx context.Context, b *client.Bot, p *SendMediaGroupParams) ([]Message, error)
@@ -11154,7 +11843,7 @@ func SendMediaGroup(ctx context.Context, b *client.Bot, p *SendMediaGroupParams)
 
 SendMediaGroup calls the sendMediaGroup Telegram Bot API method.
 
-Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
+Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
 
 <a name="SendMessage"></a>
 ### func [SendMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L227>)
@@ -11168,7 +11857,7 @@ SendMessage calls the sendMessage Telegram Bot API method.
 Use this method to send text messages. On success, the sent Message is returned.
 
 <a name="SendPaidMedia"></a>
-### func [SendPaidMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1666>)
+### func [SendPaidMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1774>)
 
 ```go
 func SendPaidMedia(ctx context.Context, b *client.Bot, p *SendPaidMediaParams) (*Message, error)
@@ -11179,7 +11868,7 @@ SendPaidMedia calls the sendPaidMedia Telegram Bot API method.
 Use this method to send paid media. On success, the sent Message is returned.
 
 <a name="SendPhoto"></a>
-### func [SendPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L498>)
+### func [SendPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L500>)
 
 ```go
 func SendPhoto(ctx context.Context, b *client.Bot, p *SendPhotoParams) (*Message, error)
@@ -11190,7 +11879,7 @@ SendPhoto calls the sendPhoto Telegram Bot API method.
 Use this method to send photos. On success, the sent Message is returned.
 
 <a name="SendPoll"></a>
-### func [SendPoll](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1974>)
+### func [SendPoll](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2082>)
 
 ```go
 func SendPoll(ctx context.Context, b *client.Bot, p *SendPollParams) (*Message, error)
@@ -11201,7 +11890,7 @@ SendPoll calls the sendPoll Telegram Bot API method.
 Use this method to send a native poll. On success, the sent Message is returned.
 
 <a name="SendRichMessage"></a>
-### func [SendRichMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5097>)
+### func [SendRichMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5362>)
 
 ```go
 func SendRichMessage(ctx context.Context, b *client.Bot, p *SendRichMessageParams) (*Message, error)
@@ -11211,8 +11900,19 @@ SendRichMessage calls the sendRichMessage Telegram Bot API method.
 
 Use this method to send rich messages. If the message contains a block with a media element, then the bot must have the right to send the media to the chat. On success, the sent Message is returned.
 
+<a name="SendSharedWidget"></a>
+### func [SendSharedWidget](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1655>)
+
+```go
+func SendSharedWidget(ctx context.Context, b *client.Bot, p *SendSharedWidgetParams) (*Message, error)
+```
+
+SendSharedWidget calls the sendSharedWidget Telegram Bot API method.
+
+Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
+
 <a name="SendSticker"></a>
-### func [SendSticker](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4732>)
+### func [SendSticker](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4997>)
 
 ```go
 func SendSticker(ctx context.Context, b *client.Bot, p *SendStickerParams) (*Message, error)
@@ -11223,7 +11923,7 @@ SendSticker calls the sendSticker Telegram Bot API method.
 Use this method to send static .WEBP, animated .TGS, or video .WEBM stickers. On success, the sent Message is returned.
 
 <a name="SendVenue"></a>
-### func [SendVenue](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1848>)
+### func [SendVenue](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1956>)
 
 ```go
 func SendVenue(ctx context.Context, b *client.Bot, p *SendVenueParams) (*Message, error)
@@ -11234,7 +11934,7 @@ SendVenue calls the sendVenue Telegram Bot API method.
 Use this method to send information about a venue. On success, the sent Message is returned.
 
 <a name="SendVideo"></a>
-### func [SendVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1125>)
+### func [SendVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1135>)
 
 ```go
 func SendVideo(ctx context.Context, b *client.Bot, p *SendVideoParams) (*Message, error)
@@ -11242,10 +11942,10 @@ func SendVideo(ctx context.Context, b *client.Bot, p *SendVideoParams) (*Message
 
 SendVideo calls the sendVideo Telegram Bot API method.
 
-Use this method to send video files, Telegram clients support MPEG4 videos \(other formats may be sent as Document\). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send video files; Telegram clients support MPEG4 videos \(other formats may be sent as Document\). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size; this limit may be changed in the future.
 
 <a name="SendVideoNote"></a>
-### func [SendVideoNote](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1547>)
+### func [SendVideoNote](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1563>)
 
 ```go
 func SendVideoNote(ctx context.Context, b *client.Bot, p *SendVideoNoteParams) (*Message, error)
@@ -11253,10 +11953,10 @@ func SendVideoNote(ctx context.Context, b *client.Bot, p *SendVideoNoteParams) (
 
 SendVideoNote calls the sendVideoNote Telegram Bot API method.
 
-Use this method to send a rounded square MPEG4 video of up to 1 minute long. On success, the sent Message is returned.
+Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent Message is returned.
 
 <a name="SendVoice"></a>
-### func [SendVoice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1417>)
+### func [SendVoice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1431>)
 
 ```go
 func SendVoice(ctx context.Context, b *client.Bot, p *SendVoiceParams) (*Message, error)
@@ -11264,7 +11964,18 @@ func SendVoice(ctx context.Context, b *client.Bot, p *SendVoiceParams) (*Message
 
 SendVoice calls the sendVoice Telegram Bot API method.
 
-Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format \(other formats may be sent as Audio or Document\). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format \(other formats may be sent as Audio or Document\). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.
+
+<a name="SendWidget"></a>
+### func [SendWidget](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1614>)
+
+```go
+func SendWidget(ctx context.Context, b *client.Bot, p *SendWidgetParams) (*Message, error)
+```
+
+SendWidget calls the sendWidget Telegram Bot API method.
+
+Use this method to send a message with an HTML widget. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
 
 <a name="Message.GetSender"></a>
 ### func \(\*Message\) [GetSender](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/sender.go#L52>)
@@ -11276,7 +11987,7 @@ func (m *Message) GetSender() *Sender
 GetSender constructs a Sender for a Message. The result is never nil.
 
 <a name="Message.UnmarshalJSON"></a>
-### func \(\*Message\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L551>)
+### func \(\*Message\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L595>)
 
 ```go
 func (m *Message) UnmarshalJSON(data []byte) error
@@ -11285,7 +11996,7 @@ func (m *Message) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes Message by dispatching union\-typed fields \(ForwardOrigin, PinnedMessage\) through their concrete UnmarshalXxx helpers.
 
 <a name="MessageAutoDeleteTimerChanged"></a>
-## type [MessageAutoDeleteTimerChanged](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1736-L1739>)
+## type [MessageAutoDeleteTimerChanged](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1867-L1870>)
 
 This object represents a service message about a change in auto\-delete timer settings.
 
@@ -11297,19 +12008,19 @@ type MessageAutoDeleteTimerChanged struct {
 ```
 
 <a name="MessageEntity"></a>
-## type [MessageEntity](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L639-L658>)
+## type [MessageEntity](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L683-L702>)
 
 This object represents one special entity in a text message. For example, hashtags, usernames, URLs, etc.
 
 ```go
 type MessageEntity struct {
-    // Type of the entity. Currently, can be “mention” (@username), “hashtag” (#hashtag or #hashtag@chatusername), “cashtag” ($USD or $USD@chatusername), “bot_command” (/start@jobs_bot), “url” (https://telegram.org), “email” (do-not-reply@telegram.org), “phone_number” (+1-212-555-0123), “bold” (bold text), “italic” (italic text), “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler” (spoiler message), “blockquote” (block quotation), “expandable_blockquote” (collapsed-by-default block quotation), “code” (monowidth string), “pre” (monowidth block), “text_link” (for clickable text URLs), “text_mention” (for users without usernames), “custom_emoji” (for inline custom emoji stickers), or “date_time” (for formatted date and time).
+    // Type of the entity. Currently, can be “mention” (@username), “hashtag” (#hashtag or #hashtag@chatusername), “cashtag” ($USD or $USD@chatusername), “bot_command” (/start@jobs_bot), “url” (https://telegram.org), “email” (do-not-reply@telegram.org), “phone_number” (+1-212-555-0123), “bank_card_number” (bank card number), “ton_address” (address in the TON blockchain), “bold” (bold text), “italic” (italic text), “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler” (spoiler message), “blockquote” (block quotation), “expandable_blockquote” (collapsed-by-default block quotation), “code” (monowidth string), “pre” (monowidth block), “text_link” (for clickable text URLs), “text_mention” (for users without usernames), “custom_emoji” (for inline custom emoji stickers), or “date_time” (for formatted date and time).
     Type MessageEntityType `json:"type"`
     // Offset in UTF-16 code units to the start of the entity
     Offset int64 `json:"offset"`
     // Length of the entity in UTF-16 code units
     Length int64 `json:"length"`
-    // Optional. For “text_link” only, URL that will be opened after user taps on the text
+    // Optional. For “text_link” only, URL that will be opened after the user taps on the text
     URL string `json:"url,omitempty"`
     // Optional. For “text_mention” only, the mentioned user
     User *User `json:"user,omitempty"`
@@ -11325,7 +12036,7 @@ type MessageEntity struct {
 ```
 
 <a name="MessageEntityType"></a>
-## type [MessageEntityType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L260>)
+## type [MessageEntityType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L282>)
 
 
 
@@ -11344,6 +12055,8 @@ const (
     MessageEntityTypeURL                  MessageEntityType = "url"
     MessageEntityTypeEmail                MessageEntityType = "email"
     MessageEntityTypePhoneNumber          MessageEntityType = "phone_number"
+    MessageEntityTypeBankCardNumber       MessageEntityType = "bank_card_number"
+    MessageEntityTypeTonAddress           MessageEntityType = "ton_address"
     MessageEntityTypeBold                 MessageEntityType = "bold"
     MessageEntityTypeItalic               MessageEntityType = "italic"
     MessageEntityTypeUnderline            MessageEntityType = "underline"
@@ -11361,7 +12074,7 @@ const (
 ```
 
 <a name="MessageGenerationStopped"></a>
-## type [MessageGenerationStopped](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1766-L1773>)
+## type [MessageGenerationStopped](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1897-L1904>)
 
 This object describes an update about a user stopping message generation.
 
@@ -11377,13 +12090,13 @@ type MessageGenerationStopped struct {
 ```
 
 <a name="MessageId"></a>
-## type [MessageId](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L584-L587>)
+## type [MessageId](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L628-L631>)
 
 This object represents a unique message identifier.
 
 ```go
 type MessageId struct {
-    // Unique message identifier. In specific instances (e.g., message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent.
+    // Unique message identifier. In specific instances (e.g., a message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent.
     MessageID int64 `json:"message_id"`
 }
 ```
@@ -11397,7 +12110,7 @@ func CopyMessage(ctx context.Context, b *client.Bot, p *CopyMessageParams) (*Mes
 
 CopyMessage calls the copyMessage Telegram Bot API method.
 
-Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, and invoice messages can't be copied. A quiz poll can be copied only if the value of the field correct\_option\_ids is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn't have a link to the original message. Returns the MessageId of the sent message on success.
+Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field correct\_option\_ids is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn't have a link to the original message. Returns the MessageId of the sent message on success.
 
 <a name="CopyMessages"></a>
 ### func [CopyMessages](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L363>)
@@ -11408,7 +12121,7 @@ func CopyMessages(ctx context.Context, b *client.Bot, p *CopyMessagesParams) ([]
 
 CopyMessages calls the copyMessages Telegram Bot API method.
 
-Use this method to copy messages of any kind. If some of the specified messages can't be found or copied, they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, and invoice messages can't be copied. A quiz poll can be copied only if the value of the field correct\_option\_ids is known to the bot. The method is analogous to the method forwardMessages, but the copied messages don't have a link to the original message. Album grouping is kept for copied messages. On success, an Array of MessageId of the sent messages is returned.
+Use this method to copy messages of any kind. If some of the specified messages can't be found or copied, they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field correct\_option\_ids is known to the bot. The method is analogous to the method forwardMessages, but the copied messages don't have a link to the original message. Album grouping is kept for copied messages. On success, an Array of MessageId of the sent messages is returned.
 
 <a name="ForwardMessages"></a>
 ### func [ForwardMessages](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L287>)
@@ -11433,83 +12146,6 @@ type MessageOrBool struct {
 }
 ```
 
-<a name="EditMessageCaption"></a>
-### func [EditMessageCaption](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4169>)
-
-```go
-func EditMessageCaption(ctx context.Context, b *client.Bot, p *EditMessageCaptionParams) (*MessageOrBool, error)
-```
-
-EditMessageCaption calls the editMessageCaption Telegram Bot API method.
-
-Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-<a name="EditMessageLiveLocation"></a>
-### func [EditMessageLiveLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4266>)
-
-```go
-func EditMessageLiveLocation(ctx context.Context, b *client.Bot, p *EditMessageLiveLocationParams) (*MessageOrBool, error)
-```
-
-EditMessageLiveLocation calls the editMessageLiveLocation Telegram Bot API method.
-
-Use this method to edit live location messages. A location can be edited until its live\_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned.
-
-<a name="EditMessageMedia"></a>
-### func [EditMessageMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4231>)
-
-```go
-func EditMessageMedia(ctx context.Context, b *client.Bot, p *EditMessageMediaParams) (*MessageOrBool, error)
-```
-
-EditMessageMedia calls the editMessageMedia Telegram Bot API method.
-
-Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with a media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file\_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-<a name="EditMessageReplyMarkup"></a>
-### func [EditMessageReplyMarkup](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4335>)
-
-```go
-func EditMessageReplyMarkup(ctx context.Context, b *client.Bot, p *EditMessageReplyMarkupParams) (*MessageOrBool, error)
-```
-
-EditMessageReplyMarkup calls the editMessageReplyMarkup Telegram Bot API method.
-
-Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-<a name="EditMessageText"></a>
-### func [EditMessageText](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4138>)
-
-```go
-func EditMessageText(ctx context.Context, b *client.Bot, p *EditMessageTextParams) (*MessageOrBool, error)
-```
-
-EditMessageText calls the editMessageText Telegram Bot API method.
-
-Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-<a name="SetGameScore"></a>
-### func [SetGameScore](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5464>)
-
-```go
-func SetGameScore(ctx context.Context, b *client.Bot, p *SetGameScoreParams) (*MessageOrBool, error)
-```
-
-SetGameScore calls the setGameScore Telegram Bot API method.
-
-Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned, otherwise True is returned. Returns an error, if the new score is not greater than the user's current score in the chat and force is False.
-
-<a name="StopMessageLiveLocation"></a>
-### func [StopMessageLiveLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4289>)
-
-```go
-func StopMessageLiveLocation(ctx context.Context, b *client.Bot, p *StopMessageLiveLocationParams) (*MessageOrBool, error)
-```
-
-StopMessageLiveLocation calls the stopMessageLiveLocation Telegram Bot API method.
-
-Use this method to stop updating a live location message before live\_period expires. On success, if the message is not an inline message, the edited Message is returned, otherwise True is returned.
-
 <a name="MessageOrBool.UnmarshalJSON"></a>
 ### func \(\*MessageOrBool\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/runtime.go#L128>)
 
@@ -11520,7 +12156,7 @@ func (m *MessageOrBool) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes either \{...\} into Message or \`true\`/\`false\` into OK.
 
 <a name="MessageOrigin"></a>
-## type [MessageOrigin](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L793>)
+## type [MessageOrigin](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L908>)
 
 MessageOrigin is a union type. The following concrete variants implement it:
 
@@ -11538,7 +12174,7 @@ type MessageOrigin interface {
 ```
 
 <a name="UnmarshalMessageOrigin"></a>
-### func [UnmarshalMessageOrigin](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L809>)
+### func [UnmarshalMessageOrigin](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L924>)
 
 ```go
 func UnmarshalMessageOrigin(data []byte) (MessageOrigin, error)
@@ -11547,7 +12183,7 @@ func UnmarshalMessageOrigin(data []byte) (MessageOrigin, error)
 UnmarshalMessageOrigin decodes a MessageOrigin from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="MessageOriginChannel"></a>
-## type [MessageOriginChannel](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L916-L927>)
+## type [MessageOriginChannel](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1031-L1042>)
 
 The message was originally sent to a channel chat.
 
@@ -11567,7 +12203,7 @@ type MessageOriginChannel struct {
 ```
 
 <a name="MessageOriginChannel.MarshalJSON"></a>
-### func \(\*MessageOriginChannel\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L934>)
+### func \(\*MessageOriginChannel\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1049>)
 
 ```go
 func (v *MessageOriginChannel) MarshalJSON() ([]byte, error)
@@ -11576,7 +12212,7 @@ func (v *MessageOriginChannel) MarshalJSON() ([]byte, error)
 MarshalJSON encodes MessageOriginChannel with the discriminator field "type" forced to "channel". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="MessageOriginChat"></a>
-## type [MessageOriginChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L888-L897>)
+## type [MessageOriginChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1003-L1012>)
 
 The message was originally sent on behalf of a chat to a group chat.
 
@@ -11594,7 +12230,7 @@ type MessageOriginChat struct {
 ```
 
 <a name="MessageOriginChat.MarshalJSON"></a>
-### func \(\*MessageOriginChat\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L904>)
+### func \(\*MessageOriginChat\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1019>)
 
 ```go
 func (v *MessageOriginChat) MarshalJSON() ([]byte, error)
@@ -11603,7 +12239,7 @@ func (v *MessageOriginChat) MarshalJSON() ([]byte, error)
 MarshalJSON encodes MessageOriginChat with the discriminator field "type" forced to "chat". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="MessageOriginHiddenUser"></a>
-## type [MessageOriginHiddenUser](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L862-L869>)
+## type [MessageOriginHiddenUser](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L977-L984>)
 
 The message was originally sent by an unknown user.
 
@@ -11619,7 +12255,7 @@ type MessageOriginHiddenUser struct {
 ```
 
 <a name="MessageOriginHiddenUser.MarshalJSON"></a>
-### func \(\*MessageOriginHiddenUser\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L876>)
+### func \(\*MessageOriginHiddenUser\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L991>)
 
 ```go
 func (v *MessageOriginHiddenUser) MarshalJSON() ([]byte, error)
@@ -11628,7 +12264,7 @@ func (v *MessageOriginHiddenUser) MarshalJSON() ([]byte, error)
 MarshalJSON encodes MessageOriginHiddenUser with the discriminator field "type" forced to "hidden\_user". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="MessageOriginType"></a>
-## type [MessageOriginType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L285>)
+## type [MessageOriginType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L309>)
 
 
 
@@ -11648,7 +12284,7 @@ const (
 ```
 
 <a name="MessageOriginUser"></a>
-## type [MessageOriginUser](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L836-L843>)
+## type [MessageOriginUser](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L951-L958>)
 
 The message was originally sent by a known user.
 
@@ -11664,7 +12300,7 @@ type MessageOriginUser struct {
 ```
 
 <a name="MessageOriginUser.MarshalJSON"></a>
-### func \(\*MessageOriginUser\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L850>)
+### func \(\*MessageOriginUser\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L965>)
 
 ```go
 func (v *MessageOriginUser) MarshalJSON() ([]byte, error)
@@ -11673,7 +12309,7 @@ func (v *MessageOriginUser) MarshalJSON() ([]byte, error)
 MarshalJSON encodes MessageOriginUser with the discriminator field "type" forced to "user". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="MessageReactionCountUpdated"></a>
-## type [MessageReactionCountUpdated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3843-L3852>)
+## type [MessageReactionCountUpdated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4478-L4487>)
 
 This object represents reaction changes on a message with anonymous reactions.
 
@@ -11691,7 +12327,7 @@ type MessageReactionCountUpdated struct {
 ```
 
 <a name="MessageReactionUpdated"></a>
-## type [MessageReactionUpdated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3775-L3790>)
+## type [MessageReactionUpdated](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4410-L4425>)
 
 This object represents a change of a reaction on a message performed by a user.
 
@@ -11724,7 +12360,7 @@ func (mru *MessageReactionUpdated) GetSender() *Sender
 GetSender constructs a Sender for a MessageReactionUpdated.
 
 <a name="MessageReactionUpdated.UnmarshalJSON"></a>
-### func \(\*MessageReactionUpdated\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3794>)
+### func \(\*MessageReactionUpdated\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4429>)
 
 ```go
 func (m *MessageReactionUpdated) UnmarshalJSON(data []byte) error
@@ -11733,7 +12369,7 @@ func (m *MessageReactionUpdated) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes MessageReactionUpdated by dispatching union\-typed fields \(OldReaction, NewReaction\) through their concrete UnmarshalXxx helpers.
 
 <a name="OrderInfo"></a>
-## type [OrderInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10950-L10959>)
+## type [OrderInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11707-L11716>)
 
 This object represents information about an order.
 
@@ -11751,7 +12387,7 @@ type OrderInfo struct {
 ```
 
 <a name="OwnedGift"></a>
-## type [OwnedGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4056>)
+## type [OwnedGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4691>)
 
 OwnedGift is a union type. The following concrete variants implement it:
 
@@ -11767,7 +12403,7 @@ type OwnedGift interface {
 ```
 
 <a name="UnmarshalOwnedGift"></a>
-### func [UnmarshalOwnedGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4066>)
+### func [UnmarshalOwnedGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4701>)
 
 ```go
 func UnmarshalOwnedGift(data []byte) (OwnedGift, error)
@@ -11776,7 +12412,7 @@ func UnmarshalOwnedGift(data []byte) (OwnedGift, error)
 UnmarshalOwnedGift decodes a OwnedGift from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="OwnedGiftRegular"></a>
-## type [OwnedGiftRegular](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4089-L4120>)
+## type [OwnedGiftRegular](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4724-L4755>)
 
 Describes a regular gift owned by a user or a chat.
 
@@ -11816,7 +12452,7 @@ type OwnedGiftRegular struct {
 ```
 
 <a name="OwnedGiftRegular.MarshalJSON"></a>
-### func \(\*OwnedGiftRegular\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4127>)
+### func \(\*OwnedGiftRegular\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4762>)
 
 ```go
 func (v *OwnedGiftRegular) MarshalJSON() ([]byte, error)
@@ -11825,7 +12461,7 @@ func (v *OwnedGiftRegular) MarshalJSON() ([]byte, error)
 MarshalJSON encodes OwnedGiftRegular with the discriminator field "type" forced to "regular". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="OwnedGiftType"></a>
-## type [OwnedGiftType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L294>)
+## type [OwnedGiftType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L318>)
 
 
 
@@ -11843,7 +12479,7 @@ const (
 ```
 
 <a name="OwnedGiftUnique"></a>
-## type [OwnedGiftUnique](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4139-L4158>)
+## type [OwnedGiftUnique](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4774-L4793>)
 
 Describes a unique gift received and owned by a user or a chat.
 
@@ -11871,7 +12507,7 @@ type OwnedGiftUnique struct {
 ```
 
 <a name="OwnedGiftUnique.MarshalJSON"></a>
-### func \(\*OwnedGiftUnique\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4165>)
+### func \(\*OwnedGiftUnique\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4800>)
 
 ```go
 func (v *OwnedGiftUnique) MarshalJSON() ([]byte, error)
@@ -11880,7 +12516,7 @@ func (v *OwnedGiftUnique) MarshalJSON() ([]byte, error)
 MarshalJSON encodes OwnedGiftUnique with the discriminator field "type" forced to "unique". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="OwnedGifts"></a>
-## type [OwnedGifts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4177-L4184>)
+## type [OwnedGifts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4812-L4819>)
 
 Contains the list of gifts received and owned by a user or a chat.
 
@@ -11896,7 +12532,7 @@ type OwnedGifts struct {
 ```
 
 <a name="GetBusinessAccountGifts"></a>
-### func [GetBusinessAccountGifts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3821>)
+### func [GetBusinessAccountGifts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4010>)
 
 ```go
 func GetBusinessAccountGifts(ctx context.Context, b *client.Bot, p *GetBusinessAccountGiftsParams) (*OwnedGifts, error)
@@ -11907,7 +12543,7 @@ GetBusinessAccountGifts calls the getBusinessAccountGifts Telegram Bot API metho
 Returns the gifts received and owned by a managed business account. Requires the can\_view\_gifts\_and\_stars business bot right. Returns OwnedGifts on success.
 
 <a name="GetChatGifts"></a>
-### func [GetChatGifts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3887>)
+### func [GetChatGifts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4076>)
 
 ```go
 func GetChatGifts(ctx context.Context, b *client.Bot, p *GetChatGiftsParams) (*OwnedGifts, error)
@@ -11918,7 +12554,7 @@ GetChatGifts calls the getChatGifts Telegram Bot API method.
 Returns the gifts owned by a chat. Returns OwnedGifts on success.
 
 <a name="GetUserGifts"></a>
-### func [GetUserGifts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3852>)
+### func [GetUserGifts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4041>)
 
 ```go
 func GetUserGifts(ctx context.Context, b *client.Bot, p *GetUserGiftsParams) (*OwnedGifts, error)
@@ -11929,7 +12565,7 @@ GetUserGifts calls the getUserGifts Telegram Bot API method.
 Returns the gifts owned and hosted by a user. Returns OwnedGifts on success.
 
 <a name="OwnedGifts.UnmarshalJSON"></a>
-### func \(\*OwnedGifts\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4188>)
+### func \(\*OwnedGifts\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4823>)
 
 ```go
 func (m *OwnedGifts) UnmarshalJSON(data []byte) error
@@ -11938,7 +12574,7 @@ func (m *OwnedGifts) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes OwnedGifts by dispatching union\-typed fields \(Gifts\) through their concrete UnmarshalXxx helpers.
 
 <a name="PaidMedia"></a>
-## type [PaidMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1169>)
+## type [PaidMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1300>)
 
 PaidMedia is a union type. The following concrete variants implement it:
 
@@ -11956,7 +12592,7 @@ type PaidMedia interface {
 ```
 
 <a name="UnmarshalPaidMedia"></a>
-### func [UnmarshalPaidMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1185>)
+### func [UnmarshalPaidMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1316>)
 
 ```go
 func UnmarshalPaidMedia(data []byte) (PaidMedia, error)
@@ -11965,7 +12601,7 @@ func UnmarshalPaidMedia(data []byte) (PaidMedia, error)
 UnmarshalPaidMedia decodes a PaidMedia from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="PaidMediaInfo"></a>
-## type [PaidMediaInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1122-L1127>)
+## type [PaidMediaInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1253-L1258>)
 
 Describes the paid media added to a message.
 
@@ -11979,7 +12615,7 @@ type PaidMediaInfo struct {
 ```
 
 <a name="PaidMediaInfo.UnmarshalJSON"></a>
-### func \(\*PaidMediaInfo\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1131>)
+### func \(\*PaidMediaInfo\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1262>)
 
 ```go
 func (m *PaidMediaInfo) UnmarshalJSON(data []byte) error
@@ -11988,7 +12624,7 @@ func (m *PaidMediaInfo) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes PaidMediaInfo by dispatching union\-typed fields \(PaidMedia\) through their concrete UnmarshalXxx helpers.
 
 <a name="PaidMediaLivePhoto"></a>
-## type [PaidMediaLivePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1210-L1215>)
+## type [PaidMediaLivePhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1341-L1346>)
 
 The paid media is a live photo.
 
@@ -12002,7 +12638,7 @@ type PaidMediaLivePhoto struct {
 ```
 
 <a name="PaidMediaLivePhoto.MarshalJSON"></a>
-### func \(\*PaidMediaLivePhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1222>)
+### func \(\*PaidMediaLivePhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1353>)
 
 ```go
 func (v *PaidMediaLivePhoto) MarshalJSON() ([]byte, error)
@@ -12011,7 +12647,7 @@ func (v *PaidMediaLivePhoto) MarshalJSON() ([]byte, error)
 MarshalJSON encodes PaidMediaLivePhoto with the discriminator field "type" forced to "live\_photo". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="PaidMediaPhoto"></a>
-## type [PaidMediaPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1234-L1239>)
+## type [PaidMediaPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1365-L1370>)
 
 The paid media is a photo.
 
@@ -12025,7 +12661,7 @@ type PaidMediaPhoto struct {
 ```
 
 <a name="PaidMediaPhoto.MarshalJSON"></a>
-### func \(\*PaidMediaPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1246>)
+### func \(\*PaidMediaPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1377>)
 
 ```go
 func (v *PaidMediaPhoto) MarshalJSON() ([]byte, error)
@@ -12034,7 +12670,7 @@ func (v *PaidMediaPhoto) MarshalJSON() ([]byte, error)
 MarshalJSON encodes PaidMediaPhoto with the discriminator field "type" forced to "photo". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="PaidMediaPreview"></a>
-## type [PaidMediaPreview](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1258-L1267>)
+## type [PaidMediaPreview](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1389-L1398>)
 
 The paid media isn't available before the payment.
 
@@ -12052,7 +12688,7 @@ type PaidMediaPreview struct {
 ```
 
 <a name="PaidMediaPreview.MarshalJSON"></a>
-### func \(\*PaidMediaPreview\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1274>)
+### func \(\*PaidMediaPreview\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1405>)
 
 ```go
 func (v *PaidMediaPreview) MarshalJSON() ([]byte, error)
@@ -12061,7 +12697,7 @@ func (v *PaidMediaPreview) MarshalJSON() ([]byte, error)
 MarshalJSON encodes PaidMediaPreview with the discriminator field "type" forced to "preview". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="PaidMediaPurchased"></a>
-## type [PaidMediaPurchased](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11040-L11045>)
+## type [PaidMediaPurchased](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11797-L11802>)
 
 This object contains information about a paid media purchase.
 
@@ -12075,7 +12711,7 @@ type PaidMediaPurchased struct {
 ```
 
 <a name="PaidMediaType"></a>
-## type [PaidMediaType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L301>)
+## type [PaidMediaType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L325>)
 
 
 
@@ -12095,7 +12731,7 @@ const (
 ```
 
 <a name="PaidMediaVideo"></a>
-## type [PaidMediaVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1286-L1291>)
+## type [PaidMediaVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1417-L1422>)
 
 The paid media is a video.
 
@@ -12109,7 +12745,7 @@ type PaidMediaVideo struct {
 ```
 
 <a name="PaidMediaVideo.MarshalJSON"></a>
-### func \(\*PaidMediaVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1298>)
+### func \(\*PaidMediaVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1429>)
 
 ```go
 func (v *PaidMediaVideo) MarshalJSON() ([]byte, error)
@@ -12118,7 +12754,7 @@ func (v *PaidMediaVideo) MarshalJSON() ([]byte, error)
 MarshalJSON encodes PaidMediaVideo with the discriminator field "type" forced to "video". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="PaidMessagePriceChanged"></a>
-## type [PaidMessagePriceChanged](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2352-L2355>)
+## type [PaidMessagePriceChanged](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2485-L2488>)
 
 Describes a service message about a change in the price of paid messages within a chat.
 
@@ -12129,8 +12765,18 @@ type PaidMessagePriceChanged struct {
 }
 ```
 
+<a name="PaidMessagesWaived"></a>
+## type [PaidMessagesWaived](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2545-L2546>)
+
+Describes a service message about the sender of the message using a link of the other user, which allows sending messages to the user without paying Telegram Stars. Currently holds no information.
+
+```go
+type PaidMessagesWaived struct {
+}
+```
+
 <a name="ParseMode"></a>
-## type [ParseMode](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L310>)
+## type [ParseMode](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L334>)
 
 
 
@@ -12149,13 +12795,13 @@ const (
 ```
 
 <a name="PassportData"></a>
-## type [PassportData](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11536-L11541>)
+## type [PassportData](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12293-L12298>)
 
 Describes Telegram Passport data shared with the bot by the user.
 
 ```go
 type PassportData struct {
-    // Array with information about documents and other Telegram Passport elements that was shared with the bot
+    // Array with information shared with the bot about documents and other Telegram Passport elements
     Data []EncryptedPassportElement `json:"data"`
     // Encrypted credentials required to decrypt the data
     Credentials EncryptedCredentials `json:"credentials"`
@@ -12163,7 +12809,7 @@ type PassportData struct {
 ```
 
 <a name="PassportElementError"></a>
-## type [PassportElementError](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11602>)
+## type [PassportElementError](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12359>)
 
 PassportElementError is a union type. The following concrete variants implement it:
 
@@ -12186,7 +12832,7 @@ type PassportElementError interface {
 ```
 
 <a name="UnmarshalPassportElementError"></a>
-### func [UnmarshalPassportElementError](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11633>)
+### func [UnmarshalPassportElementError](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12390>)
 
 ```go
 func UnmarshalPassportElementError(data []byte) (PassportElementError, error)
@@ -12195,7 +12841,7 @@ func UnmarshalPassportElementError(data []byte) (PassportElementError, error)
 UnmarshalPassportElementError decodes a PassportElementError from JSON by inspecting the "source" field and dispatching to the correct concrete type.
 
 <a name="PassportElementErrorDataField"></a>
-## type [PassportElementErrorDataField](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11670-L11681>)
+## type [PassportElementErrorDataField](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12427-L12438>)
 
 Represents an issue in one of the data fields that was provided by the user. The error is considered resolved when the field's value changes.
 
@@ -12215,7 +12861,7 @@ type PassportElementErrorDataField struct {
 ```
 
 <a name="PassportElementErrorDataField.MarshalJSON"></a>
-### func \(\*PassportElementErrorDataField\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11688>)
+### func \(\*PassportElementErrorDataField\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12445>)
 
 ```go
 func (v *PassportElementErrorDataField) MarshalJSON() ([]byte, error)
@@ -12224,7 +12870,7 @@ func (v *PassportElementErrorDataField) MarshalJSON() ([]byte, error)
 MarshalJSON encodes PassportElementErrorDataField with the discriminator field "source" forced to "data". The hardcoded value frees callers from setting Source by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="PassportElementErrorDataFieldType"></a>
-## type [PassportElementErrorDataFieldType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L318>)
+## type [PassportElementErrorDataFieldType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L342>)
 
 
 
@@ -12246,7 +12892,7 @@ const (
 ```
 
 <a name="PassportElementErrorFile"></a>
-## type [PassportElementErrorFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11784-L11793>)
+## type [PassportElementErrorFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12541-L12550>)
 
 Represents an issue with a document scan. The error is considered resolved when the file with the document scan changes.
 
@@ -12264,7 +12910,7 @@ type PassportElementErrorFile struct {
 ```
 
 <a name="PassportElementErrorFile.MarshalJSON"></a>
-### func \(\*PassportElementErrorFile\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11800>)
+### func \(\*PassportElementErrorFile\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12557>)
 
 ```go
 func (v *PassportElementErrorFile) MarshalJSON() ([]byte, error)
@@ -12273,7 +12919,7 @@ func (v *PassportElementErrorFile) MarshalJSON() ([]byte, error)
 MarshalJSON encodes PassportElementErrorFile with the discriminator field "source" forced to "file". The hardcoded value frees callers from setting Source by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="PassportElementErrorFileType"></a>
-## type [PassportElementErrorFileType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L329>)
+## type [PassportElementErrorFileType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L353>)
 
 
 
@@ -12294,7 +12940,7 @@ const (
 ```
 
 <a name="PassportElementErrorFiles"></a>
-## type [PassportElementErrorFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11812-L11821>)
+## type [PassportElementErrorFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12569-L12578>)
 
 Represents an issue with a list of scans. The error is considered resolved when the list of files containing the scans changes.
 
@@ -12312,7 +12958,7 @@ type PassportElementErrorFiles struct {
 ```
 
 <a name="PassportElementErrorFiles.MarshalJSON"></a>
-### func \(\*PassportElementErrorFiles\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11828>)
+### func \(\*PassportElementErrorFiles\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12585>)
 
 ```go
 func (v *PassportElementErrorFiles) MarshalJSON() ([]byte, error)
@@ -12321,7 +12967,7 @@ func (v *PassportElementErrorFiles) MarshalJSON() ([]byte, error)
 MarshalJSON encodes PassportElementErrorFiles with the discriminator field "source" forced to "files". The hardcoded value frees callers from setting Source by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="PassportElementErrorFrontSide"></a>
-## type [PassportElementErrorFrontSide](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11700-L11709>)
+## type [PassportElementErrorFrontSide](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12457-L12466>)
 
 Represents an issue with the front side of a document. The error is considered resolved when the file with the front side of the document changes.
 
@@ -12339,7 +12985,7 @@ type PassportElementErrorFrontSide struct {
 ```
 
 <a name="PassportElementErrorFrontSide.MarshalJSON"></a>
-### func \(\*PassportElementErrorFrontSide\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11716>)
+### func \(\*PassportElementErrorFrontSide\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12473>)
 
 ```go
 func (v *PassportElementErrorFrontSide) MarshalJSON() ([]byte, error)
@@ -12348,9 +12994,9 @@ func (v *PassportElementErrorFrontSide) MarshalJSON() ([]byte, error)
 MarshalJSON encodes PassportElementErrorFrontSide with the discriminator field "source" forced to "front\_side". The hardcoded value frees callers from setting Source by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="PassportElementErrorReverseSide"></a>
-## type [PassportElementErrorReverseSide](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11728-L11737>)
+## type [PassportElementErrorReverseSide](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12485-L12494>)
 
-Represents an issue with the reverse side of a document. The error is considered resolved when the file with reverse side of the document changes.
+Represents an issue with the reverse side of a document. The error is considered resolved when the file with the reverse side of the document changes.
 
 ```go
 type PassportElementErrorReverseSide struct {
@@ -12366,7 +13012,7 @@ type PassportElementErrorReverseSide struct {
 ```
 
 <a name="PassportElementErrorReverseSide.MarshalJSON"></a>
-### func \(\*PassportElementErrorReverseSide\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11744>)
+### func \(\*PassportElementErrorReverseSide\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12501>)
 
 ```go
 func (v *PassportElementErrorReverseSide) MarshalJSON() ([]byte, error)
@@ -12375,7 +13021,7 @@ func (v *PassportElementErrorReverseSide) MarshalJSON() ([]byte, error)
 MarshalJSON encodes PassportElementErrorReverseSide with the discriminator field "source" forced to "reverse\_side". The hardcoded value frees callers from setting Source by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="PassportElementErrorReverseSideType"></a>
-## type [PassportElementErrorReverseSideType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L339>)
+## type [PassportElementErrorReverseSideType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L363>)
 
 
 
@@ -12393,7 +13039,7 @@ const (
 ```
 
 <a name="PassportElementErrorSelfie"></a>
-## type [PassportElementErrorSelfie](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11756-L11765>)
+## type [PassportElementErrorSelfie](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12513-L12522>)
 
 Represents an issue with the selfie with a document. The error is considered resolved when the file with the selfie changes.
 
@@ -12411,7 +13057,7 @@ type PassportElementErrorSelfie struct {
 ```
 
 <a name="PassportElementErrorSelfie.MarshalJSON"></a>
-### func \(\*PassportElementErrorSelfie\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11772>)
+### func \(\*PassportElementErrorSelfie\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12529>)
 
 ```go
 func (v *PassportElementErrorSelfie) MarshalJSON() ([]byte, error)
@@ -12420,7 +13066,7 @@ func (v *PassportElementErrorSelfie) MarshalJSON() ([]byte, error)
 MarshalJSON encodes PassportElementErrorSelfie with the discriminator field "source" forced to "selfie". The hardcoded value frees callers from setting Source by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="PassportElementErrorSelfieType"></a>
-## type [PassportElementErrorSelfieType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L346>)
+## type [PassportElementErrorSelfieType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L370>)
 
 
 
@@ -12440,7 +13086,7 @@ const (
 ```
 
 <a name="PassportElementErrorSource"></a>
-## type [PassportElementErrorSource](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L355>)
+## type [PassportElementErrorSource](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L379>)
 
 
 
@@ -12465,7 +13111,7 @@ const (
 ```
 
 <a name="PassportElementErrorTranslationFile"></a>
-## type [PassportElementErrorTranslationFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11840-L11849>)
+## type [PassportElementErrorTranslationFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12597-L12606>)
 
 Represents an issue with one of the files that constitute the translation of a document. The error is considered resolved when the file changes.
 
@@ -12483,7 +13129,7 @@ type PassportElementErrorTranslationFile struct {
 ```
 
 <a name="PassportElementErrorTranslationFile.MarshalJSON"></a>
-### func \(\*PassportElementErrorTranslationFile\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11856>)
+### func \(\*PassportElementErrorTranslationFile\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12613>)
 
 ```go
 func (v *PassportElementErrorTranslationFile) MarshalJSON() ([]byte, error)
@@ -12492,7 +13138,7 @@ func (v *PassportElementErrorTranslationFile) MarshalJSON() ([]byte, error)
 MarshalJSON encodes PassportElementErrorTranslationFile with the discriminator field "source" forced to "translation\_file". The hardcoded value frees callers from setting Source by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="PassportElementErrorTranslationFileType"></a>
-## type [PassportElementErrorTranslationFileType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L369>)
+## type [PassportElementErrorTranslationFileType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L393>)
 
 
 
@@ -12517,9 +13163,9 @@ const (
 ```
 
 <a name="PassportElementErrorTranslationFiles"></a>
-## type [PassportElementErrorTranslationFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11868-L11877>)
+## type [PassportElementErrorTranslationFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12625-L12634>)
 
-Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation change.
+Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation changes.
 
 ```go
 type PassportElementErrorTranslationFiles struct {
@@ -12535,7 +13181,7 @@ type PassportElementErrorTranslationFiles struct {
 ```
 
 <a name="PassportElementErrorTranslationFiles.MarshalJSON"></a>
-### func \(\*PassportElementErrorTranslationFiles\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11884>)
+### func \(\*PassportElementErrorTranslationFiles\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12641>)
 
 ```go
 func (v *PassportElementErrorTranslationFiles) MarshalJSON() ([]byte, error)
@@ -12544,7 +13190,7 @@ func (v *PassportElementErrorTranslationFiles) MarshalJSON() ([]byte, error)
 MarshalJSON encodes PassportElementErrorTranslationFiles with the discriminator field "source" forced to "translation\_files". The hardcoded value frees callers from setting Source by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="PassportElementErrorUnspecified"></a>
-## type [PassportElementErrorUnspecified](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11896-L11905>)
+## type [PassportElementErrorUnspecified](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12653-L12662>)
 
 Represents an issue in an unspecified place. The error is considered resolved when new data is added.
 
@@ -12562,7 +13208,7 @@ type PassportElementErrorUnspecified struct {
 ```
 
 <a name="PassportElementErrorUnspecified.MarshalJSON"></a>
-### func \(\*PassportElementErrorUnspecified\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11912>)
+### func \(\*PassportElementErrorUnspecified\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12669>)
 
 ```go
 func (v *PassportElementErrorUnspecified) MarshalJSON() ([]byte, error)
@@ -12571,7 +13217,7 @@ func (v *PassportElementErrorUnspecified) MarshalJSON() ([]byte, error)
 MarshalJSON encodes PassportElementErrorUnspecified with the discriminator field "source" forced to "unspecified". The hardcoded value frees callers from setting Source by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="PassportFile"></a>
-## type [PassportFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11544-L11553>)
+## type [PassportFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12301-L12310>)
 
 This object represents a file uploaded to Telegram Passport. Currently all Telegram Passport files are in JPEG format when decrypted and don't exceed 10MB.
 
@@ -12589,7 +13235,7 @@ type PassportFile struct {
 ```
 
 <a name="PhotoSize"></a>
-## type [PhotoSize](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L946-L957>)
+## type [PhotoSize](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1061-L1072>)
 
 This object represents one size of a photo or a file / sticker thumbnail.
 
@@ -12609,7 +13255,7 @@ type PhotoSize struct {
 ```
 
 <a name="PinChatMessageParams"></a>
-## type [PinChatMessageParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2687-L2696>)
+## type [PinChatMessageParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2795-L2804>)
 
 PinChatMessageParams is the parameter set for PinChatMessage.
 
@@ -12629,7 +13275,7 @@ type PinChatMessageParams struct {
 ```
 
 <a name="Poll"></a>
-## type [Poll](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1580-L1623>)
+## type [Poll](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1711-L1754>)
 
 This object contains information about a poll.
 
@@ -12653,9 +13299,9 @@ type Poll struct {
     Type PollType `json:"type"`
     // True, if the poll allows multiple answers
     AllowsMultipleAnswers bool `json:"allows_multiple_answers"`
-    // True, if the poll allows to change the chosen answer options
+    // True, if the poll allows changing the chosen answer options
     AllowsRevoting bool `json:"allows_revoting"`
-    // True if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours
+    // True, if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours
     MembersOnly bool `json:"members_only"`
     // Optional. A list of two-letter ISO 3166-1 alpha-2 country codes indicating the countries from which users can vote in the poll. The country code “FT” is used for users with anonymous numbers. If omitted, then users from any country can participate in the poll.
     CountryCodes []string `json:"country_codes,omitempty"`
@@ -12681,7 +13327,7 @@ type Poll struct {
 ```
 
 <a name="StopPoll"></a>
-### func [StopPoll](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4356>)
+### func [StopPoll](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4619>)
 
 ```go
 func StopPoll(ctx context.Context, b *client.Bot, p *StopPollParams) (*Poll, error)
@@ -12692,7 +13338,7 @@ StopPoll calls the stopPoll Telegram Bot API method.
 Use this method to stop a poll which was sent by the bot. On success, the stopped Poll is returned.
 
 <a name="PollAnswer"></a>
-## type [PollAnswer](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1566-L1577>)
+## type [PollAnswer](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1697-L1708>)
 
 This object represents an answer of a user in a non\-anonymous poll.
 
@@ -12721,7 +13367,7 @@ func (pa *PollAnswer) GetSender() *Sender
 GetSender constructs a Sender for a PollAnswer.
 
 <a name="PollMedia"></a>
-## type [PollMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1338-L1359>)
+## type [PollMedia](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1469-L1490>)
 
 At most one of the optional fields can be present in any given object.
 
@@ -12751,7 +13397,7 @@ type PollMedia struct {
 ```
 
 <a name="PollOption"></a>
-## type [PollOption](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1510-L1527>)
+## type [PollOption](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1641-L1658>)
 
 This object contains information about one answer option in a poll.
 
@@ -12777,7 +13423,7 @@ type PollOption struct {
 ```
 
 <a name="PollOptionAdded"></a>
-## type [PollOptionAdded](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1776-L1785>)
+## type [PollOptionAdded](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1907-L1916>)
 
 Describes a service message about an option added to a poll.
 
@@ -12795,7 +13441,7 @@ type PollOptionAdded struct {
 ```
 
 <a name="PollOptionAdded.UnmarshalJSON"></a>
-### func \(\*PollOptionAdded\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1789>)
+### func \(\*PollOptionAdded\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1920>)
 
 ```go
 func (m *PollOptionAdded) UnmarshalJSON(data []byte) error
@@ -12804,7 +13450,7 @@ func (m *PollOptionAdded) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes PollOptionAdded by dispatching union\-typed fields \(PollMessage\) through their concrete UnmarshalXxx helpers.
 
 <a name="PollOptionDeleted"></a>
-## type [PollOptionDeleted](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1812-L1821>)
+## type [PollOptionDeleted](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1943-L1952>)
 
 Describes a service message about an option deleted from a poll.
 
@@ -12822,7 +13468,7 @@ type PollOptionDeleted struct {
 ```
 
 <a name="PollOptionDeleted.UnmarshalJSON"></a>
-### func \(\*PollOptionDeleted\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1825>)
+### func \(\*PollOptionDeleted\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1956>)
 
 ```go
 func (m *PollOptionDeleted) UnmarshalJSON(data []byte) error
@@ -12831,7 +13477,7 @@ func (m *PollOptionDeleted) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes PollOptionDeleted by dispatching union\-typed fields \(PollMessage\) through their concrete UnmarshalXxx helpers.
 
 <a name="PollType"></a>
-## type [PollType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L383>)
+## type [PollType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L407>)
 
 
 
@@ -12849,7 +13495,7 @@ const (
 ```
 
 <a name="PostStoryParams"></a>
-## type [PostStoryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3953-L3972>)
+## type [PostStoryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4174-L4193>)
 
 PostStoryParams is the parameter set for PostStory.
 
@@ -12879,7 +13525,7 @@ type PostStoryParams struct {
 ```
 
 <a name="PreCheckoutQuery"></a>
-## type [PreCheckoutQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11022-L11037>)
+## type [PreCheckoutQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11779-L11794>)
 
 This object contains information about an incoming pre\-checkout query.
 
@@ -12891,7 +13537,7 @@ type PreCheckoutQuery struct {
     From User `json:"from"`
     // Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars
     Currency string `json:"currency"`
-    // Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45 pass amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+    // Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45, total_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
     TotalAmount int64 `json:"total_amount"`
     // Bot-specified invoice payload
     InvoicePayload string `json:"invoice_payload"`
@@ -12903,7 +13549,7 @@ type PreCheckoutQuery struct {
 ```
 
 <a name="PreparedInlineMessage"></a>
-## type [PreparedInlineMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4912-L4917>)
+## type [PreparedInlineMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5547-L5552>)
 
 Describes an inline message to be sent by a user of a Mini App.
 
@@ -12917,7 +13563,7 @@ type PreparedInlineMessage struct {
 ```
 
 <a name="SavePreparedInlineMessage"></a>
-### func [SavePreparedInlineMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4088>)
+### func [SavePreparedInlineMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4309>)
 
 ```go
 func SavePreparedInlineMessage(ctx context.Context, b *client.Bot, p *SavePreparedInlineMessageParams) (*PreparedInlineMessage, error)
@@ -12928,7 +13574,7 @@ SavePreparedInlineMessage calls the savePreparedInlineMessage Telegram Bot API m
 Stores a message that can be sent by a user of a Mini App. Returns a PreparedInlineMessage object.
 
 <a name="PreparedKeyboardButton"></a>
-## type [PreparedKeyboardButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4920-L4923>)
+## type [PreparedKeyboardButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5555-L5558>)
 
 Describes a keyboard button to be used by a user of a Mini App.
 
@@ -12940,7 +13586,7 @@ type PreparedKeyboardButton struct {
 ```
 
 <a name="SavePreparedKeyboardButton"></a>
-### func [SavePreparedKeyboardButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4105>)
+### func [SavePreparedKeyboardButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4326>)
 
 ```go
 func SavePreparedKeyboardButton(ctx context.Context, b *client.Bot, p *SavePreparedKeyboardButtonParams) (*PreparedKeyboardButton, error)
@@ -12951,7 +13597,7 @@ SavePreparedKeyboardButton calls the savePreparedKeyboardButton Telegram Bot API
 Stores a keyboard button that can be used by a user within a Mini App. Returns a PreparedKeyboardButton object.
 
 <a name="PromoteChatMemberParams"></a>
-## type [PromoteChatMemberParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2259-L2300>)
+## type [PromoteChatMemberParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2367-L2408>)
 
 PromoteChatMemberParams is the parameter set for PromoteChatMember.
 
@@ -12975,7 +13621,7 @@ type PromoteChatMemberParams struct {
     CanRestrictMembers *bool `json:"can_restrict_members,omitempty"`
     // Pass True if the administrator can add new administrators with a subset of their own privileges or demote administrators that they have promoted, directly or indirectly (promoted by administrators that were appointed by him)
     CanPromoteMembers *bool `json:"can_promote_members,omitempty"`
-    // Pass True if the administrator can change chat title, photo and other settings
+    // Pass True if the administrator can change the chat title, photo and other settings
     CanChangeInfo *bool `json:"can_change_info,omitempty"`
     // Pass True if the administrator can invite new users to the chat
     CanInviteUsers *bool `json:"can_invite_users,omitempty"`
@@ -13003,7 +13649,7 @@ type PromoteChatMemberParams struct {
 ```
 
 <a name="ProximityAlertTriggered"></a>
-## type [ProximityAlertTriggered](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1726-L1733>)
+## type [ProximityAlertTriggered](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1857-L1864>)
 
 This object represents the content of a service message, sent whenever a user in the chat triggers a proximity alert set by another user.
 
@@ -13019,7 +13665,7 @@ type ProximityAlertTriggered struct {
 ```
 
 <a name="ReactionCount"></a>
-## type [ReactionCount](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3743-L3748>)
+## type [ReactionCount](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4378-L4383>)
 
 Represents a reaction added to a message along with the number of times it was added.
 
@@ -13033,7 +13679,7 @@ type ReactionCount struct {
 ```
 
 <a name="ReactionCount.UnmarshalJSON"></a>
-### func \(\*ReactionCount\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3752>)
+### func \(\*ReactionCount\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4387>)
 
 ```go
 func (m *ReactionCount) UnmarshalJSON(data []byte) error
@@ -13131,7 +13777,7 @@ const (
 ```
 
 <a name="ReactionType"></a>
-## type [ReactionType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3635>)
+## type [ReactionType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4270>)
 
 ReactionType is a union type. The following concrete variants implement it:
 
@@ -13148,7 +13794,7 @@ type ReactionType interface {
 ```
 
 <a name="UnmarshalReactionType"></a>
-### func [UnmarshalReactionType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3648>)
+### func [UnmarshalReactionType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4283>)
 
 ```go
 func UnmarshalReactionType(data []byte) (ReactionType, error)
@@ -13157,7 +13803,7 @@ func UnmarshalReactionType(data []byte) (ReactionType, error)
 UnmarshalReactionType decodes a ReactionType from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="ReactionTypeCustomEmoji"></a>
-## type [ReactionTypeCustomEmoji](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3697-L3702>)
+## type [ReactionTypeCustomEmoji](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4332-L4337>)
 
 The reaction is based on a custom emoji.
 
@@ -13171,7 +13817,7 @@ type ReactionTypeCustomEmoji struct {
 ```
 
 <a name="ReactionTypeCustomEmoji.MarshalJSON"></a>
-### func \(\*ReactionTypeCustomEmoji\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3709>)
+### func \(\*ReactionTypeCustomEmoji\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4344>)
 
 ```go
 func (v *ReactionTypeCustomEmoji) MarshalJSON() ([]byte, error)
@@ -13180,7 +13826,7 @@ func (v *ReactionTypeCustomEmoji) MarshalJSON() ([]byte, error)
 MarshalJSON encodes ReactionTypeCustomEmoji with the discriminator field "type" forced to "custom\_emoji". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="ReactionTypeEmoji"></a>
-## type [ReactionTypeEmoji](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3673-L3678>)
+## type [ReactionTypeEmoji](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4308-L4313>)
 
 The reaction is based on an emoji.
 
@@ -13194,7 +13840,7 @@ type ReactionTypeEmoji struct {
 ```
 
 <a name="ReactionTypeEmoji.MarshalJSON"></a>
-### func \(\*ReactionTypeEmoji\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3685>)
+### func \(\*ReactionTypeEmoji\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4320>)
 
 ```go
 func (v *ReactionTypeEmoji) MarshalJSON() ([]byte, error)
@@ -13203,7 +13849,7 @@ func (v *ReactionTypeEmoji) MarshalJSON() ([]byte, error)
 MarshalJSON encodes ReactionTypeEmoji with the discriminator field "type" forced to "emoji". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="ReactionTypeKind"></a>
-## type [ReactionTypeKind](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L390>)
+## type [ReactionTypeKind](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L414>)
 
 
 
@@ -13222,7 +13868,7 @@ const (
 ```
 
 <a name="ReactionTypePaid"></a>
-## type [ReactionTypePaid](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3721-L3724>)
+## type [ReactionTypePaid](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4356-L4359>)
 
 The reaction is paid.
 
@@ -13234,7 +13880,7 @@ type ReactionTypePaid struct {
 ```
 
 <a name="ReactionTypePaid.MarshalJSON"></a>
-### func \(\*ReactionTypePaid\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3731>)
+### func \(\*ReactionTypePaid\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4366>)
 
 ```go
 func (v *ReactionTypePaid) MarshalJSON() ([]byte, error)
@@ -13243,11 +13889,11 @@ func (v *ReactionTypePaid) MarshalJSON() ([]byte, error)
 MarshalJSON encodes ReactionTypePaid with the discriminator field "type" forced to "paid". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="ReadBusinessMessageParams"></a>
-## type [ReadBusinessMessageParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3617-L3624>)
+## type [ReadBusinessMessageParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3806-L3813>)
 
 ReadBusinessMessageParams is the parameter set for ReadBusinessMessage.
 
-Marks incoming message as read on behalf of a business account. Requires the can\_read\_messages business bot right. Returns True on success.
+Marks an incoming message as read on behalf of a business account. Requires the can\_read\_messages business bot right. Returns True on success.
 
 ```go
 type ReadBusinessMessageParams struct {
@@ -13261,7 +13907,7 @@ type ReadBusinessMessageParams struct {
 ```
 
 <a name="RefundStarPaymentParams"></a>
-## type [RefundStarPaymentParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5356-L5361>)
+## type [RefundStarPaymentParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5621-L5626>)
 
 RefundStarPaymentParams is the parameter set for RefundStarPayment.
 
@@ -13277,7 +13923,7 @@ type RefundStarPaymentParams struct {
 ```
 
 <a name="RefundedPayment"></a>
-## type [RefundedPayment](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10996-L11007>)
+## type [RefundedPayment](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11753-L11764>)
 
 This object contains basic information about a refunded payment.
 
@@ -13285,7 +13931,7 @@ This object contains basic information about a refunded payment.
 type RefundedPayment struct {
     // Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars. Currently, always “XTR”.
     Currency RefundedPaymentCurrency `json:"currency"`
-    // Total refunded price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45, total_amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+    // Total refunded price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45, total_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
     TotalAmount int64 `json:"total_amount"`
     // Bot-specified invoice payload
     InvoicePayload string `json:"invoice_payload"`
@@ -13297,7 +13943,7 @@ type RefundedPayment struct {
 ```
 
 <a name="RefundedPaymentCurrency"></a>
-## type [RefundedPaymentCurrency](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L398>)
+## type [RefundedPaymentCurrency](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L422>)
 
 
 
@@ -13314,7 +13960,7 @@ const (
 ```
 
 <a name="RemoveBusinessAccountProfilePhotoParams"></a>
-## type [RemoveBusinessAccountProfilePhotoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3725-L3730>)
+## type [RemoveBusinessAccountProfilePhotoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3914-L3919>)
 
 RemoveBusinessAccountProfilePhotoParams is the parameter set for RemoveBusinessAccountProfilePhoto.
 
@@ -13330,7 +13976,7 @@ type RemoveBusinessAccountProfilePhotoParams struct {
 ```
 
 <a name="RemoveChatVerificationParams"></a>
-## type [RemoveChatVerificationParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3602-L3605>)
+## type [RemoveChatVerificationParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3791-L3794>)
 
 RemoveChatVerificationParams is the parameter set for RemoveChatVerification.
 
@@ -13338,13 +13984,13 @@ Removes verification from a chat that is currently verified on behalf of the org
 
 ```go
 type RemoveChatVerificationParams struct {
-    // Unique identifier for the target chat or username of the target bot or channel in the format @username
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
     ChatID ChatID `json:"chat_id"`
 }
 ```
 
 <a name="RemoveMyProfilePhotoParams"></a>
-## type [RemoveMyProfilePhotoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3407-L3408>)
+## type [RemoveMyProfilePhotoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3588-L3589>)
 
 RemoveMyProfilePhotoParams is the parameter set for RemoveMyProfilePhoto.
 
@@ -13356,7 +14002,7 @@ type RemoveMyProfilePhotoParams struct {
 ```
 
 <a name="RemoveUserVerificationParams"></a>
-## type [RemoveUserVerificationParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3587-L3590>)
+## type [RemoveUserVerificationParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3776-L3779>)
 
 RemoveUserVerificationParams is the parameter set for RemoveUserVerification.
 
@@ -13370,11 +14016,11 @@ type RemoveUserVerificationParams struct {
 ```
 
 <a name="ReopenForumTopicParams"></a>
-## type [ReopenForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2962-L2967>)
+## type [ReopenForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3083-L3088>)
 
 ReopenForumTopicParams is the parameter set for ReopenForumTopic.
 
-Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights, unless it is the creator of the topic. Returns True on success.
+Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right, unless it is the creator of the topic. Returns True on success.
 
 ```go
 type ReopenForumTopicParams struct {
@@ -13386,11 +14032,11 @@ type ReopenForumTopicParams struct {
 ```
 
 <a name="ReopenGeneralForumTopicParams"></a>
-## type [ReopenGeneralForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3045-L3048>)
+## type [ReopenGeneralForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3166-L3169>)
 
 ReopenGeneralForumTopicParams is the parameter set for ReopenGeneralForumTopic.
 
-Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights. The topic will be automatically unhidden if it was hidden. Returns True on success.
+Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right. The topic will be automatically unhidden if it was hidden. Returns True on success.
 
 ```go
 type ReopenGeneralForumTopicParams struct {
@@ -13400,7 +14046,7 @@ type ReopenGeneralForumTopicParams struct {
 ```
 
 <a name="ReplaceManagedBotTokenParams"></a>
-## type [ReplaceManagedBotTokenParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3194-L3197>)
+## type [ReplaceManagedBotTokenParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3332-L3335>)
 
 ReplaceManagedBotTokenParams is the parameter set for ReplaceManagedBotToken.
 
@@ -13414,7 +14060,7 @@ type ReplaceManagedBotTokenParams struct {
 ```
 
 <a name="ReplaceStickerInSetParams"></a>
-## type [ReplaceStickerInSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4893-L4902>)
+## type [ReplaceStickerInSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5158-L5167>)
 
 ReplaceStickerInSetParams is the parameter set for ReplaceStickerInSet.
 
@@ -13434,7 +14080,7 @@ type ReplaceStickerInSetParams struct {
 ```
 
 <a name="ReplyKeyboardMarkup"></a>
-## type [ReplyKeyboardMarkup](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2563-L2578>)
+## type [ReplyKeyboardMarkup](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2712-L2727>)
 
 This object represents a custom keyboard with reply options \(see Introduction to bots for details and examples\). Not supported in channels and for messages sent on behalf of a business account.
 
@@ -13450,7 +14096,7 @@ type ReplyKeyboardMarkup struct {
     OneTimeKeyboard *bool `json:"one_time_keyboard,omitempty"`
     // Optional. The placeholder to be shown in the input field when the keyboard is active; 1-64 characters
     InputFieldPlaceholder string `json:"input_field_placeholder,omitempty"`
-    // Optional. Use this parameter if you want to show the keyboard to specific users only. Targets: 1) users that are @mentioned in the text of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.Example: A user requests to change the bot's language, bot replies to the request with a keyboard to select the new language. Other users in the group don't see the keyboard.
+    // Optional. Use this parameter if you want to show the keyboard to specific users only. Targets: 1) users that are @mentioned in the text of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.Example: A user requests to change the bot's language, and the bot replies to the request with a keyboard to select the new language. Other users in the group don't see the keyboard.
     Selective *bool `json:"selective,omitempty"`
     // Optional. Pass True if the reply interface must be shown to the user, as if they had manually selected the bot's message and tapped 'Reply'
     ForceReply *bool `json:"force_reply,omitempty"`
@@ -13458,21 +14104,21 @@ type ReplyKeyboardMarkup struct {
 ```
 
 <a name="ReplyKeyboardRemove"></a>
-## type [ReplyKeyboardRemove](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2665-L2670>)
+## type [ReplyKeyboardRemove](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2814-L2819>)
 
 Upon receiving a message with this object, Telegram clients will remove the current custom keyboard and display the default letter\-keyboard. By default, custom keyboards are displayed until a new keyboard is sent by a bot. An exception is made for one\-time keyboards that are hidden immediately after the user presses a button \(see ReplyKeyboardMarkup\). Not supported in channels and for messages sent on behalf of a business account.
 
 ```go
 type ReplyKeyboardRemove struct {
-    // Requests clients to remove the custom keyboard (user will not be able to summon this keyboard; if you want to hide the keyboard from sight but keep it accessible, use one_time_keyboard in ReplyKeyboardMarkup)
+    // Requests clients to remove the custom keyboard (the user will not be able to summon this keyboard; if you want to hide the keyboard from sight but keep it accessible, use one_time_keyboard in ReplyKeyboardMarkup)
     RemoveKeyboard bool `json:"remove_keyboard"`
-    // Optional. Use this parameter if you want to remove the keyboard for specific users only. Targets: 1) users that are @mentioned in the text of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.Example: A user votes in a poll, bot returns confirmation message in reply to the vote and removes the keyboard for that user, while still showing the keyboard with poll options to users who haven't voted yet.
+    // Optional. Use this parameter if you want to remove the keyboard for specific users only. Targets: 1) users that are @mentioned in the text of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.Example: A user votes in a poll, and the bot returns a confirmation message in reply to the vote and removes the keyboard for that user, while still showing the keyboard with poll options to users who haven't voted yet.
     Selective *bool `json:"selective,omitempty"`
 }
 ```
 
 <a name="ReplyParameters"></a>
-## type [ReplyParameters](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L753-L774>)
+## type [ReplyParameters](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L833-L856>)
 
 Describes reply parameters for the message that is being sent.
 
@@ -13480,7 +14126,7 @@ Describes reply parameters for the message that is being sent.
 type ReplyParameters struct {
     // Optional. Identifier of the message that will be replied to in the current chat, or in the chat chat_id if it is specified. Required if ephemeral_message_id isn't specified.
     MessageID *int64 `json:"message_id,omitempty"`
-    // Optional. If the message to be replied to is from a different chat, unique identifier for the chat or username of the bot, supergroup or channel in the format @username. Not supported for messages sent on behalf of a business account, messages from channel direct messages chats and ephemeral messages.
+    // Optional. If the message to be replied to is from a different chat, unique identifier for the chat or username of the bot, supergroup, or channel in the format @username. Not supported for messages sent on behalf of a business account, messages from channel direct messages chats and ephemeral messages.
     ChatID *ChatID `json:"chat_id,omitempty"`
     // Optional. Identifier of the incoming ephemeral message that will be replied to in the current chat. A reply to an ephemeral message must itself be an ephemeral message. An ephemeral message may only be replied to within 15 seconds of being sent. Required if message_id isn't specified.
     EphemeralMessageID *int64 `json:"ephemeral_message_id,omitempty"`
@@ -13492,7 +14138,9 @@ type ReplyParameters struct {
     QuoteParseMode ParseMode `json:"quote_parse_mode,omitempty"`
     // Optional. A JSON-serialized list of special entities that appear in the quote. It can be specified instead of quote_parse_mode.
     QuoteEntities []MessageEntity `json:"quote_entities,omitempty"`
-    // Optional. Position of the quote in the original message in UTF-16 code units
+    // Optional. A JSON-serialized list of quoted parts of the rich message to be replied to. Must contain one element for each quoted text of the message in the order of their appearance. Each of the following is a separate quoted text: the text of a paragraph, a heading, a preformatted block, a footer, or a mathematical expression; the text and the credit of a block quotation or a pull quotation; the summary of a details block; the caption and each cell of a table; the text and the credit of a caption of a media block, a collage, a slideshow, or a map. Texts of blocks nested in lists, block quotations, details, collages, and slideshows are separate quoted texts too. The first and the last elements can contain only a part of the corresponding text; all other elements must contain the whole text. Formatting of the quoted parts must be kept, and rich texts must be nested in the same way as in the message received from the server. Mathematical expressions must be quoted entirely. Buttons in RichBlockButtons, anchors and dividers can't be quoted. Up to 32 quoted texts with a total length of up to 1024 characters can be specified. Only plain text, RichTextBold, RichTextItalic, RichTextUnderline, RichTextStrikethrough, RichTextSpoiler, RichTextSubscript, RichTextSuperscript, RichTextDateTime, RichTextCustomEmoji, RichTextMathematicalExpression, and arrays of them are kept in the quote; other rich text types are replaced with their text. If non-empty, then quote, quote_parse_mode and quote_entities are ignored.
+    QuoteRichTexts []RichText `json:"quote_rich_texts,omitempty"`
+    // Optional. Position of the quote in the original message in UTF-16 code units. For quotes from rich messages, it is the position in the text formed by joining plain texts of all quotable texts of the message, separated by line feeds.
     QuotePosition *int64 `json:"quote_position,omitempty"`
     // Optional. Identifier of the specific checklist task to be replied to
     ChecklistTaskID *int64 `json:"checklist_task_id,omitempty"`
@@ -13501,8 +14149,17 @@ type ReplyParameters struct {
 }
 ```
 
+<a name="ReplyParameters.UnmarshalJSON"></a>
+### func \(\*ReplyParameters\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L860>)
+
+```go
+func (m *ReplyParameters) UnmarshalJSON(data []byte) error
+```
+
+UnmarshalJSON decodes ReplyParameters by dispatching union\-typed fields \(QuoteRichTexts\) through their concrete UnmarshalXxx helpers.
+
 <a name="RepostStoryParams"></a>
-## type [RepostStoryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3984-L3997>)
+## type [RepostStoryParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4205-L4218>)
 
 RepostStoryParams is the parameter set for RepostStory.
 
@@ -13540,7 +14197,7 @@ type ResponseParameters struct {
 ```
 
 <a name="RestrictChatMemberParams"></a>
-## type [RestrictChatMemberParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2236-L2247>)
+## type [RestrictChatMemberParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2344-L2355>)
 
 RestrictChatMemberParams is the parameter set for RestrictChatMember.
 
@@ -13556,13 +14213,13 @@ type RestrictChatMemberParams struct {
     Permissions ChatPermissions `json:"permissions"`
     // Pass True if chat permissions are set independently. Otherwise, the can_send_other_messages and can_add_web_page_previews permissions will imply the can_send_messages, can_send_audios, can_send_documents, can_send_photos, can_send_videos, can_send_video_notes, and can_send_voice_notes permissions; the can_send_polls permission will imply the can_send_messages permission.
     UseIndependentChatPermissions *bool `json:"use_independent_chat_permissions,omitempty"`
-    // Date when restrictions will be lifted for the user; Unix time. If user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever.
+    // Date when restrictions will be lifted for the user; Unix time. If the user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever.
     UntilDate *int64 `json:"until_date,omitempty"`
 }
 ```
 
 <a name="Result"></a>
-## type [Result](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L404>)
+## type [Result](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L428>)
 
 
 
@@ -13581,7 +14238,7 @@ const (
 ```
 
 <a name="RevenueWithdrawalState"></a>
-## type [RevenueWithdrawalState](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11054>)
+## type [RevenueWithdrawalState](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11811>)
 
 RevenueWithdrawalState is a union type. The following concrete variants implement it:
 
@@ -13598,7 +14255,7 @@ type RevenueWithdrawalState interface {
 ```
 
 <a name="UnmarshalRevenueWithdrawalState"></a>
-### func [UnmarshalRevenueWithdrawalState](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11067>)
+### func [UnmarshalRevenueWithdrawalState](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11824>)
 
 ```go
 func UnmarshalRevenueWithdrawalState(data []byte) (RevenueWithdrawalState, error)
@@ -13607,7 +14264,7 @@ func UnmarshalRevenueWithdrawalState(data []byte) (RevenueWithdrawalState, error
 UnmarshalRevenueWithdrawalState decodes a RevenueWithdrawalState from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="RevenueWithdrawalStateFailed"></a>
-## type [RevenueWithdrawalStateFailed](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11140-L11143>)
+## type [RevenueWithdrawalStateFailed](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11897-L11900>)
 
 The withdrawal failed and the transaction was refunded.
 
@@ -13619,7 +14276,7 @@ type RevenueWithdrawalStateFailed struct {
 ```
 
 <a name="RevenueWithdrawalStateFailed.MarshalJSON"></a>
-### func \(\*RevenueWithdrawalStateFailed\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11150>)
+### func \(\*RevenueWithdrawalStateFailed\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11907>)
 
 ```go
 func (v *RevenueWithdrawalStateFailed) MarshalJSON() ([]byte, error)
@@ -13628,7 +14285,7 @@ func (v *RevenueWithdrawalStateFailed) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RevenueWithdrawalStateFailed with the discriminator field "type" forced to "failed". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RevenueWithdrawalStateKind"></a>
-## type [RevenueWithdrawalStateKind](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L412>)
+## type [RevenueWithdrawalStateKind](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L436>)
 
 
 
@@ -13647,7 +14304,7 @@ const (
 ```
 
 <a name="RevenueWithdrawalStatePending"></a>
-## type [RevenueWithdrawalStatePending](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11092-L11095>)
+## type [RevenueWithdrawalStatePending](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11849-L11852>)
 
 The withdrawal is in progress.
 
@@ -13659,7 +14316,7 @@ type RevenueWithdrawalStatePending struct {
 ```
 
 <a name="RevenueWithdrawalStatePending.MarshalJSON"></a>
-### func \(\*RevenueWithdrawalStatePending\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11102>)
+### func \(\*RevenueWithdrawalStatePending\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11859>)
 
 ```go
 func (v *RevenueWithdrawalStatePending) MarshalJSON() ([]byte, error)
@@ -13668,7 +14325,7 @@ func (v *RevenueWithdrawalStatePending) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RevenueWithdrawalStatePending with the discriminator field "type" forced to "pending". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RevenueWithdrawalStateSucceeded"></a>
-## type [RevenueWithdrawalStateSucceeded](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11114-L11121>)
+## type [RevenueWithdrawalStateSucceeded](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11871-L11878>)
 
 The withdrawal succeeded.
 
@@ -13684,7 +14341,7 @@ type RevenueWithdrawalStateSucceeded struct {
 ```
 
 <a name="RevenueWithdrawalStateSucceeded.MarshalJSON"></a>
-### func \(\*RevenueWithdrawalStateSucceeded\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11128>)
+### func \(\*RevenueWithdrawalStateSucceeded\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11885>)
 
 ```go
 func (v *RevenueWithdrawalStateSucceeded) MarshalJSON() ([]byte, error)
@@ -13693,11 +14350,11 @@ func (v *RevenueWithdrawalStateSucceeded) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RevenueWithdrawalStateSucceeded with the discriminator field "type" forced to "succeeded". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RevokeChatInviteLinkParams"></a>
-## type [RevokeChatInviteLinkParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2508-L2513>)
+## type [RevokeChatInviteLinkParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2616-L2621>)
 
 RevokeChatInviteLinkParams is the parameter set for RevokeChatInviteLink.
 
-Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as ChatInviteLink object.
+Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as a ChatInviteLink object.
 
 ```go
 type RevokeChatInviteLinkParams struct {
@@ -13709,7 +14366,7 @@ type RevokeChatInviteLinkParams struct {
 ```
 
 <a name="RichBlock"></a>
-## type [RichBlock](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7468>)
+## type [RichBlock](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8159>)
 
 RichBlock is a union type. The following concrete variants implement it:
 
@@ -13747,7 +14404,7 @@ type RichBlock interface {
 ```
 
 <a name="UnmarshalRichBlock"></a>
-### func [UnmarshalRichBlock](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7544>)
+### func [UnmarshalRichBlock](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8235>)
 
 ```go
 func UnmarshalRichBlock(data []byte) (RichBlock, error)
@@ -13756,7 +14413,7 @@ func UnmarshalRichBlock(data []byte) (RichBlock, error)
 UnmarshalRichBlock decodes a RichBlock from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="RichBlockAnchor"></a>
-## type [RichBlockAnchor](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7853-L7858>)
+## type [RichBlockAnchor](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8544-L8549>)
 
 A block with an anchor, corresponding to the HTML tag \<a\> with the attribute name.
 
@@ -13770,7 +14427,7 @@ type RichBlockAnchor struct {
 ```
 
 <a name="RichBlockAnchor.MarshalJSON"></a>
-### func \(\*RichBlockAnchor\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7865>)
+### func \(\*RichBlockAnchor\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8556>)
 
 ```go
 func (v *RichBlockAnchor) MarshalJSON() ([]byte, error)
@@ -13779,7 +14436,7 @@ func (v *RichBlockAnchor) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockAnchor with the discriminator field "type" forced to "anchor". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockAnimation"></a>
-## type [RichBlockAnimation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8389-L8398>)
+## type [RichBlockAnimation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9088-L9097>)
 
 A block with an animation, corresponding to the HTML tag \<video\>.
 
@@ -13797,7 +14454,7 @@ type RichBlockAnimation struct {
 ```
 
 <a name="RichBlockAnimation.MarshalJSON"></a>
-### func \(\*RichBlockAnimation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8405>)
+### func \(\*RichBlockAnimation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9104>)
 
 ```go
 func (v *RichBlockAnimation) MarshalJSON() ([]byte, error)
@@ -13806,7 +14463,7 @@ func (v *RichBlockAnimation) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockAnimation with the discriminator field "type" forced to "animation". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockAudio"></a>
-## type [RichBlockAudio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8417-L8424>)
+## type [RichBlockAudio](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9116-L9123>)
 
 A block with a music file, corresponding to the HTML tag \<audio\>.
 
@@ -13822,7 +14479,7 @@ type RichBlockAudio struct {
 ```
 
 <a name="RichBlockAudio.MarshalJSON"></a>
-### func \(\*RichBlockAudio\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8431>)
+### func \(\*RichBlockAudio\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9130>)
 
 ```go
 func (v *RichBlockAudio) MarshalJSON() ([]byte, error)
@@ -13831,7 +14488,7 @@ func (v *RichBlockAudio) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockAudio with the discriminator field "type" forced to "audio". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockBlockQuotation"></a>
-## type [RichBlockBlockQuotation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7901-L7908>)
+## type [RichBlockBlockQuotation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8592-L8599>)
 
 A block quotation, corresponding to the HTML tag \<blockquote\>.
 
@@ -13847,7 +14504,7 @@ type RichBlockBlockQuotation struct {
 ```
 
 <a name="RichBlockBlockQuotation.MarshalJSON"></a>
-### func \(\*RichBlockBlockQuotation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7915>)
+### func \(\*RichBlockBlockQuotation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8606>)
 
 ```go
 func (v *RichBlockBlockQuotation) MarshalJSON() ([]byte, error)
@@ -13856,7 +14513,7 @@ func (v *RichBlockBlockQuotation) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockBlockQuotation with the discriminator field "type" forced to "blockquote". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockBlockQuotation.UnmarshalJSON"></a>
-### func \(\*RichBlockBlockQuotation\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7928>)
+### func \(\*RichBlockBlockQuotation\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8619>)
 
 ```go
 func (m *RichBlockBlockQuotation) UnmarshalJSON(data []byte) error
@@ -13865,7 +14522,7 @@ func (m *RichBlockBlockQuotation) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichBlockBlockQuotation by dispatching union\-typed fields \(Blocks, Credit\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichBlockButtons"></a>
-## type [RichBlockButtons](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8363-L8370>)
+## type [RichBlockButtons](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9062-L9069>)
 
 A block containing a list of buttons that are shown in one row, corresponding to the custom HTML tag \<tg\-button\-row\>.
 
@@ -13881,7 +14538,7 @@ type RichBlockButtons struct {
 ```
 
 <a name="RichBlockButtons.MarshalJSON"></a>
-### func \(\*RichBlockButtons\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8377>)
+### func \(\*RichBlockButtons\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9076>)
 
 ```go
 func (v *RichBlockButtons) MarshalJSON() ([]byte, error)
@@ -13890,7 +14547,7 @@ func (v *RichBlockButtons) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockButtons with the discriminator field "type" forced to "buttons". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockButtonsAlign"></a>
-## type [RichBlockButtonsAlign](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L420>)
+## type [RichBlockButtonsAlign](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L444>)
 
 
 
@@ -13909,7 +14566,7 @@ const (
 ```
 
 <a name="RichBlockCaption"></a>
-## type [RichBlockCaption](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7311-L7316>)
+## type [RichBlockCaption](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8002-L8007>)
 
 Caption of a rich formatted block.
 
@@ -13923,7 +14580,7 @@ type RichBlockCaption struct {
 ```
 
 <a name="RichBlockCaption.UnmarshalJSON"></a>
-### func \(\*RichBlockCaption\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7320>)
+### func \(\*RichBlockCaption\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8011>)
 
 ```go
 func (m *RichBlockCaption) UnmarshalJSON(data []byte) error
@@ -13932,7 +14589,7 @@ func (m *RichBlockCaption) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichBlockCaption by dispatching union\-typed fields \(Text, Credit\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichBlockCollage"></a>
-## type [RichBlockCollage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8089-L8096>)
+## type [RichBlockCollage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8788-L8795>)
 
 A collage, corresponding to the custom HTML tag \<tg\-collage\>.
 
@@ -13948,7 +14605,7 @@ type RichBlockCollage struct {
 ```
 
 <a name="RichBlockCollage.MarshalJSON"></a>
-### func \(\*RichBlockCollage\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8103>)
+### func \(\*RichBlockCollage\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8802>)
 
 ```go
 func (v *RichBlockCollage) MarshalJSON() ([]byte, error)
@@ -13957,7 +14614,7 @@ func (v *RichBlockCollage) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockCollage with the discriminator field "type" forced to "collage". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockCollage.UnmarshalJSON"></a>
-### func \(\*RichBlockCollage\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8116>)
+### func \(\*RichBlockCollage\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8815>)
 
 ```go
 func (m *RichBlockCollage) UnmarshalJSON(data []byte) error
@@ -13966,7 +14623,7 @@ func (m *RichBlockCollage) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichBlockCollage by dispatching union\-typed fields \(Blocks\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichBlockDetails"></a>
-## type [RichBlockDetails](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8261-L8270>)
+## type [RichBlockDetails](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8960-L8969>)
 
 An expandable block for details disclosure, corresponding to the HTML tag \<details\>.
 
@@ -13984,7 +14641,7 @@ type RichBlockDetails struct {
 ```
 
 <a name="RichBlockDetails.MarshalJSON"></a>
-### func \(\*RichBlockDetails\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8277>)
+### func \(\*RichBlockDetails\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8976>)
 
 ```go
 func (v *RichBlockDetails) MarshalJSON() ([]byte, error)
@@ -13993,7 +14650,7 @@ func (v *RichBlockDetails) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockDetails with the discriminator field "type" forced to "details". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockDetails.UnmarshalJSON"></a>
-### func \(\*RichBlockDetails\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8290>)
+### func \(\*RichBlockDetails\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8989>)
 
 ```go
 func (m *RichBlockDetails) UnmarshalJSON(data []byte) error
@@ -14002,7 +14659,7 @@ func (m *RichBlockDetails) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichBlockDetails by dispatching union\-typed fields \(Summary, Blocks\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichBlockDivider"></a>
-## type [RichBlockDivider](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7807-L7810>)
+## type [RichBlockDivider](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8498-L8501>)
 
 A divider, corresponding to the HTML tag \<hr/\>.
 
@@ -14014,7 +14671,7 @@ type RichBlockDivider struct {
 ```
 
 <a name="RichBlockDivider.MarshalJSON"></a>
-### func \(\*RichBlockDivider\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7817>)
+### func \(\*RichBlockDivider\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8508>)
 
 ```go
 func (v *RichBlockDivider) MarshalJSON() ([]byte, error)
@@ -14023,7 +14680,7 @@ func (v *RichBlockDivider) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockDivider with the discriminator field "type" forced to "divider". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockDocument"></a>
-## type [RichBlockDocument](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8443-L8450>)
+## type [RichBlockDocument](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9142-L9149>)
 
 A block with a general file, corresponding to the custom HTML tag \<tg\-document\>.
 
@@ -14039,7 +14696,7 @@ type RichBlockDocument struct {
 ```
 
 <a name="RichBlockDocument.MarshalJSON"></a>
-### func \(\*RichBlockDocument\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8457>)
+### func \(\*RichBlockDocument\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9156>)
 
 ```go
 func (v *RichBlockDocument) MarshalJSON() ([]byte, error)
@@ -14048,23 +14705,23 @@ func (v *RichBlockDocument) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockDocument with the discriminator field "type" forced to "document". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockExpandableBlockQuotation"></a>
-## type [RichBlockExpandableBlockQuotation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7969-L7976>)
+## type [RichBlockExpandableBlockQuotation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8660-L8667>)
 
-A block quotation, corresponding to the HTML tag \<blockquote\> with custom attribute "expandable".
+A block quotation, corresponding to the HTML tag \<blockquote\> with the custom attribute "expandable".
 
 ```go
 type RichBlockExpandableBlockQuotation struct {
     // Type of the block, always “expandable_blockquote”
     Type RichBlockType `json:"type"`
     // Content of the block
-    Text RichText `json:"text"`
+    Blocks []RichBlock `json:"blocks"`
     // Optional. Credit of the block
     Credit RichText `json:"credit,omitempty"`
 }
 ```
 
 <a name="RichBlockExpandableBlockQuotation.MarshalJSON"></a>
-### func \(\*RichBlockExpandableBlockQuotation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7983>)
+### func \(\*RichBlockExpandableBlockQuotation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8674>)
 
 ```go
 func (v *RichBlockExpandableBlockQuotation) MarshalJSON() ([]byte, error)
@@ -14073,16 +14730,16 @@ func (v *RichBlockExpandableBlockQuotation) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockExpandableBlockQuotation with the discriminator field "type" forced to "expandable\_blockquote". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockExpandableBlockQuotation.UnmarshalJSON"></a>
-### func \(\*RichBlockExpandableBlockQuotation\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7996>)
+### func \(\*RichBlockExpandableBlockQuotation\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8687>)
 
 ```go
 func (m *RichBlockExpandableBlockQuotation) UnmarshalJSON(data []byte) error
 ```
 
-UnmarshalJSON decodes RichBlockExpandableBlockQuotation by dispatching union\-typed fields \(Text, Credit\) through their concrete UnmarshalXxx helpers.
+UnmarshalJSON decodes RichBlockExpandableBlockQuotation by dispatching union\-typed fields \(Blocks, Credit\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichBlockFooter"></a>
-## type [RichBlockFooter](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7759-L7764>)
+## type [RichBlockFooter](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8450-L8455>)
 
 A footer, corresponding to the HTML tag \<footer\>.
 
@@ -14096,7 +14753,7 @@ type RichBlockFooter struct {
 ```
 
 <a name="RichBlockFooter.MarshalJSON"></a>
-### func \(\*RichBlockFooter\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7771>)
+### func \(\*RichBlockFooter\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8462>)
 
 ```go
 func (v *RichBlockFooter) MarshalJSON() ([]byte, error)
@@ -14105,7 +14762,7 @@ func (v *RichBlockFooter) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockFooter with the discriminator field "type" forced to "footer". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockFooter.UnmarshalJSON"></a>
-### func \(\*RichBlockFooter\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7784>)
+### func \(\*RichBlockFooter\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8475>)
 
 ```go
 func (m *RichBlockFooter) UnmarshalJSON(data []byte) error
@@ -14114,7 +14771,7 @@ func (m *RichBlockFooter) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichBlockFooter by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichBlockList"></a>
-## type [RichBlockList](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7877-L7882>)
+## type [RichBlockList](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8568-L8573>)
 
 A list of blocks, corresponding to the HTML tag \<ul\> or \<ol\> with multiple nested tags \<li\>.
 
@@ -14128,7 +14785,7 @@ type RichBlockList struct {
 ```
 
 <a name="RichBlockList.MarshalJSON"></a>
-### func \(\*RichBlockList\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7889>)
+### func \(\*RichBlockList\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8580>)
 
 ```go
 func (v *RichBlockList) MarshalJSON() ([]byte, error)
@@ -14137,7 +14794,7 @@ func (v *RichBlockList) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockList with the discriminator field "type" forced to "list". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockListItem"></a>
-## type [RichBlockListItem](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7393-L7406>)
+## type [RichBlockListItem](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8084-L8097>)
 
 An item of a list.
 
@@ -14159,7 +14816,7 @@ type RichBlockListItem struct {
 ```
 
 <a name="RichBlockListItem.UnmarshalJSON"></a>
-### func \(\*RichBlockListItem\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7410>)
+### func \(\*RichBlockListItem\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8101>)
 
 ```go
 func (m *RichBlockListItem) UnmarshalJSON(data []byte) error
@@ -14168,7 +14825,7 @@ func (m *RichBlockListItem) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichBlockListItem by dispatching union\-typed fields \(Blocks\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichBlockListItemType"></a>
-## type [RichBlockListItemType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L428>)
+## type [RichBlockListItemType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L452>)
 
 
 
@@ -14189,7 +14846,7 @@ const (
 ```
 
 <a name="RichBlockMap"></a>
-## type [RichBlockMap](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8331-L8344>)
+## type [RichBlockMap](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9030-L9043>)
 
 A block with a map, corresponding to the custom HTML tag \<tg\-map\>.
 
@@ -14211,7 +14868,7 @@ type RichBlockMap struct {
 ```
 
 <a name="RichBlockMap.MarshalJSON"></a>
-### func \(\*RichBlockMap\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8351>)
+### func \(\*RichBlockMap\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9050>)
 
 ```go
 func (v *RichBlockMap) MarshalJSON() ([]byte, error)
@@ -14220,7 +14877,7 @@ func (v *RichBlockMap) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockMap with the discriminator field "type" forced to "map". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockMathematicalExpression"></a>
-## type [RichBlockMathematicalExpression](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7829-L7834>)
+## type [RichBlockMathematicalExpression](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8520-L8525>)
 
 A block with a mathematical expression in LaTeX format, corresponding to the custom HTML tag \<tg\-math\-block\>.
 
@@ -14234,7 +14891,7 @@ type RichBlockMathematicalExpression struct {
 ```
 
 <a name="RichBlockMathematicalExpression.MarshalJSON"></a>
-### func \(\*RichBlockMathematicalExpression\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7841>)
+### func \(\*RichBlockMathematicalExpression\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8532>)
 
 ```go
 func (v *RichBlockMathematicalExpression) MarshalJSON() ([]byte, error)
@@ -14243,7 +14900,7 @@ func (v *RichBlockMathematicalExpression) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockMathematicalExpression with the discriminator field "type" forced to "mathematical\_expression". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockParagraph"></a>
-## type [RichBlockParagraph](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7611-L7616>)
+## type [RichBlockParagraph](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8302-L8307>)
 
 A text paragraph, corresponding to the HTML tag \<p\>.
 
@@ -14257,7 +14914,7 @@ type RichBlockParagraph struct {
 ```
 
 <a name="RichBlockParagraph.MarshalJSON"></a>
-### func \(\*RichBlockParagraph\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7623>)
+### func \(\*RichBlockParagraph\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8314>)
 
 ```go
 func (v *RichBlockParagraph) MarshalJSON() ([]byte, error)
@@ -14266,7 +14923,7 @@ func (v *RichBlockParagraph) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockParagraph with the discriminator field "type" forced to "paragraph". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockParagraph.UnmarshalJSON"></a>
-### func \(\*RichBlockParagraph\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7636>)
+### func \(\*RichBlockParagraph\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8327>)
 
 ```go
 func (m *RichBlockParagraph) UnmarshalJSON(data []byte) error
@@ -14275,7 +14932,7 @@ func (m *RichBlockParagraph) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichBlockParagraph by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichBlockPhoto"></a>
-## type [RichBlockPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8469-L8478>)
+## type [RichBlockPhoto](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9168-L9177>)
 
 A block with a photo, corresponding to the HTML tag \<img\>.
 
@@ -14293,7 +14950,7 @@ type RichBlockPhoto struct {
 ```
 
 <a name="RichBlockPhoto.MarshalJSON"></a>
-### func \(\*RichBlockPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8485>)
+### func \(\*RichBlockPhoto\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9184>)
 
 ```go
 func (v *RichBlockPhoto) MarshalJSON() ([]byte, error)
@@ -14302,7 +14959,7 @@ func (v *RichBlockPhoto) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockPhoto with the discriminator field "type" forced to "photo". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockPreformatted"></a>
-## type [RichBlockPreformatted](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7709-L7716>)
+## type [RichBlockPreformatted](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8400-L8407>)
 
 A preformatted text block, corresponding to the nested HTML tags \<pre\> and \<code\>.
 
@@ -14318,7 +14975,7 @@ type RichBlockPreformatted struct {
 ```
 
 <a name="RichBlockPreformatted.MarshalJSON"></a>
-### func \(\*RichBlockPreformatted\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7723>)
+### func \(\*RichBlockPreformatted\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8414>)
 
 ```go
 func (v *RichBlockPreformatted) MarshalJSON() ([]byte, error)
@@ -14327,7 +14984,7 @@ func (v *RichBlockPreformatted) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockPreformatted with the discriminator field "type" forced to "pre". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockPreformatted.UnmarshalJSON"></a>
-### func \(\*RichBlockPreformatted\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7736>)
+### func \(\*RichBlockPreformatted\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8427>)
 
 ```go
 func (m *RichBlockPreformatted) UnmarshalJSON(data []byte) error
@@ -14336,7 +14993,7 @@ func (m *RichBlockPreformatted) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichBlockPreformatted by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichBlockPullQuotation"></a>
-## type [RichBlockPullQuotation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8029-L8036>)
+## type [RichBlockPullQuotation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8728-L8735>)
 
 A quotation with centered text, loosely corresponding to the HTML tag \<aside\>.
 
@@ -14352,7 +15009,7 @@ type RichBlockPullQuotation struct {
 ```
 
 <a name="RichBlockPullQuotation.MarshalJSON"></a>
-### func \(\*RichBlockPullQuotation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8043>)
+### func \(\*RichBlockPullQuotation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8742>)
 
 ```go
 func (v *RichBlockPullQuotation) MarshalJSON() ([]byte, error)
@@ -14361,7 +15018,7 @@ func (v *RichBlockPullQuotation) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockPullQuotation with the discriminator field "type" forced to "pullquote". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockPullQuotation.UnmarshalJSON"></a>
-### func \(\*RichBlockPullQuotation\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8056>)
+### func \(\*RichBlockPullQuotation\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8755>)
 
 ```go
 func (m *RichBlockPullQuotation) UnmarshalJSON(data []byte) error
@@ -14370,7 +15027,7 @@ func (m *RichBlockPullQuotation) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichBlockPullQuotation by dispatching union\-typed fields \(Text, Credit\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichBlockSectionHeading"></a>
-## type [RichBlockSectionHeading](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7659-L7666>)
+## type [RichBlockSectionHeading](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8350-L8357>)
 
 A section heading, corresponding to the HTML tags \<h1\>, \<h2\>, \<h3\>, \<h4\>, \<h5\>, or \<h6\>.
 
@@ -14386,7 +15043,7 @@ type RichBlockSectionHeading struct {
 ```
 
 <a name="RichBlockSectionHeading.MarshalJSON"></a>
-### func \(\*RichBlockSectionHeading\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7673>)
+### func \(\*RichBlockSectionHeading\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8364>)
 
 ```go
 func (v *RichBlockSectionHeading) MarshalJSON() ([]byte, error)
@@ -14395,7 +15052,7 @@ func (v *RichBlockSectionHeading) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockSectionHeading with the discriminator field "type" forced to "heading". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockSectionHeading.UnmarshalJSON"></a>
-### func \(\*RichBlockSectionHeading\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7686>)
+### func \(\*RichBlockSectionHeading\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8377>)
 
 ```go
 func (m *RichBlockSectionHeading) UnmarshalJSON(data []byte) error
@@ -14404,7 +15061,7 @@ func (m *RichBlockSectionHeading) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichBlockSectionHeading by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichBlockSlideshow"></a>
-## type [RichBlockSlideshow](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8147-L8154>)
+## type [RichBlockSlideshow](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8846-L8853>)
 
 A slideshow, corresponding to the custom HTML tag \<tg\-slideshow\>.
 
@@ -14420,7 +15077,7 @@ type RichBlockSlideshow struct {
 ```
 
 <a name="RichBlockSlideshow.MarshalJSON"></a>
-### func \(\*RichBlockSlideshow\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8161>)
+### func \(\*RichBlockSlideshow\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8860>)
 
 ```go
 func (v *RichBlockSlideshow) MarshalJSON() ([]byte, error)
@@ -14429,7 +15086,7 @@ func (v *RichBlockSlideshow) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockSlideshow with the discriminator field "type" forced to "slideshow". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockSlideshow.UnmarshalJSON"></a>
-### func \(\*RichBlockSlideshow\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8174>)
+### func \(\*RichBlockSlideshow\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8873>)
 
 ```go
 func (m *RichBlockSlideshow) UnmarshalJSON(data []byte) error
@@ -14438,7 +15095,7 @@ func (m *RichBlockSlideshow) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichBlockSlideshow by dispatching union\-typed fields \(Blocks\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichBlockTable"></a>
-## type [RichBlockTable](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8205-L8218>)
+## type [RichBlockTable](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8904-L8917>)
 
 A table, corresponding to the HTML tag \<table\>.
 
@@ -14460,7 +15117,7 @@ type RichBlockTable struct {
 ```
 
 <a name="RichBlockTable.MarshalJSON"></a>
-### func \(\*RichBlockTable\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8225>)
+### func \(\*RichBlockTable\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8924>)
 
 ```go
 func (v *RichBlockTable) MarshalJSON() ([]byte, error)
@@ -14469,7 +15126,7 @@ func (v *RichBlockTable) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockTable with the discriminator field "type" forced to "table". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockTable.UnmarshalJSON"></a>
-### func \(\*RichBlockTable\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8238>)
+### func \(\*RichBlockTable\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8937>)
 
 ```go
 func (m *RichBlockTable) UnmarshalJSON(data []byte) error
@@ -14478,7 +15135,7 @@ func (m *RichBlockTable) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichBlockTable by dispatching union\-typed fields \(Caption\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichBlockTableCell"></a>
-## type [RichBlockTableCell](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7353-L7366>)
+## type [RichBlockTableCell](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8044-L8057>)
 
 Cell in a table.
 
@@ -14500,7 +15157,7 @@ type RichBlockTableCell struct {
 ```
 
 <a name="RichBlockTableCell.UnmarshalJSON"></a>
-### func \(\*RichBlockTableCell\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7370>)
+### func \(\*RichBlockTableCell\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8061>)
 
 ```go
 func (m *RichBlockTableCell) UnmarshalJSON(data []byte) error
@@ -14509,7 +15166,7 @@ func (m *RichBlockTableCell) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichBlockTableCell by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichBlockTableCellValign"></a>
-## type [RichBlockTableCellValign](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L438>)
+## type [RichBlockTableCellValign](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L462>)
 
 
 
@@ -14528,9 +15185,9 @@ const (
 ```
 
 <a name="RichBlockThinking"></a>
-## type [RichBlockThinking](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8551-L8556>)
+## type [RichBlockThinking](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9250-L9255>)
 
-A block with a “Thinking…” placeholder, corresponding to the custom HTML tag \<tg\-thinking\>. The block may be used only in sendRichMessageDraft, therefore it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
+A block with a “Thinking…” placeholder, corresponding to the custom HTML tag \<tg\-thinking\>. The block may be used only in sendRichMessageDraft; therefore, it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
 
 ```go
 type RichBlockThinking struct {
@@ -14542,7 +15199,7 @@ type RichBlockThinking struct {
 ```
 
 <a name="RichBlockThinking.MarshalJSON"></a>
-### func \(\*RichBlockThinking\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8563>)
+### func \(\*RichBlockThinking\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9262>)
 
 ```go
 func (v *RichBlockThinking) MarshalJSON() ([]byte, error)
@@ -14551,7 +15208,7 @@ func (v *RichBlockThinking) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockThinking with the discriminator field "type" forced to "thinking". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockThinking.UnmarshalJSON"></a>
-### func \(\*RichBlockThinking\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8576>)
+### func \(\*RichBlockThinking\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9275>)
 
 ```go
 func (m *RichBlockThinking) UnmarshalJSON(data []byte) error
@@ -14560,7 +15217,7 @@ func (m *RichBlockThinking) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichBlockThinking by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichBlockType"></a>
-## type [RichBlockType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L446>)
+## type [RichBlockType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L470>)
 
 
 
@@ -14600,7 +15257,7 @@ const (
 ```
 
 <a name="RichBlockVideo"></a>
-## type [RichBlockVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8497-L8506>)
+## type [RichBlockVideo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9196-L9205>)
 
 A block with a video, corresponding to the HTML tag \<video\>.
 
@@ -14618,7 +15275,7 @@ type RichBlockVideo struct {
 ```
 
 <a name="RichBlockVideo.MarshalJSON"></a>
-### func \(\*RichBlockVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8513>)
+### func \(\*RichBlockVideo\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9212>)
 
 ```go
 func (v *RichBlockVideo) MarshalJSON() ([]byte, error)
@@ -14627,7 +15284,7 @@ func (v *RichBlockVideo) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockVideo with the discriminator field "type" forced to "video". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichBlockVoiceNote"></a>
-## type [RichBlockVoiceNote](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8525-L8532>)
+## type [RichBlockVoiceNote](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9224-L9231>)
 
 A block with a voice note, corresponding to the HTML tag \<audio\>.
 
@@ -14643,7 +15300,7 @@ type RichBlockVoiceNote struct {
 ```
 
 <a name="RichBlockVoiceNote.MarshalJSON"></a>
-### func \(\*RichBlockVoiceNote\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L8539>)
+### func \(\*RichBlockVoiceNote\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L9238>)
 
 ```go
 func (v *RichBlockVoiceNote) MarshalJSON() ([]byte, error)
@@ -14652,7 +15309,7 @@ func (v *RichBlockVoiceNote) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichBlockVoiceNote with the discriminator field "type" forced to "voice\_note". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichMessage"></a>
-## type [RichMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5738-L5743>)
+## type [RichMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6373-L6378>)
 
 Rich formatted message.
 
@@ -14666,7 +15323,7 @@ type RichMessage struct {
 ```
 
 <a name="RichMessage.UnmarshalJSON"></a>
-### func \(\*RichMessage\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5747>)
+### func \(\*RichMessage\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6382>)
 
 ```go
 func (m *RichMessage) UnmarshalJSON(data []byte) error
@@ -14675,7 +15332,7 @@ func (m *RichMessage) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichMessage by dispatching union\-typed fields \(Blocks\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichMessageButton"></a>
-## type [RichMessageButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5834-L5857>)
+## type [RichMessageButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6469-L6492>)
 
 This object represents a button in a RichMessage. Exactly one of the fields other than text and style must be used to specify the type of the button.
 
@@ -14707,7 +15364,7 @@ type RichMessageButton struct {
 ```
 
 <a name="RichMessageButton.UnmarshalJSON"></a>
-### func \(\*RichMessageButton\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5861>)
+### func \(\*RichMessageButton\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6496>)
 
 ```go
 func (m *RichMessageButton) UnmarshalJSON(data []byte) error
@@ -14716,7 +15373,7 @@ func (m *RichMessageButton) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichMessageButton by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichMessageButtonStyle"></a>
-## type [RichMessageButtonStyle](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L475>)
+## type [RichMessageButtonStyle](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L499>)
 
 
 
@@ -14736,7 +15393,7 @@ const (
 ```
 
 <a name="RichText"></a>
-## type [RichText](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5915>)
+## type [RichText](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6551>)
 
 RichText is a union type. The following concrete variants implement it:
 
@@ -14757,6 +15414,7 @@ RichText is a union type. The following concrete variants implement it:
 - RichTextEmailAddress
 - RichTextPhoneNumber
 - RichTextBankCardNumber
+- RichTextTonAddress
 - RichTextMention
 - RichTextHashtag
 - RichTextCashtag
@@ -14778,7 +15436,7 @@ type RichText interface {
 ```
 
 <a name="UnmarshalRichText"></a>
-### func [UnmarshalRichText](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6028>)
+### func [UnmarshalRichText](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6667>)
 
 ```go
 func UnmarshalRichText(data []byte) (RichText, error)
@@ -14787,7 +15445,7 @@ func UnmarshalRichText(data []byte) (RichText, error)
 UnmarshalRichText decodes a RichText from JSON. Telegram documents this type as either a bare JSON string, a JSON array of RichText, or an object dispatched by its "type" field; leading whitespace is trimmed and the first remaining byte selects the shape.
 
 <a name="RichTextAnchor"></a>
-## type [RichTextAnchor](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7137-L7142>)
+## type [RichTextAnchor](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7828-L7833>)
 
 An anchor.
 
@@ -14801,7 +15459,7 @@ type RichTextAnchor struct {
 ```
 
 <a name="RichTextAnchor.MarshalJSON"></a>
-### func \(\*RichTextAnchor\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7149>)
+### func \(\*RichTextAnchor\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7840>)
 
 ```go
 func (v *RichTextAnchor) MarshalJSON() ([]byte, error)
@@ -14810,7 +15468,7 @@ func (v *RichTextAnchor) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextAnchor with the discriminator field "type" forced to "anchor". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextAnchorLink"></a>
-## type [RichTextAnchorLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7161-L7168>)
+## type [RichTextAnchorLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7852-L7859>)
 
 A link to an anchor.
 
@@ -14820,13 +15478,13 @@ type RichTextAnchorLink struct {
     Type RichTextType `json:"type"`
     // The link text
     Text RichText `json:"text"`
-    // The name of the anchor. If the name is empty, then the link brings back to the top of the message.
+    // The name of the anchor. If the name is empty, then the link brings the user back to the top of the message.
     AnchorName string `json:"anchor_name"`
 }
 ```
 
 <a name="RichTextAnchorLink.MarshalJSON"></a>
-### func \(\*RichTextAnchorLink\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7175>)
+### func \(\*RichTextAnchorLink\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7866>)
 
 ```go
 func (v *RichTextAnchorLink) MarshalJSON() ([]byte, error)
@@ -14835,7 +15493,7 @@ func (v *RichTextAnchorLink) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextAnchorLink with the discriminator field "type" forced to "anchor\_link". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextAnchorLink.UnmarshalJSON"></a>
-### func \(\*RichTextAnchorLink\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7188>)
+### func \(\*RichTextAnchorLink\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7879>)
 
 ```go
 func (m *RichTextAnchorLink) UnmarshalJSON(data []byte) error
@@ -14844,7 +15502,7 @@ func (m *RichTextAnchorLink) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextAnchorLink by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextBankCardNumber"></a>
-## type [RichTextBankCardNumber](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6863-L6870>)
+## type [RichTextBankCardNumber](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7504-L7511>)
 
 A text with a bank card number.
 
@@ -14860,7 +15518,7 @@ type RichTextBankCardNumber struct {
 ```
 
 <a name="RichTextBankCardNumber.MarshalJSON"></a>
-### func \(\*RichTextBankCardNumber\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6877>)
+### func \(\*RichTextBankCardNumber\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7518>)
 
 ```go
 func (v *RichTextBankCardNumber) MarshalJSON() ([]byte, error)
@@ -14869,7 +15527,7 @@ func (v *RichTextBankCardNumber) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextBankCardNumber with the discriminator field "type" forced to "bank\_card\_number". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextBankCardNumber.UnmarshalJSON"></a>
-### func \(\*RichTextBankCardNumber\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6890>)
+### func \(\*RichTextBankCardNumber\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7531>)
 
 ```go
 func (m *RichTextBankCardNumber) UnmarshalJSON(data []byte) error
@@ -14878,7 +15536,7 @@ func (m *RichTextBankCardNumber) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextBankCardNumber by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextBold"></a>
-## type [RichTextBold](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6129-L6134>)
+## type [RichTextBold](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6770-L6775>)
 
 A bold text.
 
@@ -14892,7 +15550,7 @@ type RichTextBold struct {
 ```
 
 <a name="RichTextBold.MarshalJSON"></a>
-### func \(\*RichTextBold\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6141>)
+### func \(\*RichTextBold\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6782>)
 
 ```go
 func (v *RichTextBold) MarshalJSON() ([]byte, error)
@@ -14901,7 +15559,7 @@ func (v *RichTextBold) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextBold with the discriminator field "type" forced to "bold". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextBold.UnmarshalJSON"></a>
-### func \(\*RichTextBold\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6154>)
+### func \(\*RichTextBold\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6795>)
 
 ```go
 func (m *RichTextBold) UnmarshalJSON(data []byte) error
@@ -14910,7 +15568,7 @@ func (m *RichTextBold) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextBold by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextBotCommand"></a>
-## type [RichTextBotCommand](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7063-L7070>)
+## type [RichTextBotCommand](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7754-L7761>)
 
 A bot command.
 
@@ -14926,7 +15584,7 @@ type RichTextBotCommand struct {
 ```
 
 <a name="RichTextBotCommand.MarshalJSON"></a>
-### func \(\*RichTextBotCommand\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7077>)
+### func \(\*RichTextBotCommand\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7768>)
 
 ```go
 func (v *RichTextBotCommand) MarshalJSON() ([]byte, error)
@@ -14935,7 +15593,7 @@ func (v *RichTextBotCommand) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextBotCommand with the discriminator field "type" forced to "bot\_command". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextBotCommand.UnmarshalJSON"></a>
-### func \(\*RichTextBotCommand\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7090>)
+### func \(\*RichTextBotCommand\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7781>)
 
 ```go
 func (m *RichTextBotCommand) UnmarshalJSON(data []byte) error
@@ -14944,7 +15602,7 @@ func (m *RichTextBotCommand) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextBotCommand by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextButton"></a>
-## type [RichTextButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7113-L7118>)
+## type [RichTextButton](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7804-L7809>)
 
 A button.
 
@@ -14958,7 +15616,7 @@ type RichTextButton struct {
 ```
 
 <a name="RichTextButton.MarshalJSON"></a>
-### func \(\*RichTextButton\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7125>)
+### func \(\*RichTextButton\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7816>)
 
 ```go
 func (v *RichTextButton) MarshalJSON() ([]byte, error)
@@ -14967,7 +15625,7 @@ func (v *RichTextButton) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextButton with the discriminator field "type" forced to "button". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextCashtag"></a>
-## type [RichTextCashtag](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7013-L7020>)
+## type [RichTextCashtag](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7704-L7711>)
 
 A cashtag.
 
@@ -14983,7 +15641,7 @@ type RichTextCashtag struct {
 ```
 
 <a name="RichTextCashtag.MarshalJSON"></a>
-### func \(\*RichTextCashtag\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7027>)
+### func \(\*RichTextCashtag\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7718>)
 
 ```go
 func (v *RichTextCashtag) MarshalJSON() ([]byte, error)
@@ -14992,7 +15650,7 @@ func (v *RichTextCashtag) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextCashtag with the discriminator field "type" forced to "cashtag". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextCashtag.UnmarshalJSON"></a>
-### func \(\*RichTextCashtag\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7040>)
+### func \(\*RichTextCashtag\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7731>)
 
 ```go
 func (m *RichTextCashtag) UnmarshalJSON(data []byte) error
@@ -15001,7 +15659,7 @@ func (m *RichTextCashtag) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextCashtag by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextCode"></a>
-## type [RichTextCode](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6615-L6620>)
+## type [RichTextCode](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7256-L7261>)
 
 A monowidth text.
 
@@ -15015,7 +15673,7 @@ type RichTextCode struct {
 ```
 
 <a name="RichTextCode.MarshalJSON"></a>
-### func \(\*RichTextCode\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6627>)
+### func \(\*RichTextCode\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7268>)
 
 ```go
 func (v *RichTextCode) MarshalJSON() ([]byte, error)
@@ -15024,7 +15682,7 @@ func (v *RichTextCode) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextCode with the discriminator field "type" forced to "code". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextCode.UnmarshalJSON"></a>
-### func \(\*RichTextCode\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6640>)
+### func \(\*RichTextCode\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7281>)
 
 ```go
 func (m *RichTextCode) UnmarshalJSON(data []byte) error
@@ -15033,7 +15691,7 @@ func (m *RichTextCode) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextCode by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextCustomEmoji"></a>
-## type [RichTextCustomEmoji](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6663-L6670>)
+## type [RichTextCustomEmoji](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7304-L7311>)
 
 A custom emoji.
 
@@ -15049,7 +15707,7 @@ type RichTextCustomEmoji struct {
 ```
 
 <a name="RichTextCustomEmoji.MarshalJSON"></a>
-### func \(\*RichTextCustomEmoji\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6677>)
+### func \(\*RichTextCustomEmoji\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7318>)
 
 ```go
 func (v *RichTextCustomEmoji) MarshalJSON() ([]byte, error)
@@ -15058,7 +15716,7 @@ func (v *RichTextCustomEmoji) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextCustomEmoji with the discriminator field "type" forced to "custom\_emoji". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextDateTime"></a>
-## type [RichTextDateTime](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6369-L6378>)
+## type [RichTextDateTime](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7010-L7019>)
 
 Formatted date and time.
 
@@ -15076,7 +15734,7 @@ type RichTextDateTime struct {
 ```
 
 <a name="RichTextDateTime.MarshalJSON"></a>
-### func \(\*RichTextDateTime\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6385>)
+### func \(\*RichTextDateTime\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7026>)
 
 ```go
 func (v *RichTextDateTime) MarshalJSON() ([]byte, error)
@@ -15085,7 +15743,7 @@ func (v *RichTextDateTime) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextDateTime with the discriminator field "type" forced to "date\_time". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextDateTime.UnmarshalJSON"></a>
-### func \(\*RichTextDateTime\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6398>)
+### func \(\*RichTextDateTime\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7039>)
 
 ```go
 func (m *RichTextDateTime) UnmarshalJSON(data []byte) error
@@ -15094,7 +15752,7 @@ func (m *RichTextDateTime) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextDateTime by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextEmailAddress"></a>
-## type [RichTextEmailAddress](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6763-L6770>)
+## type [RichTextEmailAddress](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7404-L7411>)
 
 A text with an email address.
 
@@ -15110,7 +15768,7 @@ type RichTextEmailAddress struct {
 ```
 
 <a name="RichTextEmailAddress.MarshalJSON"></a>
-### func \(\*RichTextEmailAddress\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6777>)
+### func \(\*RichTextEmailAddress\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7418>)
 
 ```go
 func (v *RichTextEmailAddress) MarshalJSON() ([]byte, error)
@@ -15119,7 +15777,7 @@ func (v *RichTextEmailAddress) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextEmailAddress with the discriminator field "type" forced to "email\_address". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextEmailAddress.UnmarshalJSON"></a>
-### func \(\*RichTextEmailAddress\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6790>)
+### func \(\*RichTextEmailAddress\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7431>)
 
 ```go
 func (m *RichTextEmailAddress) UnmarshalJSON(data []byte) error
@@ -15128,7 +15786,7 @@ func (m *RichTextEmailAddress) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextEmailAddress by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextHashtag"></a>
-## type [RichTextHashtag](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6963-L6970>)
+## type [RichTextHashtag](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7654-L7661>)
 
 A hashtag.
 
@@ -15144,7 +15802,7 @@ type RichTextHashtag struct {
 ```
 
 <a name="RichTextHashtag.MarshalJSON"></a>
-### func \(\*RichTextHashtag\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6977>)
+### func \(\*RichTextHashtag\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7668>)
 
 ```go
 func (v *RichTextHashtag) MarshalJSON() ([]byte, error)
@@ -15153,7 +15811,7 @@ func (v *RichTextHashtag) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextHashtag with the discriminator field "type" forced to "hashtag". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextHashtag.UnmarshalJSON"></a>
-### func \(\*RichTextHashtag\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6990>)
+### func \(\*RichTextHashtag\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7681>)
 
 ```go
 func (m *RichTextHashtag) UnmarshalJSON(data []byte) error
@@ -15162,7 +15820,7 @@ func (m *RichTextHashtag) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextHashtag by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextItalic"></a>
-## type [RichTextItalic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6177-L6182>)
+## type [RichTextItalic](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6818-L6823>)
 
 An italicized text.
 
@@ -15176,7 +15834,7 @@ type RichTextItalic struct {
 ```
 
 <a name="RichTextItalic.MarshalJSON"></a>
-### func \(\*RichTextItalic\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6189>)
+### func \(\*RichTextItalic\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6830>)
 
 ```go
 func (v *RichTextItalic) MarshalJSON() ([]byte, error)
@@ -15185,7 +15843,7 @@ func (v *RichTextItalic) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextItalic with the discriminator field "type" forced to "italic". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextItalic.UnmarshalJSON"></a>
-### func \(\*RichTextItalic\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6202>)
+### func \(\*RichTextItalic\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6843>)
 
 ```go
 func (m *RichTextItalic) UnmarshalJSON(data []byte) error
@@ -15194,7 +15852,7 @@ func (m *RichTextItalic) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextItalic by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextMarked"></a>
-## type [RichTextMarked](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6567-L6572>)
+## type [RichTextMarked](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7208-L7213>)
 
 A marked text.
 
@@ -15208,7 +15866,7 @@ type RichTextMarked struct {
 ```
 
 <a name="RichTextMarked.MarshalJSON"></a>
-### func \(\*RichTextMarked\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6579>)
+### func \(\*RichTextMarked\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7220>)
 
 ```go
 func (v *RichTextMarked) MarshalJSON() ([]byte, error)
@@ -15217,7 +15875,7 @@ func (v *RichTextMarked) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextMarked with the discriminator field "type" forced to "marked". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextMarked.UnmarshalJSON"></a>
-### func \(\*RichTextMarked\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6592>)
+### func \(\*RichTextMarked\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7233>)
 
 ```go
 func (m *RichTextMarked) UnmarshalJSON(data []byte) error
@@ -15226,7 +15884,7 @@ func (m *RichTextMarked) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextMarked by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextMathematicalExpression"></a>
-## type [RichTextMathematicalExpression](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6689-L6694>)
+## type [RichTextMathematicalExpression](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7330-L7335>)
 
 A mathematical expression.
 
@@ -15240,7 +15898,7 @@ type RichTextMathematicalExpression struct {
 ```
 
 <a name="RichTextMathematicalExpression.MarshalJSON"></a>
-### func \(\*RichTextMathematicalExpression\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6701>)
+### func \(\*RichTextMathematicalExpression\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7342>)
 
 ```go
 func (v *RichTextMathematicalExpression) MarshalJSON() ([]byte, error)
@@ -15249,7 +15907,7 @@ func (v *RichTextMathematicalExpression) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextMathematicalExpression with the discriminator field "type" forced to "mathematical\_expression". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextMention"></a>
-## type [RichTextMention](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6913-L6920>)
+## type [RichTextMention](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7604-L7611>)
 
 A mention by a username.
 
@@ -15265,7 +15923,7 @@ type RichTextMention struct {
 ```
 
 <a name="RichTextMention.MarshalJSON"></a>
-### func \(\*RichTextMention\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6927>)
+### func \(\*RichTextMention\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7618>)
 
 ```go
 func (v *RichTextMention) MarshalJSON() ([]byte, error)
@@ -15274,7 +15932,7 @@ func (v *RichTextMention) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextMention with the discriminator field "type" forced to "mention". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextMention.UnmarshalJSON"></a>
-### func \(\*RichTextMention\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6940>)
+### func \(\*RichTextMention\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7631>)
 
 ```go
 func (m *RichTextMention) UnmarshalJSON(data []byte) error
@@ -15283,7 +15941,7 @@ func (m *RichTextMention) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextMention by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextPhoneNumber"></a>
-## type [RichTextPhoneNumber](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6813-L6820>)
+## type [RichTextPhoneNumber](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7454-L7461>)
 
 A text with a phone number.
 
@@ -15299,7 +15957,7 @@ type RichTextPhoneNumber struct {
 ```
 
 <a name="RichTextPhoneNumber.MarshalJSON"></a>
-### func \(\*RichTextPhoneNumber\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6827>)
+### func \(\*RichTextPhoneNumber\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7468>)
 
 ```go
 func (v *RichTextPhoneNumber) MarshalJSON() ([]byte, error)
@@ -15308,7 +15966,7 @@ func (v *RichTextPhoneNumber) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextPhoneNumber with the discriminator field "type" forced to "phone\_number". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextPhoneNumber.UnmarshalJSON"></a>
-### func \(\*RichTextPhoneNumber\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6840>)
+### func \(\*RichTextPhoneNumber\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7481>)
 
 ```go
 func (m *RichTextPhoneNumber) UnmarshalJSON(data []byte) error
@@ -15317,7 +15975,7 @@ func (m *RichTextPhoneNumber) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextPhoneNumber by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextPlain"></a>
-## type [RichTextPlain](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5997-L5999>)
+## type [RichTextPlain](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6636-L6638>)
 
 RichTextPlain implements RichText for the bare JSON string wire shape Telegram documents for this union, alongside its object variants.
 
@@ -15328,7 +15986,7 @@ type RichTextPlain struct {
 ```
 
 <a name="RichTextPlain.MarshalJSON"></a>
-### func \(\*RichTextPlain\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6005>)
+### func \(\*RichTextPlain\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6644>)
 
 ```go
 func (v *RichTextPlain) MarshalJSON() ([]byte, error)
@@ -15337,7 +15995,7 @@ func (v *RichTextPlain) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextPlain back to its bare JSON string wire shape.
 
 <a name="RichTextReference"></a>
-## type [RichTextReference](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7211-L7218>)
+## type [RichTextReference](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7902-L7909>)
 
 A reference.
 
@@ -15353,7 +16011,7 @@ type RichTextReference struct {
 ```
 
 <a name="RichTextReference.MarshalJSON"></a>
-### func \(\*RichTextReference\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7225>)
+### func \(\*RichTextReference\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7916>)
 
 ```go
 func (v *RichTextReference) MarshalJSON() ([]byte, error)
@@ -15362,7 +16020,7 @@ func (v *RichTextReference) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextReference with the discriminator field "type" forced to "reference". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextReference.UnmarshalJSON"></a>
-### func \(\*RichTextReference\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7238>)
+### func \(\*RichTextReference\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7929>)
 
 ```go
 func (m *RichTextReference) UnmarshalJSON(data []byte) error
@@ -15371,7 +16029,7 @@ func (m *RichTextReference) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextReference by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextReferenceLink"></a>
-## type [RichTextReferenceLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7261-L7268>)
+## type [RichTextReferenceLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7952-L7959>)
 
 A link to a reference.
 
@@ -15387,7 +16045,7 @@ type RichTextReferenceLink struct {
 ```
 
 <a name="RichTextReferenceLink.MarshalJSON"></a>
-### func \(\*RichTextReferenceLink\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7275>)
+### func \(\*RichTextReferenceLink\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7966>)
 
 ```go
 func (v *RichTextReferenceLink) MarshalJSON() ([]byte, error)
@@ -15396,7 +16054,7 @@ func (v *RichTextReferenceLink) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextReferenceLink with the discriminator field "type" forced to "reference\_link". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextReferenceLink.UnmarshalJSON"></a>
-### func \(\*RichTextReferenceLink\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7288>)
+### func \(\*RichTextReferenceLink\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7979>)
 
 ```go
 func (m *RichTextReferenceLink) UnmarshalJSON(data []byte) error
@@ -15405,7 +16063,7 @@ func (m *RichTextReferenceLink) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextReferenceLink by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextSequence"></a>
-## type [RichTextSequence](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6011-L6013>)
+## type [RichTextSequence](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6650-L6652>)
 
 RichTextSequence implements RichText for the JSON array of RichText wire shape Telegram documents for this union, alongside its object variants.
 
@@ -15416,7 +16074,7 @@ type RichTextSequence struct {
 ```
 
 <a name="RichTextSequence.MarshalJSON"></a>
-### func \(\*RichTextSequence\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6019>)
+### func \(\*RichTextSequence\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6658>)
 
 ```go
 func (v *RichTextSequence) MarshalJSON() ([]byte, error)
@@ -15425,7 +16083,7 @@ func (v *RichTextSequence) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextSequence back to its bare JSON array wire shape.
 
 <a name="RichTextSpoiler"></a>
-## type [RichTextSpoiler](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6321-L6326>)
+## type [RichTextSpoiler](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6962-L6967>)
 
 A text covered by a spoiler.
 
@@ -15439,7 +16097,7 @@ type RichTextSpoiler struct {
 ```
 
 <a name="RichTextSpoiler.MarshalJSON"></a>
-### func \(\*RichTextSpoiler\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6333>)
+### func \(\*RichTextSpoiler\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6974>)
 
 ```go
 func (v *RichTextSpoiler) MarshalJSON() ([]byte, error)
@@ -15448,7 +16106,7 @@ func (v *RichTextSpoiler) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextSpoiler with the discriminator field "type" forced to "spoiler". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextSpoiler.UnmarshalJSON"></a>
-### func \(\*RichTextSpoiler\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6346>)
+### func \(\*RichTextSpoiler\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6987>)
 
 ```go
 func (m *RichTextSpoiler) UnmarshalJSON(data []byte) error
@@ -15457,7 +16115,7 @@ func (m *RichTextSpoiler) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextSpoiler by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextStrikethrough"></a>
-## type [RichTextStrikethrough](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6273-L6278>)
+## type [RichTextStrikethrough](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6914-L6919>)
 
 A strikethrough text.
 
@@ -15471,7 +16129,7 @@ type RichTextStrikethrough struct {
 ```
 
 <a name="RichTextStrikethrough.MarshalJSON"></a>
-### func \(\*RichTextStrikethrough\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6285>)
+### func \(\*RichTextStrikethrough\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6926>)
 
 ```go
 func (v *RichTextStrikethrough) MarshalJSON() ([]byte, error)
@@ -15480,7 +16138,7 @@ func (v *RichTextStrikethrough) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextStrikethrough with the discriminator field "type" forced to "strikethrough". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextStrikethrough.UnmarshalJSON"></a>
-### func \(\*RichTextStrikethrough\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6298>)
+### func \(\*RichTextStrikethrough\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6939>)
 
 ```go
 func (m *RichTextStrikethrough) UnmarshalJSON(data []byte) error
@@ -15489,7 +16147,7 @@ func (m *RichTextStrikethrough) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextStrikethrough by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextSubscript"></a>
-## type [RichTextSubscript](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6471-L6476>)
+## type [RichTextSubscript](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7112-L7117>)
 
 A subscript text.
 
@@ -15503,7 +16161,7 @@ type RichTextSubscript struct {
 ```
 
 <a name="RichTextSubscript.MarshalJSON"></a>
-### func \(\*RichTextSubscript\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6483>)
+### func \(\*RichTextSubscript\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7124>)
 
 ```go
 func (v *RichTextSubscript) MarshalJSON() ([]byte, error)
@@ -15512,7 +16170,7 @@ func (v *RichTextSubscript) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextSubscript with the discriminator field "type" forced to "subscript". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextSubscript.UnmarshalJSON"></a>
-### func \(\*RichTextSubscript\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6496>)
+### func \(\*RichTextSubscript\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7137>)
 
 ```go
 func (m *RichTextSubscript) UnmarshalJSON(data []byte) error
@@ -15521,7 +16179,7 @@ func (m *RichTextSubscript) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextSubscript by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextSuperscript"></a>
-## type [RichTextSuperscript](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6519-L6524>)
+## type [RichTextSuperscript](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7160-L7165>)
 
 A superscript text.
 
@@ -15535,7 +16193,7 @@ type RichTextSuperscript struct {
 ```
 
 <a name="RichTextSuperscript.MarshalJSON"></a>
-### func \(\*RichTextSuperscript\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6531>)
+### func \(\*RichTextSuperscript\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7172>)
 
 ```go
 func (v *RichTextSuperscript) MarshalJSON() ([]byte, error)
@@ -15544,7 +16202,7 @@ func (v *RichTextSuperscript) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextSuperscript with the discriminator field "type" forced to "superscript". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextSuperscript.UnmarshalJSON"></a>
-### func \(\*RichTextSuperscript\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6544>)
+### func \(\*RichTextSuperscript\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7185>)
 
 ```go
 func (m *RichTextSuperscript) UnmarshalJSON(data []byte) error
@@ -15553,7 +16211,7 @@ func (m *RichTextSuperscript) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextSuperscript by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextTextMention"></a>
-## type [RichTextTextMention](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6421-L6428>)
+## type [RichTextTextMention](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7062-L7069>)
 
 A mention of a Telegram user by their identifier.
 
@@ -15569,7 +16227,7 @@ type RichTextTextMention struct {
 ```
 
 <a name="RichTextTextMention.MarshalJSON"></a>
-### func \(\*RichTextTextMention\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6435>)
+### func \(\*RichTextTextMention\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7076>)
 
 ```go
 func (v *RichTextTextMention) MarshalJSON() ([]byte, error)
@@ -15578,7 +16236,7 @@ func (v *RichTextTextMention) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextTextMention with the discriminator field "type" forced to "text\_mention". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextTextMention.UnmarshalJSON"></a>
-### func \(\*RichTextTextMention\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6448>)
+### func \(\*RichTextTextMention\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7089>)
 
 ```go
 func (m *RichTextTextMention) UnmarshalJSON(data []byte) error
@@ -15586,8 +16244,42 @@ func (m *RichTextTextMention) UnmarshalJSON(data []byte) error
 
 UnmarshalJSON decodes RichTextTextMention by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
+<a name="RichTextTonAddress"></a>
+## type [RichTextTonAddress](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7554-L7561>)
+
+An address in the TON blockchain.
+
+```go
+type RichTextTonAddress struct {
+    // Type of the rich text, always “ton_address”
+    Type RichTextType `json:"type"`
+    // Text of the address
+    Text RichText `json:"text"`
+    // The address
+    Address string `json:"address"`
+}
+```
+
+<a name="RichTextTonAddress.MarshalJSON"></a>
+### func \(\*RichTextTonAddress\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7568>)
+
+```go
+func (v *RichTextTonAddress) MarshalJSON() ([]byte, error)
+```
+
+MarshalJSON encodes RichTextTonAddress with the discriminator field "type" forced to "ton\_address". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
+
+<a name="RichTextTonAddress.UnmarshalJSON"></a>
+### func \(\*RichTextTonAddress\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7581>)
+
+```go
+func (m *RichTextTonAddress) UnmarshalJSON(data []byte) error
+```
+
+UnmarshalJSON decodes RichTextTonAddress by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
+
 <a name="RichTextType"></a>
-## type [RichTextType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L484>)
+## type [RichTextType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L508>)
 
 
 
@@ -15616,6 +16308,7 @@ const (
     RichTextTypeEmailAddress           RichTextType = "email_address"
     RichTextTypePhoneNumber            RichTextType = "phone_number"
     RichTextTypeBankCardNumber         RichTextType = "bank_card_number"
+    RichTextTypeTonAddress             RichTextType = "ton_address"
     RichTextTypeMention                RichTextType = "mention"
     RichTextTypeHashtag                RichTextType = "hashtag"
     RichTextTypeCashtag                RichTextType = "cashtag"
@@ -15629,7 +16322,7 @@ const (
 ```
 
 <a name="RichTextUnderline"></a>
-## type [RichTextUnderline](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6225-L6230>)
+## type [RichTextUnderline](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6866-L6871>)
 
 An underlined text.
 
@@ -15643,7 +16336,7 @@ type RichTextUnderline struct {
 ```
 
 <a name="RichTextUnderline.MarshalJSON"></a>
-### func \(\*RichTextUnderline\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6237>)
+### func \(\*RichTextUnderline\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6878>)
 
 ```go
 func (v *RichTextUnderline) MarshalJSON() ([]byte, error)
@@ -15652,7 +16345,7 @@ func (v *RichTextUnderline) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextUnderline with the discriminator field "type" forced to "underline". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextUnderline.UnmarshalJSON"></a>
-### func \(\*RichTextUnderline\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6250>)
+### func \(\*RichTextUnderline\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6891>)
 
 ```go
 func (m *RichTextUnderline) UnmarshalJSON(data []byte) error
@@ -15661,7 +16354,7 @@ func (m *RichTextUnderline) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextUnderline by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="RichTextUrl"></a>
-## type [RichTextUrl](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6713-L6720>)
+## type [RichTextUrl](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7354-L7361>)
 
 A text with a link.
 
@@ -15677,7 +16370,7 @@ type RichTextUrl struct {
 ```
 
 <a name="RichTextUrl.MarshalJSON"></a>
-### func \(\*RichTextUrl\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6727>)
+### func \(\*RichTextUrl\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7368>)
 
 ```go
 func (v *RichTextUrl) MarshalJSON() ([]byte, error)
@@ -15686,7 +16379,7 @@ func (v *RichTextUrl) MarshalJSON() ([]byte, error)
 MarshalJSON encodes RichTextUrl with the discriminator field "type" forced to "url". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="RichTextUrl.UnmarshalJSON"></a>
-### func \(\*RichTextUrl\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6740>)
+### func \(\*RichTextUrl\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L7381>)
 
 ```go
 func (m *RichTextUrl) UnmarshalJSON(data []byte) error
@@ -15695,7 +16388,7 @@ func (m *RichTextUrl) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes RichTextUrl by dispatching union\-typed fields \(Text\) through their concrete UnmarshalXxx helpers.
 
 <a name="SavePreparedInlineMessageParams"></a>
-## type [SavePreparedInlineMessageParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4070-L4083>)
+## type [SavePreparedInlineMessageParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4291-L4304>)
 
 SavePreparedInlineMessageParams is the parameter set for SavePreparedInlineMessage.
 
@@ -15719,7 +16412,7 @@ type SavePreparedInlineMessageParams struct {
 ```
 
 <a name="SavePreparedKeyboardButtonParams"></a>
-## type [SavePreparedKeyboardButtonParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4095-L4100>)
+## type [SavePreparedKeyboardButtonParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4316-L4321>)
 
 SavePreparedKeyboardButtonParams is the parameter set for SavePreparedKeyboardButton.
 
@@ -15735,18 +16428,18 @@ type SavePreparedKeyboardButtonParams struct {
 ```
 
 <a name="SendAnimationParams"></a>
-## type [SendAnimationParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1132-L1177>)
+## type [SendAnimationParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1142-L1187>)
 
 SendAnimationParams is the parameter set for SendAnimation.
 
-Use this method to send animation files \(GIF or H.264/MPEG\-4 AVC video without sound\). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send animation files \(GIF or H.264/MPEG\-4 AVC video without sound\). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed in the future.
 
 ```go
 type SendAnimationParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    ChatID *ChatID `json:"chat_id,omitempty"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -15761,9 +16454,9 @@ type SendAnimationParams struct {
     Width *int64 `json:"width,omitempty"`
     // Animation height
     Height *int64 `json:"height,omitempty"`
-    // Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+    // Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
     Thumbnail *InputFile `json:"thumbnail,omitempty"`
-    // Animation caption (may also be used when resending animation by file_id), 0-1024 characters after entities parsing
+    // Animation caption (may also be used when resending animations by file_id), 0-1024 characters after entities parsing
     Caption string `json:"caption,omitempty"`
     // Mode for parsing entities in the animation caption. See formatting options for more details.
     ParseMode ParseMode `json:"parse_mode,omitempty"`
@@ -15791,7 +16484,7 @@ type SendAnimationParams struct {
 ```
 
 <a name="SendAnimationParams.HasFile"></a>
-### func \(\*SendAnimationParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1180>)
+### func \(\*SendAnimationParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1190>)
 
 ```go
 func (p *SendAnimationParams) HasFile() bool
@@ -15800,7 +16493,7 @@ func (p *SendAnimationParams) HasFile() bool
 HasFile reports whether a multipart upload is required.
 
 <a name="SendAnimationParams.MultipartFields"></a>
-### func \(\*SendAnimationParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1191>)
+### func \(\*SendAnimationParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1201>)
 
 ```go
 func (p *SendAnimationParams) MultipartFields() map[string]string
@@ -15809,7 +16502,7 @@ func (p *SendAnimationParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="SendAnimationParams.MultipartFiles"></a>
-### func \(\*SendAnimationParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1265>)
+### func \(\*SendAnimationParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1277>)
 
 ```go
 func (p *SendAnimationParams) MultipartFiles() []client.MultipartFile
@@ -15818,18 +16511,18 @@ func (p *SendAnimationParams) MultipartFiles() []client.MultipartFile
 MultipartFiles returns the file parts.
 
 <a name="SendAudioParams"></a>
-## type [SendAudioParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L653-L694>)
+## type [SendAudioParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L657-L698>)
 
 SendAudioParams is the parameter set for SendAudio.
 
-Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size, this limit may be changed in the future. For sending voice messages, use the sendVoice method instead.
+Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size; this limit may be changed in the future. For sending voice messages, use the sendVoice method instead.
 
 ```go
 type SendAudioParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    ChatID *ChatID `json:"chat_id,omitempty"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -15850,7 +16543,7 @@ type SendAudioParams struct {
     Performer string `json:"performer,omitempty"`
     // Track name
     Title string `json:"title,omitempty"`
-    // Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+    // Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
     Thumbnail *InputFile `json:"thumbnail,omitempty"`
     // Sends the message silently. Users will receive a notification with no sound.
     DisableNotification *bool `json:"disable_notification,omitempty"`
@@ -15870,7 +16563,7 @@ type SendAudioParams struct {
 ```
 
 <a name="SendAudioParams.HasFile"></a>
-### func \(\*SendAudioParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L697>)
+### func \(\*SendAudioParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L701>)
 
 ```go
 func (p *SendAudioParams) HasFile() bool
@@ -15879,7 +16572,7 @@ func (p *SendAudioParams) HasFile() bool
 HasFile reports whether a multipart upload is required.
 
 <a name="SendAudioParams.MultipartFields"></a>
-### func \(\*SendAudioParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L708>)
+### func \(\*SendAudioParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L712>)
 
 ```go
 func (p *SendAudioParams) MultipartFields() map[string]string
@@ -15888,7 +16581,7 @@ func (p *SendAudioParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="SendAudioParams.MultipartFiles"></a>
-### func \(\*SendAudioParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L776>)
+### func \(\*SendAudioParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L782>)
 
 ```go
 func (p *SendAudioParams) MultipartFiles() []client.MultipartFile
@@ -15897,7 +16590,7 @@ func (p *SendAudioParams) MultipartFiles() []client.MultipartFile
 MultipartFiles returns the file parts.
 
 <a name="SendChatActionParams"></a>
-## type [SendChatActionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2078-L2087>)
+## type [SendChatActionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2186-L2195>)
 
 SendChatActionParams is the parameter set for SendChatAction.
 
@@ -15917,7 +16610,7 @@ type SendChatActionParams struct {
 ```
 
 <a name="SendChatJoinRequestWebAppParams"></a>
-## type [SendChatJoinRequestWebAppParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2576-L2581>)
+## type [SendChatJoinRequestWebAppParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2684-L2689>)
 
 SendChatJoinRequestWebAppParams is the parameter set for SendChatJoinRequestWebApp.
 
@@ -15933,7 +16626,7 @@ type SendChatJoinRequestWebAppParams struct {
 ```
 
 <a name="SendChecklistParams"></a>
-## type [SendChecklistParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1981-L1998>)
+## type [SendChecklistParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2089-L2106>)
 
 SendChecklistParams is the parameter set for SendChecklist.
 
@@ -15961,7 +16654,7 @@ type SendChecklistParams struct {
 ```
 
 <a name="SendContactParams"></a>
-## type [SendContactParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1855-L1888>)
+## type [SendContactParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1963-L1996>)
 
 SendContactParams is the parameter set for SendContact.
 
@@ -15971,8 +16664,8 @@ Use this method to send phone contacts. On success, the sent Message is returned
 type SendContactParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    ChatID *ChatID `json:"chat_id,omitempty"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -16005,7 +16698,7 @@ type SendContactParams struct {
 ```
 
 <a name="SendDiceParams"></a>
-## type [SendDiceParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2010-L2035>)
+## type [SendDiceParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2118-L2143>)
 
 SendDiceParams is the parameter set for SendDice.
 
@@ -16015,7 +16708,7 @@ Use this method to send an animated emoji that will display a random value. On s
 type SendDiceParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
     ChatID ChatID `json:"chat_id"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
@@ -16041,18 +16734,18 @@ type SendDiceParams struct {
 ```
 
 <a name="SendDocumentParams"></a>
-## type [SendDocumentParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L806-L843>)
+## type [SendDocumentParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L812-L849>)
 
 SendDocumentParams is the parameter set for SendDocument.
 
-Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.
 
 ```go
 type SendDocumentParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    ChatID *ChatID `json:"chat_id,omitempty"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -16061,7 +16754,7 @@ type SendDocumentParams struct {
     EphemeralMessageParameters *EphemeralMessageParameters `json:"ephemeral_message_parameters,omitempty"`
     // File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data. More information on Sending Files »
     Document *InputFile `json:"document"`
-    // Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+    // Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
     Thumbnail *InputFile `json:"thumbnail,omitempty"`
     // Document caption (may also be used when resending documents by file_id), 0-1024 characters after entities parsing
     Caption string `json:"caption,omitempty"`
@@ -16089,7 +16782,7 @@ type SendDocumentParams struct {
 ```
 
 <a name="SendDocumentParams.HasFile"></a>
-### func \(\*SendDocumentParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L846>)
+### func \(\*SendDocumentParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L852>)
 
 ```go
 func (p *SendDocumentParams) HasFile() bool
@@ -16098,7 +16791,7 @@ func (p *SendDocumentParams) HasFile() bool
 HasFile reports whether a multipart upload is required.
 
 <a name="SendDocumentParams.MultipartFields"></a>
-### func \(\*SendDocumentParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L857>)
+### func \(\*SendDocumentParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L863>)
 
 ```go
 func (p *SendDocumentParams) MultipartFields() map[string]string
@@ -16107,7 +16800,7 @@ func (p *SendDocumentParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="SendDocumentParams.MultipartFiles"></a>
-### func \(\*SendDocumentParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L919>)
+### func \(\*SendDocumentParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L927>)
 
 ```go
 func (p *SendDocumentParams) MultipartFiles() []client.MultipartFile
@@ -16116,7 +16809,7 @@ func (p *SendDocumentParams) MultipartFiles() []client.MultipartFile
 MultipartFiles returns the file parts.
 
 <a name="SendGameParams"></a>
-## type [SendGameParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5411-L5432>)
+## type [SendGameParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5676-L5697>)
 
 SendGameParams is the parameter set for SendGame.
 
@@ -16148,7 +16841,7 @@ type SendGameParams struct {
 ```
 
 <a name="SendGiftParams"></a>
-## type [SendGiftParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3501-L3516>)
+## type [SendGiftParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3682-L3697>)
 
 SendGiftParams is the parameter set for SendGift.
 
@@ -16158,7 +16851,7 @@ Sends a gift to the given user or channel chat. The gift can't be converted to T
 type SendGiftParams struct {
     // Required if chat_id is not specified. Unique identifier of the target user who will receive the gift.
     UserID *int64 `json:"user_id,omitempty"`
-    // Required if user_id is not specified. Unique identifier for the chat or username of the channel (in the format @username) that will receive the gift.
+    // Required if user_id is not specified. Unique identifier for the chat that will receive the gift or username of the channel in the format @username.
     ChatID *ChatID `json:"chat_id,omitempty"`
     // Identifier of the gift; limited gifts can't be sent to channel chats
     GiftID string `json:"gift_id"`
@@ -16174,7 +16867,7 @@ type SendGiftParams struct {
 ```
 
 <a name="SendInvoiceParams"></a>
-## type [SendInvoiceParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5154-L5217>)
+## type [SendInvoiceParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5419-L5482>)
 
 SendInvoiceParams is the parameter set for SendInvoice.
 
@@ -16182,7 +16875,7 @@ Use this method to send invoices. On success, the sent Message is returned.
 
 ```go
 type SendInvoiceParams struct {
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
     ChatID ChatID `json:"chat_id"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
@@ -16192,7 +16885,7 @@ type SendInvoiceParams struct {
     Title string `json:"title"`
     // Product description, 1-255 characters
     Description string `json:"description"`
-    // Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.
+    // Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
     Payload string `json:"payload"`
     // Payment provider token, obtained via @BotFather. Pass an empty string for payments in Telegram Stars.
     ProviderToken string `json:"provider_token,omitempty"`
@@ -16200,13 +16893,13 @@ type SendInvoiceParams struct {
     Currency string `json:"currency"`
     // Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in Telegram Stars.
     Prices []LabeledPrice `json:"prices"`
-    // The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
+    // The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
     MaxTipAmount *int64 `json:"max_tip_amount,omitempty"`
-    // A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed max_tip_amount.
+    // A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed max_tip_amount.
     SuggestedTipAmounts []int64 `json:"suggested_tip_amounts,omitempty"`
     // Unique deep-linking parameter. If left empty, forwarded copies of the sent message will have a Pay button, allowing multiple users to pay directly from the forwarded message, using the same invoice. If non-empty, forwarded copies of the sent message will have a URL button with a deep link to the bot (instead of a Pay button), with the value used as the start parameter.
     StartParameter string `json:"start_parameter,omitempty"`
-    // JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider.
+    // JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
     ProviderData string `json:"provider_data,omitempty"`
     // URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service. People like it better when they see what they are paying for.
     PhotoURL string `json:"photo_url,omitempty"`
@@ -16248,7 +16941,7 @@ type SendInvoiceParams struct {
 ```
 
 <a name="SendLivePhotoParams"></a>
-## type [SendLivePhotoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L505-L544>)
+## type [SendLivePhotoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L507-L546>)
 
 SendLivePhotoParams is the parameter set for SendLivePhoto.
 
@@ -16258,8 +16951,8 @@ Use this method to send live photos. On success, the sent Message is returned.
 type SendLivePhotoParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    ChatID *ChatID `json:"chat_id,omitempty"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -16268,17 +16961,17 @@ type SendLivePhotoParams struct {
     EphemeralMessageParameters *EphemeralMessageParameters `json:"ephemeral_message_parameters,omitempty"`
     // Live photo video to send. The video must be no longer than 10 seconds and must not exceed 10 MB in size. Pass a file_id as String to send a video that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
     LivePhoto *InputFile `json:"live_photo"`
-    // The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
+    // The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new photo using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
     Photo *InputFile `json:"photo"`
-    // Video caption (may also be used when resending videos by file_id), 0-1024 characters after entities parsing
+    // Live photo caption (may also be used when resending live photos by file_id), 0-1024 characters after entities parsing
     Caption string `json:"caption,omitempty"`
-    // Mode for parsing entities in the video caption. See formatting options for more details.
+    // Mode for parsing entities in the live photo caption. See formatting options for more details.
     ParseMode ParseMode `json:"parse_mode,omitempty"`
     // A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
     CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
     // Pass True if the caption must be shown above the message media
     ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
-    // Pass True if the video needs to be covered with a spoiler animation
+    // Pass True if the live photo needs to be covered with a spoiler animation
     HasSpoiler *bool `json:"has_spoiler,omitempty"`
     // Sends the message silently. Users will receive a notification with no sound.
     DisableNotification *bool `json:"disable_notification,omitempty"`
@@ -16298,7 +16991,7 @@ type SendLivePhotoParams struct {
 ```
 
 <a name="SendLivePhotoParams.HasFile"></a>
-### func \(\*SendLivePhotoParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L547>)
+### func \(\*SendLivePhotoParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L549>)
 
 ```go
 func (p *SendLivePhotoParams) HasFile() bool
@@ -16307,7 +17000,7 @@ func (p *SendLivePhotoParams) HasFile() bool
 HasFile reports whether a multipart upload is required.
 
 <a name="SendLivePhotoParams.MultipartFields"></a>
-### func \(\*SendLivePhotoParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L558>)
+### func \(\*SendLivePhotoParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L560>)
 
 ```go
 func (p *SendLivePhotoParams) MultipartFields() map[string]string
@@ -16316,7 +17009,7 @@ func (p *SendLivePhotoParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="SendLivePhotoParams.MultipartFiles"></a>
-### func \(\*SendLivePhotoParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L623>)
+### func \(\*SendLivePhotoParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L627>)
 
 ```go
 func (p *SendLivePhotoParams) MultipartFiles() []client.MultipartFile
@@ -16325,18 +17018,18 @@ func (p *SendLivePhotoParams) MultipartFiles() []client.MultipartFile
 MultipartFiles returns the file parts.
 
 <a name="SendLocationParams"></a>
-## type [SendLocationParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1753-L1790>)
+## type [SendLocationParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1861-L1898>)
 
 SendLocationParams is the parameter set for SendLocation.
 
-Use this method to send point on the map. On success, the sent Message is returned.
+Use this method to send a point on the map. On success, the sent Message is returned.
 
 ```go
 type SendLocationParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    ChatID *ChatID `json:"chat_id,omitempty"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -16373,17 +17066,17 @@ type SendLocationParams struct {
 ```
 
 <a name="SendMediaGroupParams"></a>
-## type [SendMediaGroupParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1673-L1694>)
+## type [SendMediaGroupParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1781-L1802>)
 
 SendMediaGroupParams is the parameter set for SendMediaGroup.
 
-Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
+Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
 
 ```go
 type SendMediaGroupParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
     ChatID ChatID `json:"chat_id"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
@@ -16405,7 +17098,7 @@ type SendMediaGroupParams struct {
 ```
 
 <a name="SendMediaGroupParams.HasFile"></a>
-### func \(\*SendMediaGroupParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1697>)
+### func \(\*SendMediaGroupParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1805>)
 
 ```go
 func (p *SendMediaGroupParams) HasFile() bool
@@ -16414,7 +17107,7 @@ func (p *SendMediaGroupParams) HasFile() bool
 HasFile reports whether a multipart upload is required.
 
 <a name="SendMediaGroupParams.MultipartFields"></a>
-### func \(\*SendMediaGroupParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1702>)
+### func \(\*SendMediaGroupParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1810>)
 
 ```go
 func (p *SendMediaGroupParams) MultipartFields() map[string]string
@@ -16423,7 +17116,7 @@ func (p *SendMediaGroupParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="SendMediaGroupParams.MultipartFiles"></a>
-### func \(\*SendMediaGroupParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1738>)
+### func \(\*SendMediaGroupParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1846>)
 
 ```go
 func (p *SendMediaGroupParams) MultipartFiles() []client.MultipartFile
@@ -16432,7 +17125,7 @@ func (p *SendMediaGroupParams) MultipartFiles() []client.MultipartFile
 MultipartFiles returns the file parts.
 
 <a name="SendMessageDraftParams"></a>
-## type [SendMessageDraftParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2047-L2064>)
+## type [SendMessageDraftParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2155-L2172>)
 
 SendMessageDraftParams is the parameter set for SendMessageDraft.
 
@@ -16470,8 +17163,8 @@ Use this method to send text messages. On success, the sent Message is returned.
 type SendMessageParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    ChatID *ChatID `json:"chat_id,omitempty"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -16504,7 +17197,7 @@ type SendMessageParams struct {
 ```
 
 <a name="SendPaidMediaParams"></a>
-## type [SendPaidMediaParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1554-L1589>)
+## type [SendPaidMediaParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1662-L1697>)
 
 SendPaidMediaParams is the parameter set for SendPaidMedia.
 
@@ -16514,7 +17207,7 @@ Use this method to send paid media. On success, the sent Message is returned.
 type SendPaidMediaParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance.
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance.
     ChatID ChatID `json:"chat_id"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
@@ -16524,7 +17217,7 @@ type SendPaidMediaParams struct {
     StarCount int64 `json:"star_count"`
     // A JSON-serialized Array describing the media to be sent; up to 10 items
     Media []InputPaidMedia `json:"media"`
-    // Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your internal processes.
+    // Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user; use it for your internal processes.
     Payload string `json:"payload,omitempty"`
     // Media caption, 0-1024 characters after entities parsing
     Caption string `json:"caption,omitempty"`
@@ -16550,7 +17243,7 @@ type SendPaidMediaParams struct {
 ```
 
 <a name="SendPaidMediaParams.HasFile"></a>
-### func \(\*SendPaidMediaParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1592>)
+### func \(\*SendPaidMediaParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1700>)
 
 ```go
 func (p *SendPaidMediaParams) HasFile() bool
@@ -16559,7 +17252,7 @@ func (p *SendPaidMediaParams) HasFile() bool
 HasFile reports whether a multipart upload is required.
 
 <a name="SendPaidMediaParams.MultipartFields"></a>
-### func \(\*SendPaidMediaParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1597>)
+### func \(\*SendPaidMediaParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1705>)
 
 ```go
 func (p *SendPaidMediaParams) MultipartFields() map[string]string
@@ -16568,7 +17261,7 @@ func (p *SendPaidMediaParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="SendPaidMediaParams.MultipartFiles"></a>
-### func \(\*SendPaidMediaParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1658>)
+### func \(\*SendPaidMediaParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1766>)
 
 ```go
 func (p *SendPaidMediaParams) MultipartFiles() []client.MultipartFile
@@ -16587,8 +17280,8 @@ Use this method to send photos. On success, the sent Message is returned.
 type SendPhotoParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    ChatID *ChatID `json:"chat_id,omitempty"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -16643,7 +17336,7 @@ func (p *SendPhotoParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="SendPhotoParams.MultipartFiles"></a>
-### func \(\*SendPhotoParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L483>)
+### func \(\*SendPhotoParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L485>)
 
 ```go
 func (p *SendPhotoParams) MultipartFiles() []client.MultipartFile
@@ -16652,7 +17345,7 @@ func (p *SendPhotoParams) MultipartFiles() []client.MultipartFile
 MultipartFiles returns the file parts.
 
 <a name="SendPollParams"></a>
-## type [SendPollParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1900-L1969>)
+## type [SendPollParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2008-L2077>)
 
 SendPollParams is the parameter set for SendPoll.
 
@@ -16662,7 +17355,7 @@ Use this method to send a native poll. On success, the sent Message is returned.
 type SendPollParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username. Polls can't be sent to channel direct messages chats.
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username. Polls can't be sent to channel direct messages chats.
     ChatID ChatID `json:"chat_id"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
@@ -16680,7 +17373,7 @@ type SendPollParams struct {
     Type string `json:"type,omitempty"`
     // Pass True if the poll allows multiple answers, defaults to False
     AllowsMultipleAnswers *bool `json:"allows_multiple_answers,omitempty"`
-    // Pass True if the poll allows to change chosen answer options, defaults to False for quizzes and to True for regular polls
+    // Pass True if the poll allows changing the chosen answer options, defaults to False for quizzes and to True for regular polls
     AllowsRevoting *bool `json:"allows_revoting,omitempty"`
     // Pass True if the poll options must be shown in random order
     ShuffleOptions *bool `json:"shuffle_options,omitempty"`
@@ -16732,7 +17425,7 @@ type SendPollParams struct {
 ```
 
 <a name="SendRichMessageDraftParams"></a>
-## type [SendRichMessageDraftParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5104-L5117>)
+## type [SendRichMessageDraftParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5369-L5382>)
 
 SendRichMessageDraftParams is the parameter set for SendRichMessageDraft.
 
@@ -16746,7 +17439,7 @@ type SendRichMessageDraftParams struct {
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated. Otherwise, the draft is replaced without animation.
     DraftID int64 `json:"draft_id"`
-    // The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL isn't supported.
+    // The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL aren't supported.
     RichMessage InputRichMessage `json:"rich_message"`
     // Pass True to show the user a button to stop further drafts. The bot will receive an Update “stopped_message_generation” if the user presses the button.
     CanStop *bool `json:"can_stop,omitempty"`
@@ -16756,7 +17449,7 @@ type SendRichMessageDraftParams struct {
 ```
 
 <a name="SendRichMessageParams"></a>
-## type [SendRichMessageParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5065-L5092>)
+## type [SendRichMessageParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5330-L5357>)
 
 SendRichMessageParams is the parameter set for SendRichMessage.
 
@@ -16764,10 +17457,10 @@ Use this method to send rich messages. If the message contains a block with a me
 
 ```go
 type SendRichMessageParams struct {
-    // Unique identifier of the business connection on behalf of which the message will be sent. Bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages.
+    // Unique identifier of the business connection on behalf of which the message will be sent. The bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages.
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    ChatID *ChatID `json:"chat_id,omitempty"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -16793,8 +17486,48 @@ type SendRichMessageParams struct {
 }
 ```
 
+<a name="SendSharedWidgetParams"></a>
+## type [SendSharedWidgetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1621-L1650>)
+
+SendSharedWidgetParams is the parameter set for SendSharedWidget.
+
+Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
+
+```go
+type SendSharedWidgetParams struct {
+    // Unique identifier for the target chat or username of the target supergroup in the format @username
+    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    MessageThreadID *int64 `json:"message_thread_id,omitempty"`
+    // Unique identifier of the shared widget
+    WidgetID string `json:"widget_id"`
+    // Data of the widget, which is specific to the message, 0-1024 bytes
+    ChatData string `json:"chat_data,omitempty"`
+    // Widget caption, 0-1024 characters after entities parsing
+    Caption string `json:"caption,omitempty"`
+    // Mode for parsing entities in the widget caption. See formatting options for more details.
+    ParseMode ParseMode `json:"parse_mode,omitempty"`
+    // A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
+    // Pass True if the caption must be shown above the widget
+    ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
+    // Sends the message silently. Users will receive a notification with no sound.
+    DisableNotification *bool `json:"disable_notification,omitempty"`
+    // Protects the contents of the sent message from forwarding and saving
+    ProtectContent *bool `json:"protect_content,omitempty"`
+    // Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    AllowPaidBroadcast *bool `json:"allow_paid_broadcast,omitempty"`
+    // Unique identifier of the message effect to be added to the message; for private chats only
+    MessageEffectID string `json:"message_effect_id,omitempty"`
+    // Description of the message to reply to
+    ReplyParameters *ReplyParameters `json:"reply_parameters,omitempty"`
+    // Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    ReplyMarkup any `json:"reply_markup,omitempty"`
+}
+```
+
 <a name="SendStickerParams"></a>
-## type [SendStickerParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4626-L4655>)
+## type [SendStickerParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4889-L4918>)
 
 SendStickerParams is the parameter set for SendSticker.
 
@@ -16804,8 +17537,8 @@ Use this method to send static .WEBP, animated .TGS, or video .WEBM stickers. On
 type SendStickerParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    ChatID *ChatID `json:"chat_id,omitempty"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -16834,7 +17567,7 @@ type SendStickerParams struct {
 ```
 
 <a name="SendStickerParams.HasFile"></a>
-### func \(\*SendStickerParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4658>)
+### func \(\*SendStickerParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4921>)
 
 ```go
 func (p *SendStickerParams) HasFile() bool
@@ -16843,7 +17576,7 @@ func (p *SendStickerParams) HasFile() bool
 HasFile reports whether a multipart upload is required.
 
 <a name="SendStickerParams.MultipartFields"></a>
-### func \(\*SendStickerParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4666>)
+### func \(\*SendStickerParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4929>)
 
 ```go
 func (p *SendStickerParams) MultipartFields() map[string]string
@@ -16852,7 +17585,7 @@ func (p *SendStickerParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="SendStickerParams.MultipartFiles"></a>
-### func \(\*SendStickerParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4717>)
+### func \(\*SendStickerParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4982>)
 
 ```go
 func (p *SendStickerParams) MultipartFiles() []client.MultipartFile
@@ -16861,7 +17594,7 @@ func (p *SendStickerParams) MultipartFiles() []client.MultipartFile
 MultipartFiles returns the file parts.
 
 <a name="SendVenueParams"></a>
-## type [SendVenueParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1802-L1843>)
+## type [SendVenueParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1910-L1951>)
 
 SendVenueParams is the parameter set for SendVenue.
 
@@ -16871,8 +17604,8 @@ Use this method to send information about a venue. On success, the sent Message 
 type SendVenueParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    ChatID *ChatID `json:"chat_id,omitempty"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -16913,18 +17646,18 @@ type SendVenueParams struct {
 ```
 
 <a name="SendVideoNoteParams"></a>
-## type [SendVideoNoteParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1424-L1457>)
+## type [SendVideoNoteParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1438-L1471>)
 
 SendVideoNoteParams is the parameter set for SendVideoNote.
 
-Use this method to send a rounded square MPEG4 video of up to 1 minute long. On success, the sent Message is returned.
+Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent Message is returned.
 
 ```go
 type SendVideoNoteParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    ChatID *ChatID `json:"chat_id,omitempty"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -16937,7 +17670,7 @@ type SendVideoNoteParams struct {
     Duration *int64 `json:"duration,omitempty"`
     // Video width and height, i.e. diameter of the video message
     Length *int64 `json:"length,omitempty"`
-    // Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+    // Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
     Thumbnail *InputFile `json:"thumbnail,omitempty"`
     // Sends the message silently. Users will receive a notification with no sound.
     DisableNotification *bool `json:"disable_notification,omitempty"`
@@ -16957,7 +17690,7 @@ type SendVideoNoteParams struct {
 ```
 
 <a name="SendVideoNoteParams.HasFile"></a>
-### func \(\*SendVideoNoteParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1460>)
+### func \(\*SendVideoNoteParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1474>)
 
 ```go
 func (p *SendVideoNoteParams) HasFile() bool
@@ -16966,7 +17699,7 @@ func (p *SendVideoNoteParams) HasFile() bool
 HasFile reports whether a multipart upload is required.
 
 <a name="SendVideoNoteParams.MultipartFields"></a>
-### func \(\*SendVideoNoteParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1471>)
+### func \(\*SendVideoNoteParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1485>)
 
 ```go
 func (p *SendVideoNoteParams) MultipartFields() map[string]string
@@ -16975,7 +17708,7 @@ func (p *SendVideoNoteParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="SendVideoNoteParams.MultipartFiles"></a>
-### func \(\*SendVideoNoteParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1525>)
+### func \(\*SendVideoNoteParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1541>)
 
 ```go
 func (p *SendVideoNoteParams) MultipartFiles() []client.MultipartFile
@@ -16984,18 +17717,18 @@ func (p *SendVideoNoteParams) MultipartFiles() []client.MultipartFile
 MultipartFiles returns the file parts.
 
 <a name="SendVideoParams"></a>
-## type [SendVideoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L948-L999>)
+## type [SendVideoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L956-L1007>)
 
 SendVideoParams is the parameter set for SendVideo.
 
-Use this method to send video files, Telegram clients support MPEG4 videos \(other formats may be sent as Document\). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send video files; Telegram clients support MPEG4 videos \(other formats may be sent as Document\). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size; this limit may be changed in the future.
 
 ```go
 type SendVideoParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    ChatID *ChatID `json:"chat_id,omitempty"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -17010,7 +17743,7 @@ type SendVideoParams struct {
     Width *int64 `json:"width,omitempty"`
     // Video height
     Height *int64 `json:"height,omitempty"`
-    // Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+    // Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
     Thumbnail *InputFile `json:"thumbnail,omitempty"`
     // Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
     Cover *InputFile `json:"cover,omitempty"`
@@ -17046,7 +17779,7 @@ type SendVideoParams struct {
 ```
 
 <a name="SendVideoParams.HasFile"></a>
-### func \(\*SendVideoParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1002>)
+### func \(\*SendVideoParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1010>)
 
 ```go
 func (p *SendVideoParams) HasFile() bool
@@ -17055,7 +17788,7 @@ func (p *SendVideoParams) HasFile() bool
 HasFile reports whether a multipart upload is required.
 
 <a name="SendVideoParams.MultipartFields"></a>
-### func \(\*SendVideoParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1016>)
+### func \(\*SendVideoParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1024>)
 
 ```go
 func (p *SendVideoParams) MultipartFields() map[string]string
@@ -17064,7 +17797,7 @@ func (p *SendVideoParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="SendVideoParams.MultipartFiles"></a>
-### func \(\*SendVideoParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1096>)
+### func \(\*SendVideoParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1106>)
 
 ```go
 func (p *SendVideoParams) MultipartFiles() []client.MultipartFile
@@ -17073,18 +17806,18 @@ func (p *SendVideoParams) MultipartFiles() []client.MultipartFile
 MultipartFiles returns the file parts.
 
 <a name="SendVoiceParams"></a>
-## type [SendVoiceParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1294-L1329>)
+## type [SendVoiceParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1306-L1341>)
 
 SendVoiceParams is the parameter set for SendVoice.
 
-Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format \(other formats may be sent as Audio or Document\). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format \(other formats may be sent as Audio or Document\). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.
 
 ```go
 type SendVoiceParams struct {
     // Unique identifier of the business connection on behalf of which the message will be sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
-    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    ChatID *ChatID `json:"chat_id,omitempty"`
     // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     MessageThreadID *int64 `json:"message_thread_id,omitempty"`
     // Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -17119,7 +17852,7 @@ type SendVoiceParams struct {
 ```
 
 <a name="SendVoiceParams.HasFile"></a>
-### func \(\*SendVoiceParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1332>)
+### func \(\*SendVoiceParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1344>)
 
 ```go
 func (p *SendVoiceParams) HasFile() bool
@@ -17128,7 +17861,7 @@ func (p *SendVoiceParams) HasFile() bool
 HasFile reports whether a multipart upload is required.
 
 <a name="SendVoiceParams.MultipartFields"></a>
-### func \(\*SendVoiceParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1340>)
+### func \(\*SendVoiceParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1352>)
 
 ```go
 func (p *SendVoiceParams) MultipartFields() map[string]string
@@ -17137,13 +17870,63 @@ func (p *SendVoiceParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="SendVoiceParams.MultipartFiles"></a>
-### func \(\*SendVoiceParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1402>)
+### func \(\*SendVoiceParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1416>)
 
 ```go
 func (p *SendVoiceParams) MultipartFiles() []client.MultipartFile
 ```
 
 MultipartFiles returns the file parts.
+
+<a name="SendWidgetParams"></a>
+## type [SendWidgetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L1570-L1609>)
+
+SendWidgetParams is the parameter set for SendWidget.
+
+Use this method to send a message with an HTML widget. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
+
+```go
+type SendWidgetParams struct {
+    // Unique identifier for the target chat or username of the target supergroup in the format @username
+    ChatID ChatID `json:"chat_id"`
+    // Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    MessageThreadID *int64 `json:"message_thread_id,omitempty"`
+    // HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level.
+    HTML string `json:"html"`
+    // Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble.
+    Width *int64 `json:"width,omitempty"`
+    // Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600.
+    Height *int64 `json:"height,omitempty"`
+    // Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data.
+    PublicData string `json:"public_data,omitempty"`
+    // Data of the widget, which is specific to the message, 0-1024 bytes
+    ChatData string `json:"chat_data,omitempty"`
+    // Widget caption, 0-1024 characters after entities parsing
+    Caption string `json:"caption,omitempty"`
+    // Mode for parsing entities in the widget caption. See formatting options for more details.
+    ParseMode ParseMode `json:"parse_mode,omitempty"`
+    // A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
+    // Pass True if the caption must be shown above the widget
+    ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
+    // Pass True to allow the widget to send queries to the bot
+    AllowQueries *bool `json:"allow_queries,omitempty"`
+    // Pass True to create a shared widget, which can be sent again using the method sendSharedWidget
+    IsShared *bool `json:"is_shared,omitempty"`
+    // Sends the message silently. Users will receive a notification with no sound.
+    DisableNotification *bool `json:"disable_notification,omitempty"`
+    // Protects the contents of the sent message from forwarding and saving
+    ProtectContent *bool `json:"protect_content,omitempty"`
+    // Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    AllowPaidBroadcast *bool `json:"allow_paid_broadcast,omitempty"`
+    // Unique identifier of the message effect to be added to the message; for private chats only
+    MessageEffectID string `json:"message_effect_id,omitempty"`
+    // Description of the message to reply to
+    ReplyParameters *ReplyParameters `json:"reply_parameters,omitempty"`
+    // Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    ReplyMarkup any `json:"reply_markup,omitempty"`
+}
+```
 
 <a name="Sender"></a>
 ## type [Sender](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/sender.go#L6-L22>)
@@ -17198,7 +17981,7 @@ func (s *Sender) IsAnonymousChannel() bool
 IsAnonymousChannel reports whether the sender is an anonymous channel post \(Chat differs from the message's own chat\).
 
 <a name="SentGuestMessage"></a>
-## type [SentGuestMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4906-L4909>)
+## type [SentGuestMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5541-L5544>)
 
 Describes an inline message sent by a guest bot.
 
@@ -17210,7 +17993,7 @@ type SentGuestMessage struct {
 ```
 
 <a name="AnswerGuestQuery"></a>
-### func [AnswerGuestQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3140>)
+### func [AnswerGuestQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3278>)
 
 ```go
 func AnswerGuestQuery(ctx context.Context, b *client.Bot, p *AnswerGuestQueryParams) (*SentGuestMessage, error)
@@ -17221,7 +18004,7 @@ AnswerGuestQuery calls the answerGuestQuery Telegram Bot API method.
 Use this method to reply to a received guest message. On success, a SentGuestMessage object is returned.
 
 <a name="SentWebAppMessage"></a>
-## type [SentWebAppMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4900-L4903>)
+## type [SentWebAppMessage](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5535-L5538>)
 
 Describes an inline message sent by a Web App on behalf of a user.
 
@@ -17233,7 +18016,7 @@ type SentWebAppMessage struct {
 ```
 
 <a name="AnswerWebAppQuery"></a>
-### func [AnswerWebAppQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4063>)
+### func [AnswerWebAppQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4284>)
 
 ```go
 func AnswerWebAppQuery(ctx context.Context, b *client.Bot, p *AnswerWebAppQueryParams) (*SentWebAppMessage, error)
@@ -17244,11 +18027,11 @@ AnswerWebAppQuery calls the answerWebAppQuery Telegram Bot API method.
 Use this method to set the result of an interaction with a Web App and send a corresponding message on behalf of the user to the chat from which the query originated. On success, a SentWebAppMessage object is returned.
 
 <a name="SetBusinessAccountBioParams"></a>
-## type [SetBusinessAccountBioParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3689-L3694>)
+## type [SetBusinessAccountBioParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3878-L3883>)
 
 SetBusinessAccountBioParams is the parameter set for SetBusinessAccountBio.
 
-Changes the bio of a managed business account. Requires the can\_change\_bio business bot right. Returns True on success.
+Changes the bio of a managed business account. Requires the can\_edit\_bio business bot right. Returns True on success.
 
 ```go
 type SetBusinessAccountBioParams struct {
@@ -17260,7 +18043,7 @@ type SetBusinessAccountBioParams struct {
 ```
 
 <a name="SetBusinessAccountGiftSettingsParams"></a>
-## type [SetBusinessAccountGiftSettingsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3742-L3749>)
+## type [SetBusinessAccountGiftSettingsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3931-L3938>)
 
 SetBusinessAccountGiftSettingsParams is the parameter set for SetBusinessAccountGiftSettings.
 
@@ -17278,11 +18061,11 @@ type SetBusinessAccountGiftSettingsParams struct {
 ```
 
 <a name="SetBusinessAccountNameParams"></a>
-## type [SetBusinessAccountNameParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3653-L3660>)
+## type [SetBusinessAccountNameParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3842-L3849>)
 
 SetBusinessAccountNameParams is the parameter set for SetBusinessAccountName.
 
-Changes the first and last name of a managed business account. Requires the can\_change\_name business bot right. Returns True on success.
+Changes the first and last name of a managed business account. Requires the can\_edit\_name business bot right. Returns True on success.
 
 ```go
 type SetBusinessAccountNameParams struct {
@@ -17296,7 +18079,7 @@ type SetBusinessAccountNameParams struct {
 ```
 
 <a name="SetBusinessAccountProfilePhotoParams"></a>
-## type [SetBusinessAccountProfilePhotoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3706-L3713>)
+## type [SetBusinessAccountProfilePhotoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3895-L3902>)
 
 SetBusinessAccountProfilePhotoParams is the parameter set for SetBusinessAccountProfilePhoto.
 
@@ -17314,11 +18097,11 @@ type SetBusinessAccountProfilePhotoParams struct {
 ```
 
 <a name="SetBusinessAccountUsernameParams"></a>
-## type [SetBusinessAccountUsernameParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3672-L3677>)
+## type [SetBusinessAccountUsernameParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3861-L3866>)
 
 SetBusinessAccountUsernameParams is the parameter set for SetBusinessAccountUsername.
 
-Changes the username of a managed business account. Requires the can\_change\_username business bot right. Returns True on success.
+Changes the username of a managed business account. Requires the can\_edit\_username business bot right. Returns True on success.
 
 ```go
 type SetBusinessAccountUsernameParams struct {
@@ -17330,7 +18113,7 @@ type SetBusinessAccountUsernameParams struct {
 ```
 
 <a name="SetChatAdministratorCustomTitleParams"></a>
-## type [SetChatAdministratorCustomTitleParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2312-L2319>)
+## type [SetChatAdministratorCustomTitleParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2420-L2427>)
 
 SetChatAdministratorCustomTitleParams is the parameter set for SetChatAdministratorCustomTitle.
 
@@ -17348,7 +18131,7 @@ type SetChatAdministratorCustomTitleParams struct {
 ```
 
 <a name="SetChatDescriptionParams"></a>
-## type [SetChatDescriptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2670-L2675>)
+## type [SetChatDescriptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2778-L2783>)
 
 SetChatDescriptionParams is the parameter set for SetChatDescription.
 
@@ -17364,7 +18147,7 @@ type SetChatDescriptionParams struct {
 ```
 
 <a name="SetChatMemberTagParams"></a>
-## type [SetChatMemberTagParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2331-L2338>)
+## type [SetChatMemberTagParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2439-L2446>)
 
 SetChatMemberTagParams is the parameter set for SetChatMemberTag.
 
@@ -17382,7 +18165,7 @@ type SetChatMemberTagParams struct {
 ```
 
 <a name="SetChatMenuButtonParams"></a>
-## type [SetChatMenuButtonParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3420-L3425>)
+## type [SetChatMenuButtonParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3601-L3606>)
 
 SetChatMenuButtonParams is the parameter set for SetChatMenuButton.
 
@@ -17398,11 +18181,11 @@ type SetChatMenuButtonParams struct {
 ```
 
 <a name="SetChatPermissionsParams"></a>
-## type [SetChatPermissionsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2384-L2391>)
+## type [SetChatPermissionsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2492-L2499>)
 
 SetChatPermissionsParams is the parameter set for SetChatPermissions.
 
-Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can\_restrict\_members administrator rights. Returns True on success.
+Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can\_restrict\_members administrator right. Returns True on success.
 
 ```go
 type SetChatPermissionsParams struct {
@@ -17416,7 +18199,7 @@ type SetChatPermissionsParams struct {
 ```
 
 <a name="SetChatPhotoParams"></a>
-## type [SetChatPhotoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2593-L2598>)
+## type [SetChatPhotoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2701-L2706>)
 
 SetChatPhotoParams is the parameter set for SetChatPhoto.
 
@@ -17432,7 +18215,7 @@ type SetChatPhotoParams struct {
 ```
 
 <a name="SetChatPhotoParams.HasFile"></a>
-### func \(\*SetChatPhotoParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2601>)
+### func \(\*SetChatPhotoParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2709>)
 
 ```go
 func (p *SetChatPhotoParams) HasFile() bool
@@ -17441,7 +18224,7 @@ func (p *SetChatPhotoParams) HasFile() bool
 HasFile reports whether a multipart upload is required.
 
 <a name="SetChatPhotoParams.MultipartFields"></a>
-### func \(\*SetChatPhotoParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2609>)
+### func \(\*SetChatPhotoParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2717>)
 
 ```go
 func (p *SetChatPhotoParams) MultipartFields() map[string]string
@@ -17450,7 +18233,7 @@ func (p *SetChatPhotoParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="SetChatPhotoParams.MultipartFiles"></a>
-### func \(\*SetChatPhotoParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2616>)
+### func \(\*SetChatPhotoParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2724>)
 
 ```go
 func (p *SetChatPhotoParams) MultipartFiles() []client.MultipartFile
@@ -17459,7 +18242,7 @@ func (p *SetChatPhotoParams) MultipartFiles() []client.MultipartFile
 MultipartFiles returns the file parts.
 
 <a name="SetChatStickerSetParams"></a>
-## type [SetChatStickerSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2858-L2863>)
+## type [SetChatStickerSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2979-L2984>)
 
 SetChatStickerSetParams is the parameter set for SetChatStickerSet.
 
@@ -17475,7 +18258,7 @@ type SetChatStickerSetParams struct {
 ```
 
 <a name="SetChatTitleParams"></a>
-## type [SetChatTitleParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2653-L2658>)
+## type [SetChatTitleParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2761-L2766>)
 
 SetChatTitleParams is the parameter set for SetChatTitle.
 
@@ -17491,7 +18274,7 @@ type SetChatTitleParams struct {
 ```
 
 <a name="SetCustomEmojiStickerSetThumbnailParams"></a>
-## type [SetCustomEmojiStickerSetThumbnailParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5033-L5038>)
+## type [SetCustomEmojiStickerSetThumbnailParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5298-L5303>)
 
 SetCustomEmojiStickerSetThumbnailParams is the parameter set for SetCustomEmojiStickerSetThumbnail.
 
@@ -17507,11 +18290,11 @@ type SetCustomEmojiStickerSetThumbnailParams struct {
 ```
 
 <a name="SetGameScoreParams"></a>
-## type [SetGameScoreParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5444-L5459>)
+## type [SetGameScoreParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5709-L5724>)
 
 SetGameScoreParams is the parameter set for SetGameScore.
 
-Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned, otherwise True is returned. Returns an error, if the new score is not greater than the user's current score in the chat and force is False.
+Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned; otherwise, True is returned. Returns an error if the new score is not greater than the user's current score in the chat and force is False.
 
 ```go
 type SetGameScoreParams struct {
@@ -17533,7 +18316,7 @@ type SetGameScoreParams struct {
 ```
 
 <a name="SetManagedBotAccessSettingsParams"></a>
-## type [SetManagedBotAccessSettingsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3224-L3231>)
+## type [SetManagedBotAccessSettingsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3362-L3369>)
 
 SetManagedBotAccessSettingsParams is the parameter set for SetManagedBotAccessSettings.
 
@@ -17551,7 +18334,7 @@ type SetManagedBotAccessSettingsParams struct {
 ```
 
 <a name="SetMessageReactionParams"></a>
-## type [SetMessageReactionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2101-L2110>)
+## type [SetMessageReactionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2209-L2218>)
 
 SetMessageReactionParams is the parameter set for SetMessageReaction.
 
@@ -17559,7 +18342,7 @@ Use this method to change the chosen reactions on a message. Service messages of
 
 ```go
 type SetMessageReactionParams struct {
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
     ChatID ChatID `json:"chat_id"`
     // Identifier of the target message. If the message belongs to a media group, the reaction is set to the first non-deleted message in the group instead.
     MessageID int64 `json:"message_id"`
@@ -17571,7 +18354,7 @@ type SetMessageReactionParams struct {
 ```
 
 <a name="SetMyCommandsParams"></a>
-## type [SetMyCommandsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3243-L3250>)
+## type [SetMyCommandsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3424-L3431>)
 
 SetMyCommandsParams is the parameter set for SetMyCommands.
 
@@ -17589,7 +18372,7 @@ type SetMyCommandsParams struct {
 ```
 
 <a name="SetMyDefaultAdministratorRightsParams"></a>
-## type [SetMyDefaultAdministratorRightsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3456-L3461>)
+## type [SetMyDefaultAdministratorRightsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3637-L3642>)
 
 SetMyDefaultAdministratorRightsParams is the parameter set for SetMyDefaultAdministratorRights.
 
@@ -17605,7 +18388,7 @@ type SetMyDefaultAdministratorRightsParams struct {
 ```
 
 <a name="SetMyDescriptionParams"></a>
-## type [SetMyDescriptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3328-L3333>)
+## type [SetMyDescriptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3509-L3514>)
 
 SetMyDescriptionParams is the parameter set for SetMyDescription.
 
@@ -17621,7 +18404,7 @@ type SetMyDescriptionParams struct {
 ```
 
 <a name="SetMyNameParams"></a>
-## type [SetMyNameParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3296-L3301>)
+## type [SetMyNameParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3477-L3482>)
 
 SetMyNameParams is the parameter set for SetMyName.
 
@@ -17637,7 +18420,7 @@ type SetMyNameParams struct {
 ```
 
 <a name="SetMyProfilePhotoParams"></a>
-## type [SetMyProfilePhotoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3392-L3395>)
+## type [SetMyProfilePhotoParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3573-L3576>)
 
 SetMyProfilePhotoParams is the parameter set for SetMyProfilePhoto.
 
@@ -17650,8 +18433,50 @@ type SetMyProfilePhotoParams struct {
 }
 ```
 
+<a name="SetMySettingsParams"></a>
+## type [SetMySettingsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3381-L3412>)
+
+SetMySettingsParams is the parameter set for SetMySettings.
+
+Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns True on success.
+
+```go
+type SetMySettingsParams struct {
+    // Pass True to enable inline mode for the bot or False to disable it
+    SupportsInlineQueries *bool `json:"supports_inline_queries,omitempty"`
+    // New placeholder for inline queries, which is shown in the input field after the bot's username. Pass an empty string to use the default placeholder.
+    InlineQueryPlaceholder string `json:"inline_query_placeholder,omitempty"`
+    // Pass True to request the location of the user with every inline query to the bot or False to stop requesting it
+    NeedsInlineQueryLocation *bool `json:"needs_inline_query_location,omitempty"`
+    // Denominator of the share of chosen inline results received by the bot; the bot receives 1 out of inline_feedback_share_denominator chosen results. Must be one of 1, 10, 100, or 1000. Pass 0 to stop receiving chosen inline results.
+    InlineFeedbackShareDenominator *int64 `json:"inline_feedback_share_denominator,omitempty"`
+    // Pass True to allow adding the bot to groups or False to disallow it
+    CanJoinGroups *bool `json:"can_join_groups,omitempty"`
+    // Pass True to disable privacy mode for the bot or False to enable it
+    CanReadAllGroupMessages *bool `json:"can_read_all_group_messages,omitempty"`
+    // Pass True to allow connecting the bot to user accounts to manage them or False to disallow it
+    CanConnectToBusiness *bool `json:"can_connect_to_business,omitempty"`
+    // Pass True to allow creating other bots that will be controlled by the bot or False to disallow it
+    CanManageBots *bool `json:"can_manage_bots,omitempty"`
+    // Pass True to allow guest queries to the bot from chats it isn't a member of or False to disallow them
+    SupportsGuestQueries *bool `json:"supports_guest_queries,omitempty"`
+    // Pass True to allow assigning the bot to process join request queries or False to disallow it
+    SupportsJoinRequestQueries *bool `json:"supports_join_request_queries,omitempty"`
+    // Pass True to enable forum topic mode in private chats with the bot or False to disable it
+    HasTopicsEnabled *bool `json:"has_topics_enabled,omitempty"`
+    // Pass True to allow users to create and delete topics in private chats with the bot or False to disallow it
+    AllowsUsersToCreateTopics *bool `json:"allows_users_to_create_topics,omitempty"`
+    // Pass True to show topics in private chats with the bot in a sidebar or False to stop showing them in a sidebar
+    HasTopicSidebar *bool `json:"has_topic_sidebar,omitempty"`
+    // Pass True to allow the bot to communicate with other bots in groups, private chats, and through business accounts or False to disallow it
+    CanCommunicateWithBots *bool `json:"can_communicate_with_bots,omitempty"`
+    // Mode in which the bot receives callback queries from buttons in messages sent by the bot. Must be one of “default” (the field message is always used and contains an InaccessibleMessage if the message is inaccessible to the bot), “auto” (the field inline_message_id is used instead of the field message if the message is inaccessible to the bot; the field message can still contain an inaccessible message if the message has just been deleted), or “inline” (the field inline_message_id is always used instead of the field message).
+    CallbackQueryMode CallbackQueryMode `json:"callback_query_mode,omitempty"`
+}
+```
+
 <a name="SetMyShortDescriptionParams"></a>
-## type [SetMyShortDescriptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3360-L3365>)
+## type [SetMyShortDescriptionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3541-L3546>)
 
 SetMyShortDescriptionParams is the parameter set for SetMyShortDescription.
 
@@ -17667,11 +18492,11 @@ type SetMyShortDescriptionParams struct {
 ```
 
 <a name="SetPassportDataErrorsParams"></a>
-## type [SetPassportDataErrorsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5393-L5398>)
+## type [SetPassportDataErrorsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5658-L5663>)
 
 SetPassportDataErrorsParams is the parameter set for SetPassportDataErrors.
 
-Informs a user that some of the Telegram Passport elements they provided contains errors. The user will not be able to re\-submit their Passport to you until the errors are fixed \(the contents of the field for which you returned the error must change\). Returns True on success. Use this if the data submitted by the user doesn't satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.
+Informs a user that some of the Telegram Passport elements they provided contain errors. The user will not be able to re\-submit their Passport to you until the errors are fixed \(the contents of the field for which you returned the error must change\). Returns True on success. Use this if the data submitted by the user doesn't satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.
 
 ```go
 type SetPassportDataErrorsParams struct {
@@ -17683,7 +18508,7 @@ type SetPassportDataErrorsParams struct {
 ```
 
 <a name="SetStickerEmojiListParams"></a>
-## type [SetStickerEmojiListParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4914-L4919>)
+## type [SetStickerEmojiListParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5179-L5184>)
 
 SetStickerEmojiListParams is the parameter set for SetStickerEmojiList.
 
@@ -17699,7 +18524,7 @@ type SetStickerEmojiListParams struct {
 ```
 
 <a name="SetStickerKeywordsParams"></a>
-## type [SetStickerKeywordsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4931-L4936>)
+## type [SetStickerKeywordsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5196-L5201>)
 
 SetStickerKeywordsParams is the parameter set for SetStickerKeywords.
 
@@ -17709,13 +18534,13 @@ Use this method to change search keywords assigned to a regular or custom emoji 
 type SetStickerKeywordsParams struct {
     // File identifier of the sticker
     Sticker string `json:"sticker"`
-    // A JSON-serialized list of 0-20 search keywords for the sticker with total length of up to 64 characters
+    // A JSON-serialized list of 0-20 search keywords for the sticker with a total length of up to 64 characters
     Keywords []string `json:"keywords,omitempty"`
 }
 ```
 
 <a name="SetStickerMaskPositionParams"></a>
-## type [SetStickerMaskPositionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4948-L4953>)
+## type [SetStickerMaskPositionParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5213-L5218>)
 
 SetStickerMaskPositionParams is the parameter set for SetStickerMaskPosition.
 
@@ -17731,7 +18556,7 @@ type SetStickerMaskPositionParams struct {
 ```
 
 <a name="SetStickerPositionInSetParams"></a>
-## type [SetStickerPositionInSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4861-L4866>)
+## type [SetStickerPositionInSetParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5126-L5131>)
 
 SetStickerPositionInSetParams is the parameter set for SetStickerPositionInSet.
 
@@ -17747,7 +18572,7 @@ type SetStickerPositionInSetParams struct {
 ```
 
 <a name="SetStickerSetThumbnailParams"></a>
-## type [SetStickerSetThumbnailParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4982-L4991>)
+## type [SetStickerSetThumbnailParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5247-L5256>)
 
 SetStickerSetThumbnailParams is the parameter set for SetStickerSetThumbnail.
 
@@ -17767,7 +18592,7 @@ type SetStickerSetThumbnailParams struct {
 ```
 
 <a name="SetStickerSetThumbnailParams.HasFile"></a>
-### func \(\*SetStickerSetThumbnailParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4994>)
+### func \(\*SetStickerSetThumbnailParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5259>)
 
 ```go
 func (p *SetStickerSetThumbnailParams) HasFile() bool
@@ -17776,7 +18601,7 @@ func (p *SetStickerSetThumbnailParams) HasFile() bool
 HasFile reports whether a multipart upload is required.
 
 <a name="SetStickerSetThumbnailParams.MultipartFields"></a>
-### func \(\*SetStickerSetThumbnailParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5002>)
+### func \(\*SetStickerSetThumbnailParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5267>)
 
 ```go
 func (p *SetStickerSetThumbnailParams) MultipartFields() map[string]string
@@ -17785,7 +18610,7 @@ func (p *SetStickerSetThumbnailParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="SetStickerSetThumbnailParams.MultipartFiles"></a>
-### func \(\*SetStickerSetThumbnailParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5011>)
+### func \(\*SetStickerSetThumbnailParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5276>)
 
 ```go
 func (p *SetStickerSetThumbnailParams) MultipartFiles() []client.MultipartFile
@@ -17794,7 +18619,7 @@ func (p *SetStickerSetThumbnailParams) MultipartFiles() []client.MultipartFile
 MultipartFiles returns the file parts.
 
 <a name="SetStickerSetTitleParams"></a>
-## type [SetStickerSetTitleParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4965-L4970>)
+## type [SetStickerSetTitleParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5230-L5235>)
 
 SetStickerSetTitleParams is the parameter set for SetStickerSetTitle.
 
@@ -17810,7 +18635,7 @@ type SetStickerSetTitleParams struct {
 ```
 
 <a name="SetUserEmojiStatusParams"></a>
-## type [SetUserEmojiStatusParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2160-L2167>)
+## type [SetUserEmojiStatusParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2268-L2275>)
 
 SetUserEmojiStatusParams is the parameter set for SetUserEmojiStatus.
 
@@ -17832,7 +18657,7 @@ type SetUserEmojiStatusParams struct {
 
 SetWebhookParams is the parameter set for SetWebhook.
 
-Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON\-serialized Update. In case of an unsuccessful request \(a request with response HTTP status code different from 2XY\), we will repeat the request and give up after a reasonable amount of attempts. Returns True on success. If you'd like to make sure that the webhook was set by you, you can specify secret data in the parameter secret\_token. If specified, the request will contain a header “X\-Telegram\-Bot\-Api\-Secret\-Token” with the secret token as content. Notes1. You will not be able to receive updates using getUpdates for as long as an outgoing webhook is set up.2. To use a self\-signed certificate, you need to upload your public key certificate using certificate parameter. Please upload as InputFile, sending a String will not work.3. Ports currently supported for webhooks: 443, 80, 88, 8443. If you're having any trouble setting up webhooks, please check out this amazing guide to webhooks.
+Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON\-serialized Update. In case of an unsuccessful request \(a request with response HTTP status code different from 2XY\), we will repeat the request and give up after a reasonable number of attempts. Returns True on success. If you'd like to make sure that the webhook was set by you, you can specify secret data in the parameter secret\_token. If specified, the request will contain a header “X\-Telegram\-Bot\-Api\-Secret\-Token” with the secret token as content. Notes1. You will not be able to receive updates using getUpdates for as long as an outgoing webhook is set up.2. To use a self\-signed certificate, you need to upload your public key certificate using the certificate parameter. Please upload it as InputFile; sending a String will not work.3. Ports currently supported for webhooks: 443, 80, 88, 8443. If you're having any trouble setting up webhooks, please check out this amazing guide to webhooks.
 
 ```go
 type SetWebhookParams struct {
@@ -17844,7 +18669,7 @@ type SetWebhookParams struct {
     IPAddress string `json:"ip_address,omitempty"`
     // The maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery, 1-100. Defaults to 40. Use lower values to limit the load on your bot's server, and higher values to increase your bot's throughput.
     MaxConnections *int64 `json:"max_connections,omitempty"`
-    // A JSON-serialized list of the update types you want your bot to receive. For example, specify ["message", "edited_channel_post", "callback_query"] to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all update types except chat_member, message_reaction, and message_reaction_count (default). If not specified, the previous setting will be used.Please note that this parameter doesn't affect updates created before the call to the setWebhook, so unwanted updates may be received for a short period of time.
+    // A JSON-serialized list of the update types you want your bot to receive. For example, specify ["message", "edited_channel_post", "callback_query"] to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all update types except chat_member, message_reaction, and message_reaction_count (default). If not specified, the previous setting will be used.Please note that this parameter doesn't affect updates created before the call to setWebhook, so unwanted updates may be received for a short period of time.
     AllowedUpdates []UpdateType `json:"allowed_updates,omitempty"`
     // Pass True to drop all pending updates
     DropPendingUpdates *bool `json:"drop_pending_updates,omitempty"`
@@ -17881,7 +18706,7 @@ func (p *SetWebhookParams) MultipartFiles() []client.MultipartFile
 MultipartFiles returns the file parts.
 
 <a name="SharedUser"></a>
-## type [SharedUser](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2284-L2295>)
+## type [SharedUser](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2415-L2426>)
 
 This object contains information about a user that was shared with the bot using a KeyboardButtonRequestUsers button.
 
@@ -17900,8 +18725,37 @@ type SharedUser struct {
 }
 ```
 
+<a name="SharedWidgetQuery"></a>
+## type [SharedWidgetQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3122-L3133>)
+
+This object represents an incoming query from a forwarded message with a shared widget created by the bot. Use answerWidgetQuery to answer the query. Each user can send at most 5 queries per 5 seconds to the bot from all its widgets.
+
+```go
+type SharedWidgetQuery struct {
+    // Unique identifier for this query
+    ID  string `json:"id"`
+    // Sender
+    From User `json:"from"`
+    // Type of the query
+    Type WidgetQueryType `json:"type"`
+    // Data of the query, 1-64 bytes
+    Data string `json:"data"`
+    // Unique identifier of the shared widget, which sent the query
+    WidgetID string `json:"widget_id"`
+}
+```
+
+<a name="SharedWidgetQuery.UnmarshalJSON"></a>
+### func \(\*SharedWidgetQuery\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3137>)
+
+```go
+func (m *SharedWidgetQuery) UnmarshalJSON(data []byte) error
+```
+
+UnmarshalJSON decodes SharedWidgetQuery by dispatching union\-typed fields \(Type\) through their concrete UnmarshalXxx helpers.
+
 <a name="ShippingAddress"></a>
-## type [ShippingAddress](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10934-L10947>)
+## type [ShippingAddress](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11691-L11704>)
 
 This object represents a shipping address.
 
@@ -17923,7 +18777,7 @@ type ShippingAddress struct {
 ```
 
 <a name="ShippingOption"></a>
-## type [ShippingOption](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10962-L10969>)
+## type [ShippingOption](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11719-L11726>)
 
 This object represents one shipping option.
 
@@ -17939,7 +18793,7 @@ type ShippingOption struct {
 ```
 
 <a name="ShippingQuery"></a>
-## type [ShippingQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11010-L11019>)
+## type [ShippingQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11767-L11776>)
 
 This object contains information about an incoming shipping query.
 
@@ -17951,13 +18805,13 @@ type ShippingQuery struct {
     From User `json:"from"`
     // Bot-specified invoice payload
     InvoicePayload string `json:"invoice_payload"`
-    // User specified shipping address
+    // User-specified shipping address
     ShippingAddress ShippingAddress `json:"shipping_address"`
 }
 ```
 
 <a name="StarAmount"></a>
-## type [StarAmount](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4241-L4246>)
+## type [StarAmount](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4876-L4881>)
 
 Describes an amount of Telegram Stars.
 
@@ -17971,7 +18825,7 @@ type StarAmount struct {
 ```
 
 <a name="GetBusinessAccountStarBalance"></a>
-### func [GetBusinessAccountStarBalance](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3769>)
+### func [GetBusinessAccountStarBalance](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3958>)
 
 ```go
 func GetBusinessAccountStarBalance(ctx context.Context, b *client.Bot, p *GetBusinessAccountStarBalanceParams) (*StarAmount, error)
@@ -17982,7 +18836,7 @@ GetBusinessAccountStarBalance calls the getBusinessAccountStarBalance Telegram B
 Returns the amount of Telegram Stars owned by a managed business account. Requires the can\_view\_gifts\_and\_stars business bot right. Returns StarAmount on success.
 
 <a name="GetMyStarBalance"></a>
-### func [GetMyStarBalance](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5332>)
+### func [GetMyStarBalance](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5597>)
 
 ```go
 func GetMyStarBalance(ctx context.Context, b *client.Bot, p *GetMyStarBalanceParams) (*StarAmount, error)
@@ -17993,7 +18847,7 @@ GetMyStarBalance calls the getMyStarBalance Telegram Bot API method.
 A method to get the current Telegram Stars balance of the bot. Requires no parameters. On success, returns a StarAmount object.
 
 <a name="StarTransaction"></a>
-## type [StarTransaction](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11480-L11493>)
+## type [StarTransaction](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12237-L12250>)
 
 Describes a Telegram Star transaction. Note that if the buyer initiates a chargeback with the payment provider from whom they acquired Stars \(e.g., Apple, Google\) following this transaction, the refunded Stars will be deducted from the bot's balance. This is outside of Telegram's control.
 
@@ -18015,7 +18869,7 @@ type StarTransaction struct {
 ```
 
 <a name="StarTransaction.UnmarshalJSON"></a>
-### func \(\*StarTransaction\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11497>)
+### func \(\*StarTransaction\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12254>)
 
 ```go
 func (m *StarTransaction) UnmarshalJSON(data []byte) error
@@ -18024,7 +18878,7 @@ func (m *StarTransaction) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes StarTransaction by dispatching union\-typed fields \(Source, Receiver\) through their concrete UnmarshalXxx helpers.
 
 <a name="StarTransactions"></a>
-## type [StarTransactions](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11530-L11533>)
+## type [StarTransactions](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12287-L12290>)
 
 Contains a list of Telegram Star transactions.
 
@@ -18036,7 +18890,7 @@ type StarTransactions struct {
 ```
 
 <a name="GetStarTransactions"></a>
-### func [GetStarTransactions](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5349>)
+### func [GetStarTransactions](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5614>)
 
 ```go
 func GetStarTransactions(ctx context.Context, b *client.Bot, p *GetStarTransactionsParams) (*StarTransactions, error)
@@ -18047,7 +18901,7 @@ GetStarTransactions calls the getStarTransactions Telegram Bot API method.
 Returns the bot's Telegram Star transactions in chronological order. On success, returns a StarTransactions object.
 
 <a name="Sticker"></a>
-## type [Sticker](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5664-L5695>)
+## type [Sticker](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6299-L6330>)
 
 This object represents a sticker.
 
@@ -18087,7 +18941,7 @@ type Sticker struct {
 ```
 
 <a name="GetCustomEmojiStickers"></a>
-### func [GetCustomEmojiStickers](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4762>)
+### func [GetCustomEmojiStickers](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5027>)
 
 ```go
 func GetCustomEmojiStickers(ctx context.Context, b *client.Bot, p *GetCustomEmojiStickersParams) ([]Sticker, error)
@@ -18098,7 +18952,7 @@ GetCustomEmojiStickers calls the getCustomEmojiStickers Telegram Bot API method.
 Use this method to get information about custom emoji stickers by their identifiers. Returns an Array of Sticker objects.
 
 <a name="GetForumTopicIconStickers"></a>
-### func [GetForumTopicIconStickers](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2896>)
+### func [GetForumTopicIconStickers](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3017>)
 
 ```go
 func GetForumTopicIconStickers(ctx context.Context, b *client.Bot, p *GetForumTopicIconStickersParams) ([]Sticker, error)
@@ -18109,7 +18963,7 @@ GetForumTopicIconStickers calls the getForumTopicIconStickers Telegram Bot API m
 Use this method to get custom emoji stickers, which can be used as a forum topic icon by any user. Requires no parameters. Returns an Array of Sticker objects.
 
 <a name="StickerSet"></a>
-## type [StickerSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5698-L5709>)
+## type [StickerSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L6333-L6344>)
 
 This object represents a sticker set.
 
@@ -18129,7 +18983,7 @@ type StickerSet struct {
 ```
 
 <a name="GetStickerSet"></a>
-### func [GetStickerSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4747>)
+### func [GetStickerSet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5012>)
 
 ```go
 func GetStickerSet(ctx context.Context, b *client.Bot, p *GetStickerSetParams) (*StickerSet, error)
@@ -18140,7 +18994,7 @@ GetStickerSet calls the getStickerSet Telegram Bot API method.
 Use this method to get a sticker set. On success, a StickerSet object is returned.
 
 <a name="StickerType"></a>
-## type [StickerType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L515>)
+## type [StickerType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L540>)
 
 
 
@@ -18159,17 +19013,17 @@ const (
 ```
 
 <a name="StopMessageLiveLocationParams"></a>
-## type [StopMessageLiveLocationParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4273-L4284>)
+## type [StopMessageLiveLocationParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4494-L4505>)
 
 StopMessageLiveLocationParams is the parameter set for StopMessageLiveLocation.
 
-Use this method to stop updating a live location message before live\_period expires. On success, if the message is not an inline message, the edited Message is returned, otherwise True is returned.
+Use this method to stop updating a live location message before live\_period expires. On success, if the message is not an inline message, the edited Message is returned; otherwise, True is returned.
 
 ```go
 type StopMessageLiveLocationParams struct {
     // Unique identifier of the business connection on behalf of which the message to be edited was sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username.
+    // Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
     ChatID *ChatID `json:"chat_id,omitempty"`
     // Required if inline_message_id is not specified. Identifier of the message with live location to stop.
     MessageID *int64 `json:"message_id,omitempty"`
@@ -18181,7 +19035,7 @@ type StopMessageLiveLocationParams struct {
 ```
 
 <a name="StopPollParams"></a>
-## type [StopPollParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4342-L4351>)
+## type [StopPollParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4605-L4614>)
 
 StopPollParams is the parameter set for StopPoll.
 
@@ -18191,7 +19045,7 @@ Use this method to stop a poll which was sent by the bot. On success, the stoppe
 type StopPollParams struct {
     // Unique identifier of the business connection on behalf of which the message to be edited was sent
     BusinessConnectionID string `json:"business_connection_id,omitempty"`
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
     ChatID ChatID `json:"chat_id"`
     // Identifier of the original message with the poll
     MessageID int64 `json:"message_id"`
@@ -18201,7 +19055,7 @@ type StopPollParams struct {
 ```
 
 <a name="Story"></a>
-## type [Story](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1040-L1045>)
+## type [Story](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1155-L1160>)
 
 This object represents a story.
 
@@ -18215,7 +19069,7 @@ type Story struct {
 ```
 
 <a name="EditStory"></a>
-### func [EditStory](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4029>)
+### func [EditStory](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4250>)
 
 ```go
 func EditStory(ctx context.Context, b *client.Bot, p *EditStoryParams) (*Story, error)
@@ -18226,7 +19080,7 @@ EditStory calls the editStory Telegram Bot API method.
 Edits a story previously posted by the bot on behalf of a managed business account. Requires the can\_manage\_stories business bot right. Returns Story on success.
 
 <a name="PostStory"></a>
-### func [PostStory](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3977>)
+### func [PostStory](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4198>)
 
 ```go
 func PostStory(ctx context.Context, b *client.Bot, p *PostStoryParams) (*Story, error)
@@ -18237,7 +19091,7 @@ PostStory calls the postStory Telegram Bot API method.
 Posts a story on behalf of a managed business account. Requires the can\_manage\_stories business bot right. Returns Story on success.
 
 <a name="RepostStory"></a>
-### func [RepostStory](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4002>)
+### func [RepostStory](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4223>)
 
 ```go
 func RepostStory(ctx context.Context, b *client.Bot, p *RepostStoryParams) (*Story, error)
@@ -18248,21 +19102,21 @@ RepostStory calls the repostStory Telegram Bot API method.
 Reposts a story on behalf of a business account from another business account. Both business accounts must be managed by the same bot, and the story on the source account must have been posted \(or reposted\) by the bot. Requires the can\_manage\_stories business bot right for both business accounts. Returns Story on success.
 
 <a name="StoryArea"></a>
-## type [StoryArea](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3589-L3594>)
+## type [StoryArea](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4224-L4229>)
 
 Describes a clickable area on a story media.
 
 ```go
 type StoryArea struct {
     // Position of the area
-    Position StoryAreaPosition `json:"position"`
+    Position AreaPosition `json:"position"`
     // Type of the area
     Type StoryAreaType `json:"type"`
 }
 ```
 
 <a name="StoryArea.UnmarshalJSON"></a>
-### func \(\*StoryArea\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3598>)
+### func \(\*StoryArea\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4233>)
 
 ```go
 func (m *StoryArea) UnmarshalJSON(data []byte) error
@@ -18270,30 +19124,8 @@ func (m *StoryArea) UnmarshalJSON(data []byte) error
 
 UnmarshalJSON decodes StoryArea by dispatching union\-typed fields \(Type\) through their concrete UnmarshalXxx helpers.
 
-<a name="StoryAreaPosition"></a>
-## type [StoryAreaPosition](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3349-L3362>)
-
-Describes the position of a clickable area within a story.
-
-```go
-type StoryAreaPosition struct {
-    // The abscissa of the area's center, as a percentage of the media width
-    XPercentage float64 `json:"x_percentage"`
-    // The ordinate of the area's center, as a percentage of the media height
-    YPercentage float64 `json:"y_percentage"`
-    // The width of the area's rectangle, as a percentage of the media width
-    WidthPercentage float64 `json:"width_percentage"`
-    // The height of the area's rectangle, as a percentage of the media height
-    HeightPercentage float64 `json:"height_percentage"`
-    // The clockwise rotation angle of the rectangle, in degrees; 0-360
-    RotationAngle float64 `json:"rotation_angle"`
-    // The radius of the rectangle corner rounding, as a percentage of the media width
-    CornerRadiusPercentage float64 `json:"corner_radius_percentage"`
-}
-```
-
 <a name="StoryAreaType"></a>
-## type [StoryAreaType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3385>)
+## type [StoryAreaType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4020>)
 
 StoryAreaType is a union type. The following concrete variants implement it:
 
@@ -18312,7 +19144,7 @@ type StoryAreaType interface {
 ```
 
 <a name="UnmarshalStoryAreaType"></a>
-### func [UnmarshalStoryAreaType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3404>)
+### func [UnmarshalStoryAreaType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4039>)
 
 ```go
 func UnmarshalStoryAreaType(data []byte) (StoryAreaType, error)
@@ -18321,7 +19153,7 @@ func UnmarshalStoryAreaType(data []byte) (StoryAreaType, error)
 UnmarshalStoryAreaType decodes a StoryAreaType from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="StoryAreaTypeKind"></a>
-## type [StoryAreaTypeKind](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L523>)
+## type [StoryAreaTypeKind](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L548>)
 
 
 
@@ -18342,7 +19174,7 @@ const (
 ```
 
 <a name="StoryAreaTypeLink"></a>
-## type [StoryAreaTypeLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3513-L3518>)
+## type [StoryAreaTypeLink](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4148-L4153>)
 
 Describes a story area pointing to an HTTP or tg:// link. Currently, a story can have up to 3 link areas.
 
@@ -18356,7 +19188,7 @@ type StoryAreaTypeLink struct {
 ```
 
 <a name="StoryAreaTypeLink.MarshalJSON"></a>
-### func \(\*StoryAreaTypeLink\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3525>)
+### func \(\*StoryAreaTypeLink\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4160>)
 
 ```go
 func (v *StoryAreaTypeLink) MarshalJSON() ([]byte, error)
@@ -18365,7 +19197,7 @@ func (v *StoryAreaTypeLink) MarshalJSON() ([]byte, error)
 MarshalJSON encodes StoryAreaTypeLink with the discriminator field "type" forced to "link". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="StoryAreaTypeLocation"></a>
-## type [StoryAreaTypeLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3433-L3442>)
+## type [StoryAreaTypeLocation](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4068-L4077>)
 
 Describes a story area pointing to a location. Currently, a story can have up to 10 location areas.
 
@@ -18383,7 +19215,7 @@ type StoryAreaTypeLocation struct {
 ```
 
 <a name="StoryAreaTypeLocation.MarshalJSON"></a>
-### func \(\*StoryAreaTypeLocation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3449>)
+### func \(\*StoryAreaTypeLocation\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4084>)
 
 ```go
 func (v *StoryAreaTypeLocation) MarshalJSON() ([]byte, error)
@@ -18392,7 +19224,7 @@ func (v *StoryAreaTypeLocation) MarshalJSON() ([]byte, error)
 MarshalJSON encodes StoryAreaTypeLocation with the discriminator field "type" forced to "location". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="StoryAreaTypeSuggestedReaction"></a>
-## type [StoryAreaTypeSuggestedReaction](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3461-L3470>)
+## type [StoryAreaTypeSuggestedReaction](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4096-L4105>)
 
 Describes a story area pointing to a suggested reaction. Currently, a story can have up to 5 suggested reaction areas.
 
@@ -18404,13 +19236,13 @@ type StoryAreaTypeSuggestedReaction struct {
     ReactionType ReactionType `json:"reaction_type"`
     // Optional. Pass True if the reaction area has a dark background
     IsDark *bool `json:"is_dark,omitempty"`
-    // Optional. Pass True if reaction area corner is flipped
+    // Optional. Pass True if the reaction area corner is flipped
     IsFlipped *bool `json:"is_flipped,omitempty"`
 }
 ```
 
 <a name="StoryAreaTypeSuggestedReaction.MarshalJSON"></a>
-### func \(\*StoryAreaTypeSuggestedReaction\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3477>)
+### func \(\*StoryAreaTypeSuggestedReaction\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4112>)
 
 ```go
 func (v *StoryAreaTypeSuggestedReaction) MarshalJSON() ([]byte, error)
@@ -18419,7 +19251,7 @@ func (v *StoryAreaTypeSuggestedReaction) MarshalJSON() ([]byte, error)
 MarshalJSON encodes StoryAreaTypeSuggestedReaction with the discriminator field "type" forced to "suggested\_reaction". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="StoryAreaTypeSuggestedReaction.UnmarshalJSON"></a>
-### func \(\*StoryAreaTypeSuggestedReaction\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3490>)
+### func \(\*StoryAreaTypeSuggestedReaction\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4125>)
 
 ```go
 func (m *StoryAreaTypeSuggestedReaction) UnmarshalJSON(data []byte) error
@@ -18428,7 +19260,7 @@ func (m *StoryAreaTypeSuggestedReaction) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes StoryAreaTypeSuggestedReaction by dispatching union\-typed fields \(ReactionType\) through their concrete UnmarshalXxx helpers.
 
 <a name="StoryAreaTypeUniqueGift"></a>
-## type [StoryAreaTypeUniqueGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3565-L3570>)
+## type [StoryAreaTypeUniqueGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4200-L4205>)
 
 Describes a story area pointing to a unique gift. Currently, a story can have at most 1 unique gift area.
 
@@ -18442,7 +19274,7 @@ type StoryAreaTypeUniqueGift struct {
 ```
 
 <a name="StoryAreaTypeUniqueGift.MarshalJSON"></a>
-### func \(\*StoryAreaTypeUniqueGift\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3577>)
+### func \(\*StoryAreaTypeUniqueGift\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4212>)
 
 ```go
 func (v *StoryAreaTypeUniqueGift) MarshalJSON() ([]byte, error)
@@ -18451,7 +19283,7 @@ func (v *StoryAreaTypeUniqueGift) MarshalJSON() ([]byte, error)
 MarshalJSON encodes StoryAreaTypeUniqueGift with the discriminator field "type" forced to "unique\_gift". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="StoryAreaTypeWeather"></a>
-## type [StoryAreaTypeWeather](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3537-L3546>)
+## type [StoryAreaTypeWeather](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4172-L4181>)
 
 Describes a story area containing weather information. Currently, a story can have up to 3 weather areas.
 
@@ -18459,7 +19291,7 @@ Describes a story area containing weather information. Currently, a story can ha
 type StoryAreaTypeWeather struct {
     // Type of the area, always “weather”
     Type StoryAreaTypeKind `json:"type"`
-    // Temperature, in degree Celsius
+    // Temperature, in degrees Celsius
     Temperature float64 `json:"temperature"`
     // Emoji representing the weather
     Emoji string `json:"emoji"`
@@ -18469,7 +19301,7 @@ type StoryAreaTypeWeather struct {
 ```
 
 <a name="StoryAreaTypeWeather.MarshalJSON"></a>
-### func \(\*StoryAreaTypeWeather\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3553>)
+### func \(\*StoryAreaTypeWeather\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4188>)
 
 ```go
 func (v *StoryAreaTypeWeather) MarshalJSON() ([]byte, error)
@@ -18478,7 +19310,7 @@ func (v *StoryAreaTypeWeather) MarshalJSON() ([]byte, error)
 MarshalJSON encodes StoryAreaTypeWeather with the discriminator field "type" forced to "weather". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="SuccessfulPayment"></a>
-## type [SuccessfulPayment](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L10972-L10993>)
+## type [SuccessfulPayment](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11729-L11750>)
 
 This object contains basic information about a successful payment. Note that if the buyer initiates a chargeback with the relevant payment provider following this transaction, the funds may be debited from your balance. This is outside of Telegram's control.
 
@@ -18486,7 +19318,7 @@ This object contains basic information about a successful payment. Note that if 
 type SuccessfulPayment struct {
     // Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars
     Currency string `json:"currency"`
-    // Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45 pass amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+    // Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45, total_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
     TotalAmount int64 `json:"total_amount"`
     // Bot-specified invoice payload
     InvoicePayload string `json:"invoice_payload"`
@@ -18508,7 +19340,7 @@ type SuccessfulPayment struct {
 ```
 
 <a name="SuggestedPostApprovalFailed"></a>
-## type [SuggestedPostApprovalFailed](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2376-L2381>)
+## type [SuggestedPostApprovalFailed](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2509-L2514>)
 
 Describes a service message about the failed approval of a suggested post. Currently, only caused by insufficient user funds at the time of approval.
 
@@ -18522,7 +19354,7 @@ type SuggestedPostApprovalFailed struct {
 ```
 
 <a name="SuggestedPostApproved"></a>
-## type [SuggestedPostApproved](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2366-L2373>)
+## type [SuggestedPostApproved](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2499-L2506>)
 
 Describes a service message about the approval of a suggested post.
 
@@ -18538,7 +19370,7 @@ type SuggestedPostApproved struct {
 ```
 
 <a name="SuggestedPostDeclined"></a>
-## type [SuggestedPostDeclined](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2384-L2389>)
+## type [SuggestedPostDeclined](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2517-L2522>)
 
 Describes a service message about the rejection of a suggested post.
 
@@ -18552,7 +19384,7 @@ type SuggestedPostDeclined struct {
 ```
 
 <a name="SuggestedPostInfo"></a>
-## type [SuggestedPostInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2502-L2509>)
+## type [SuggestedPostInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2651-L2658>)
 
 Contains information about a suggested post.
 
@@ -18568,7 +19400,7 @@ type SuggestedPostInfo struct {
 ```
 
 <a name="SuggestedPostInfoState"></a>
-## type [SuggestedPostInfoState](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L533>)
+## type [SuggestedPostInfoState](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L558>)
 
 
 
@@ -18587,7 +19419,7 @@ const (
 ```
 
 <a name="SuggestedPostPaid"></a>
-## type [SuggestedPostPaid](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2392-L2401>)
+## type [SuggestedPostPaid](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2525-L2534>)
 
 Describes a service message about a successful payment for a suggested post.
 
@@ -18605,7 +19437,7 @@ type SuggestedPostPaid struct {
 ```
 
 <a name="SuggestedPostPaidCurrency"></a>
-## type [SuggestedPostPaidCurrency](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L541>)
+## type [SuggestedPostPaidCurrency](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L566>)
 
 
 
@@ -18623,7 +19455,7 @@ const (
 ```
 
 <a name="SuggestedPostParameters"></a>
-## type [SuggestedPostParameters](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2512-L2517>)
+## type [SuggestedPostParameters](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2661-L2666>)
 
 Contains parameters of a post that is being suggested by the bot.
 
@@ -18631,13 +19463,13 @@ Contains parameters of a post that is being suggested by the bot.
 type SuggestedPostParameters struct {
     // Optional. Proposed price for the post. If the field is omitted, then the post is unpaid.
     Price *SuggestedPostPrice `json:"price,omitempty"`
-    // Optional. Proposed send date of the post. If specified, then the date must be between 300 second and 2678400 seconds (30 days) in the future. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user who approves it.
+    // Optional. Proposed send date of the post. If specified, then the date must be between 300 seconds and 2678400 seconds (30 days) in the future. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user who approves it.
     SendDate *int64 `json:"send_date,omitempty"`
 }
 ```
 
 <a name="SuggestedPostPrice"></a>
-## type [SuggestedPostPrice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2494-L2499>)
+## type [SuggestedPostPrice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2643-L2648>)
 
 Describes the price of a suggested post.
 
@@ -18651,7 +19483,7 @@ type SuggestedPostPrice struct {
 ```
 
 <a name="SuggestedPostRefunded"></a>
-## type [SuggestedPostRefunded](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2404-L2409>)
+## type [SuggestedPostRefunded](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2537-L2542>)
 
 Describes a service message about a payment refund for a suggested post.
 
@@ -18665,7 +19497,7 @@ type SuggestedPostRefunded struct {
 ```
 
 <a name="SuggestedPostRefundedReason"></a>
-## type [SuggestedPostRefundedReason](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L548>)
+## type [SuggestedPostRefundedReason](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L573>)
 
 
 
@@ -18683,7 +19515,7 @@ const (
 ```
 
 <a name="SwitchInlineQueryChosenChat"></a>
-## type [SwitchInlineQueryChosenChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2726-L2737>)
+## type [SwitchInlineQueryChosenChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2875-L2886>)
 
 This object represents an inline button that switches the current user to inline mode in a chosen chat, with an optional default inline query.
 
@@ -18703,25 +19535,124 @@ type SwitchInlineQueryChosenChat struct {
 ```
 
 <a name="TextQuote"></a>
-## type [TextQuote](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L661-L670>)
+## type [TextQuote](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L705-L716>)
 
 This object contains information about the quoted part of a message that is replied to by the given message.
 
 ```go
 type TextQuote struct {
-    // Text of the quoted part of a message that is replied to by the given message
+    // Text of the quoted part of a message that is replied to by the given message; may be empty if the quote was chosen from a rich message
     Text string `json:"text"`
     // Optional. Special entities that appear in the quote. Currently, only bold, italic, underline, strikethrough, spoiler, custom_emoji, and date_time entities are kept in quotes.
     Entities []MessageEntity `json:"entities,omitempty"`
-    // Approximate quote position in the original message in UTF-16 code units as specified by the sender
+    // Optional. Rich text of the quote if it was chosen from a rich message. May contain only plain text, RichTextBold, RichTextItalic, RichTextUnderline, RichTextStrikethrough, RichTextSpoiler, RichTextSubscript, RichTextSuperscript, RichTextDateTime, RichTextCustomEmoji, RichTextMathematicalExpression, and arrays of them.
+    RichTexts []RichText `json:"rich_texts,omitempty"`
+    // Approximate quote position in the original message in UTF-16 code units as specified by the sender. For quotes from rich messages, it is the position in the text formed by joining plain texts of all quotable texts of the message, separated by line feeds.
     Position int64 `json:"position"`
     // Optional. True, if the quote was chosen manually by the message sender. Otherwise, the quote was added automatically by the server.
     IsManual *bool `json:"is_manual,omitempty"`
 }
 ```
 
+<a name="TextQuote.UnmarshalJSON"></a>
+### func \(\*TextQuote\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L720>)
+
+```go
+func (m *TextQuote) UnmarshalJSON(data []byte) error
+```
+
+UnmarshalJSON decodes TextQuote by dispatching union\-typed fields \(RichTexts\) through their concrete UnmarshalXxx helpers.
+
+<a name="TonNft"></a>
+## type [TonNft](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3732-L3747>)
+
+This object represents an NFT in the TON blockchain.
+
+```go
+type TonNft struct {
+    // Address of the NFT
+    Address string `json:"address"`
+    // Optional. Address of the collection to which the NFT belongs; omitted if unknown
+    CollectionAddress string `json:"collection_address,omitempty"`
+    // Index of the NFT among all NFTs from the collection as a decimal number
+    Index string `json:"index"`
+    // Name of the NFT
+    Name string `json:"name"`
+    // Description of the NFT
+    Description string `json:"description"`
+    // Optional. Attributes of the NFT
+    Attributes []TonNftAttribute `json:"attributes,omitempty"`
+    // Optional. The unique gift corresponding to the NFT
+    Gift *UniqueGift `json:"gift,omitempty"`
+}
+```
+
+<a name="TonNftAttribute"></a>
+## type [TonNftAttribute](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3750-L3755>)
+
+This object represents an attribute of an NFT in the TON blockchain.
+
+```go
+type TonNftAttribute struct {
+    // Trait type of the attribute
+    TraitType string `json:"trait_type"`
+    // Value of the attribute
+    Value string `json:"value"`
+}
+```
+
+<a name="TonWalletCard"></a>
+## type [TonWalletCard](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3766-L3775>)
+
+This object describes a TON wallet card, which is shown on the profile page of a user to everyone.
+
+```go
+type TonWalletCard struct {
+    // Address of the wallet
+    Address string `json:"address"`
+    // Balance of the wallet, in the smallest units of the cryptocurrency, as a decimal number
+    Amount string `json:"amount"`
+    // Stickers placed on the card
+    Stickers []TonWalletCardSticker `json:"stickers"`
+    // Optional. Address of the NFT of one of the stickers, whose colors must be used for the card background; omitted if the default background must be used
+    BackgroundNftAddress string `json:"background_nft_address,omitempty"`
+}
+```
+
+<a name="TonWalletCardSticker"></a>
+## type [TonWalletCardSticker](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3758-L3763>)
+
+This object describes a sticker on a TON wallet card.
+
+```go
+type TonWalletCardSticker struct {
+    // Position of the sticker on the card
+    Position AreaPosition `json:"position"`
+    // The NFT shown as the sticker
+    Nft TonNft `json:"nft"`
+}
+```
+
+<a name="TonWalletTransfer"></a>
+## type [TonWalletTransfer](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2549-L2558>)
+
+Describes a service message about a transfer with a TON wallet.
+
+```go
+type TonWalletTransfer struct {
+    // Unique identifier of the transaction; may be empty if the transfer hasn't been sent yet
+    TransactionID string `json:"transaction_id"`
+    // Address of the transfer peer in the TON blockchain
+    PeerAddress string `json:"peer_address"`
+    // The amount of transferred cryptocurrency, in the smallest units of the cryptocurrency, as a decimal number; negative for outgoing transfers
+    Amount string `json:"amount"`
+    // Optional. Comment added to the transfer; omitted if the comment is encrypted
+    Comment string `json:"comment,omitempty"`
+}
+```
+
 <a name="TransactionPartner"></a>
-## type [TransactionPartner](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11186>)
+## type [TransactionPartner](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11943>)
 
 TransactionPartner is a union type. The following concrete variants implement it:
 
@@ -18742,7 +19673,7 @@ type TransactionPartner interface {
 ```
 
 <a name="UnmarshalTransactionPartner"></a>
-### func [UnmarshalTransactionPartner](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11211>)
+### func [UnmarshalTransactionPartner](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11968>)
 
 ```go
 func UnmarshalTransactionPartner(data []byte) (TransactionPartner, error)
@@ -18751,7 +19682,7 @@ func UnmarshalTransactionPartner(data []byte) (TransactionPartner, error)
 UnmarshalTransactionPartner decodes a TransactionPartner from JSON by inspecting the "type" field and dispatching to the correct concrete type.
 
 <a name="TransactionPartnerAffiliateProgram"></a>
-## type [TransactionPartnerAffiliateProgram](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11338-L11345>)
+## type [TransactionPartnerAffiliateProgram](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12095-L12102>)
 
 Describes the affiliate program that issued the affiliate commission received via this transaction.
 
@@ -18767,7 +19698,7 @@ type TransactionPartnerAffiliateProgram struct {
 ```
 
 <a name="TransactionPartnerAffiliateProgram.MarshalJSON"></a>
-### func \(\*TransactionPartnerAffiliateProgram\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11352>)
+### func \(\*TransactionPartnerAffiliateProgram\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12109>)
 
 ```go
 func (v *TransactionPartnerAffiliateProgram) MarshalJSON() ([]byte, error)
@@ -18776,7 +19707,7 @@ func (v *TransactionPartnerAffiliateProgram) MarshalJSON() ([]byte, error)
 MarshalJSON encodes TransactionPartnerAffiliateProgram with the discriminator field "type" forced to "affiliate\_program". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="TransactionPartnerChat"></a>
-## type [TransactionPartnerChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11312-L11319>)
+## type [TransactionPartnerChat](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12069-L12076>)
 
 Describes a transaction with a chat.
 
@@ -18792,7 +19723,7 @@ type TransactionPartnerChat struct {
 ```
 
 <a name="TransactionPartnerChat.MarshalJSON"></a>
-### func \(\*TransactionPartnerChat\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11326>)
+### func \(\*TransactionPartnerChat\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12083>)
 
 ```go
 func (v *TransactionPartnerChat) MarshalJSON() ([]byte, error)
@@ -18801,7 +19732,7 @@ func (v *TransactionPartnerChat) MarshalJSON() ([]byte, error)
 MarshalJSON encodes TransactionPartnerChat with the discriminator field "type" forced to "chat". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="TransactionPartnerFragment"></a>
-## type [TransactionPartnerFragment](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11364-L11369>)
+## type [TransactionPartnerFragment](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12121-L12126>)
 
 Describes a withdrawal transaction with Fragment.
 
@@ -18815,7 +19746,7 @@ type TransactionPartnerFragment struct {
 ```
 
 <a name="TransactionPartnerFragment.MarshalJSON"></a>
-### func \(\*TransactionPartnerFragment\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11376>)
+### func \(\*TransactionPartnerFragment\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12133>)
 
 ```go
 func (v *TransactionPartnerFragment) MarshalJSON() ([]byte, error)
@@ -18824,7 +19755,7 @@ func (v *TransactionPartnerFragment) MarshalJSON() ([]byte, error)
 MarshalJSON encodes TransactionPartnerFragment with the discriminator field "type" forced to "fragment". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="TransactionPartnerFragment.UnmarshalJSON"></a>
-### func \(\*TransactionPartnerFragment\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11389>)
+### func \(\*TransactionPartnerFragment\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12146>)
 
 ```go
 func (m *TransactionPartnerFragment) UnmarshalJSON(data []byte) error
@@ -18833,7 +19764,7 @@ func (m *TransactionPartnerFragment) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes TransactionPartnerFragment by dispatching union\-typed fields \(WithdrawalState\) through their concrete UnmarshalXxx helpers.
 
 <a name="TransactionPartnerOther"></a>
-## type [TransactionPartnerOther](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11458-L11461>)
+## type [TransactionPartnerOther](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12215-L12218>)
 
 Describes a transaction with an unknown source or recipient.
 
@@ -18845,7 +19776,7 @@ type TransactionPartnerOther struct {
 ```
 
 <a name="TransactionPartnerOther.MarshalJSON"></a>
-### func \(\*TransactionPartnerOther\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11468>)
+### func \(\*TransactionPartnerOther\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12225>)
 
 ```go
 func (v *TransactionPartnerOther) MarshalJSON() ([]byte, error)
@@ -18854,7 +19785,7 @@ func (v *TransactionPartnerOther) MarshalJSON() ([]byte, error)
 MarshalJSON encodes TransactionPartnerOther with the discriminator field "type" forced to "other". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="TransactionPartnerTelegramAds"></a>
-## type [TransactionPartnerTelegramAds](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11412-L11415>)
+## type [TransactionPartnerTelegramAds](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12169-L12172>)
 
 Describes a withdrawal transaction to the Telegram Ads platform.
 
@@ -18866,7 +19797,7 @@ type TransactionPartnerTelegramAds struct {
 ```
 
 <a name="TransactionPartnerTelegramAds.MarshalJSON"></a>
-### func \(\*TransactionPartnerTelegramAds\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11422>)
+### func \(\*TransactionPartnerTelegramAds\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12179>)
 
 ```go
 func (v *TransactionPartnerTelegramAds) MarshalJSON() ([]byte, error)
@@ -18875,7 +19806,7 @@ func (v *TransactionPartnerTelegramAds) MarshalJSON() ([]byte, error)
 MarshalJSON encodes TransactionPartnerTelegramAds with the discriminator field "type" forced to "telegram\_ads". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="TransactionPartnerTelegramApi"></a>
-## type [TransactionPartnerTelegramApi](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11434-L11439>)
+## type [TransactionPartnerTelegramApi](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12191-L12196>)
 
 Describes a transaction with payment for paid broadcasting.
 
@@ -18889,7 +19820,7 @@ type TransactionPartnerTelegramApi struct {
 ```
 
 <a name="TransactionPartnerTelegramApi.MarshalJSON"></a>
-### func \(\*TransactionPartnerTelegramApi\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11446>)
+### func \(\*TransactionPartnerTelegramApi\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12203>)
 
 ```go
 func (v *TransactionPartnerTelegramApi) MarshalJSON() ([]byte, error)
@@ -18898,7 +19829,7 @@ func (v *TransactionPartnerTelegramApi) MarshalJSON() ([]byte, error)
 MarshalJSON encodes TransactionPartnerTelegramApi with the discriminator field "type" forced to "telegram\_api". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="TransactionPartnerType"></a>
-## type [TransactionPartnerType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L555>)
+## type [TransactionPartnerType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L580>)
 
 
 
@@ -18921,7 +19852,7 @@ const (
 ```
 
 <a name="TransactionPartnerUser"></a>
-## type [TransactionPartnerUser](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11240-L11261>)
+## type [TransactionPartnerUser](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11997-L12018>)
 
 Describes a transaction with a user.
 
@@ -18951,7 +19882,7 @@ type TransactionPartnerUser struct {
 ```
 
 <a name="TransactionPartnerUser.MarshalJSON"></a>
-### func \(\*TransactionPartnerUser\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11268>)
+### func \(\*TransactionPartnerUser\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12025>)
 
 ```go
 func (v *TransactionPartnerUser) MarshalJSON() ([]byte, error)
@@ -18960,7 +19891,7 @@ func (v *TransactionPartnerUser) MarshalJSON() ([]byte, error)
 MarshalJSON encodes TransactionPartnerUser with the discriminator field "type" forced to "user". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
 
 <a name="TransactionPartnerUser.UnmarshalJSON"></a>
-### func \(\*TransactionPartnerUser\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L11281>)
+### func \(\*TransactionPartnerUser\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L12038>)
 
 ```go
 func (m *TransactionPartnerUser) UnmarshalJSON(data []byte) error
@@ -18969,7 +19900,7 @@ func (m *TransactionPartnerUser) UnmarshalJSON(data []byte) error
 UnmarshalJSON decodes TransactionPartnerUser by dispatching union\-typed fields \(PaidMedia\) through their concrete UnmarshalXxx helpers.
 
 <a name="TransactionPartnerUserTransactionType"></a>
-## type [TransactionPartnerUserTransactionType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L567>)
+## type [TransactionPartnerUserTransactionType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L592>)
 
 
 
@@ -18990,7 +19921,7 @@ const (
 ```
 
 <a name="TransferBusinessAccountStarsParams"></a>
-## type [TransferBusinessAccountStarsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3776-L3781>)
+## type [TransferBusinessAccountStarsParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3965-L3970>)
 
 TransferBusinessAccountStarsParams is the parameter set for TransferBusinessAccountStars.
 
@@ -19006,19 +19937,19 @@ type TransferBusinessAccountStarsParams struct {
 ```
 
 <a name="TransferGiftParams"></a>
-## type [TransferGiftParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3932-L3941>)
+## type [TransferGiftParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4136-L4145>)
 
 TransferGiftParams is the parameter set for TransferGift.
 
-Transfers an owned unique gift to another user. Requires the can\_transfer\_and\_upgrade\_gifts business bot right. Requires can\_transfer\_stars business bot right if the transfer is paid. Returns True on success.
+Transfers an owned unique gift to another user. Requires the can\_transfer\_and\_upgrade\_gifts business bot right. Requires the can\_transfer\_stars business bot right if the transfer is paid. Returns True on success.
 
 ```go
 type TransferGiftParams struct {
     // Unique identifier of the business connection
     BusinessConnectionID string `json:"business_connection_id"`
-    // Unique identifier of the regular gift that should be transferred
+    // Unique identifier of the unique gift that should be transferred
     OwnedGiftID string `json:"owned_gift_id"`
-    // Unique identifier of the chat which will own the gift. The chat must be active in the last 24 hours.
+    // Unique identifier of the chat which will own the gift. The chat must have been active in the last 24 hours.
     NewOwnerChatID int64 `json:"new_owner_chat_id"`
     // The amount of Telegram Stars that will be paid for the transfer from the business account balance. If positive, then the can_transfer_stars business bot right is required.
     StarCount *int64 `json:"star_count,omitempty"`
@@ -19026,7 +19957,7 @@ type TransferGiftParams struct {
 ```
 
 <a name="UnbanChatMemberParams"></a>
-## type [UnbanChatMemberParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2217-L2224>)
+## type [UnbanChatMemberParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2325-L2332>)
 
 UnbanChatMemberParams is the parameter set for UnbanChatMember.
 
@@ -19044,7 +19975,7 @@ type UnbanChatMemberParams struct {
 ```
 
 <a name="UnbanChatSenderChatParams"></a>
-## type [UnbanChatSenderChatParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2367-L2372>)
+## type [UnbanChatSenderChatParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2475-L2480>)
 
 UnbanChatSenderChatParams is the parameter set for UnbanChatSenderChat.
 
@@ -19060,11 +19991,11 @@ type UnbanChatSenderChatParams struct {
 ```
 
 <a name="UnhideGeneralForumTopicParams"></a>
-## type [UnhideGeneralForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3075-L3078>)
+## type [UnhideGeneralForumTopicParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3196-L3199>)
 
 UnhideGeneralForumTopicParams is the parameter set for UnhideGeneralForumTopic.
 
-Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator rights. Returns True on success.
+Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can\_manage\_topics administrator right. Returns True on success.
 
 ```go
 type UnhideGeneralForumTopicParams struct {
@@ -19074,7 +20005,7 @@ type UnhideGeneralForumTopicParams struct {
 ```
 
 <a name="UniqueGift"></a>
-## type [UniqueGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3975-L4000>)
+## type [UniqueGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4610-L4635>)
 
 This object describes a unique gift that was upgraded from a regular gift.
 
@@ -19094,7 +20025,7 @@ type UniqueGift struct {
     Symbol UniqueGiftSymbol `json:"symbol"`
     // Backdrop of the gift
     Backdrop UniqueGiftBackdrop `json:"backdrop"`
-    // Optional. True, if the original regular gift was exclusively purchaseable by Telegram Premium subscribers
+    // Optional. True, if the original regular gift was exclusively purchasable by Telegram Premium subscribers
     IsPremium *bool `json:"is_premium,omitempty"`
     // Optional. True, if the gift was used to craft another gift and isn't available anymore
     IsBurned *bool `json:"is_burned,omitempty"`
@@ -19107,8 +20038,19 @@ type UniqueGift struct {
 }
 ```
 
+<a name="GetUniqueGift"></a>
+### func [GetUniqueGift](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4091>)
+
+```go
+func GetUniqueGift(ctx context.Context, b *client.Bot, p *GetUniqueGiftParams) (*UniqueGift, error)
+```
+
+GetUniqueGift calls the getUniqueGift Telegram Bot API method.
+
+Use this method to get information about a unique gift by its name. Returns a UniqueGift object on success.
+
 <a name="UniqueGiftBackdrop"></a>
-## type [UniqueGiftBackdrop](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3949-L3956>)
+## type [UniqueGiftBackdrop](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4584-L4591>)
 
 This object describes the backdrop of a unique gift.
 
@@ -19124,7 +20066,7 @@ type UniqueGiftBackdrop struct {
 ```
 
 <a name="UniqueGiftBackdropColors"></a>
-## type [UniqueGiftBackdropColors](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3937-L3946>)
+## type [UniqueGiftBackdropColors](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4572-L4581>)
 
 This object describes the colors of the backdrop of a unique gift.
 
@@ -19142,7 +20084,7 @@ type UniqueGiftBackdropColors struct {
 ```
 
 <a name="UniqueGiftColors"></a>
-## type [UniqueGiftColors](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3959-L3972>)
+## type [UniqueGiftColors](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4594-L4607>)
 
 This object contains information about the color scheme for a user's name, message replies and link previews based on a unique gift.
 
@@ -19164,7 +20106,7 @@ type UniqueGiftColors struct {
 ```
 
 <a name="UniqueGiftInfo"></a>
-## type [UniqueGiftInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4027-L4048>)
+## type [UniqueGiftInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4662-L4683>)
 
 Describes a service message about a unique gift that was sent or received.
 
@@ -19194,7 +20136,7 @@ type UniqueGiftInfo struct {
 ```
 
 <a name="UniqueGiftInfoOrigin"></a>
-## type [UniqueGiftInfoOrigin](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L577>)
+## type [UniqueGiftInfoOrigin](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L602>)
 
 
 
@@ -19215,7 +20157,7 @@ const (
 ```
 
 <a name="UniqueGiftModel"></a>
-## type [UniqueGiftModel](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3915-L3924>)
+## type [UniqueGiftModel](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4550-L4559>)
 
 This object describes the model of a unique gift.
 
@@ -19233,7 +20175,7 @@ type UniqueGiftModel struct {
 ```
 
 <a name="UniqueGiftModelRarity"></a>
-## type [UniqueGiftModelRarity](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L587>)
+## type [UniqueGiftModelRarity](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L612>)
 
 
 
@@ -19253,7 +20195,7 @@ const (
 ```
 
 <a name="UniqueGiftSymbol"></a>
-## type [UniqueGiftSymbol](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3927-L3934>)
+## type [UniqueGiftSymbol](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4562-L4569>)
 
 This object describes the symbol shown on the pattern of a unique gift.
 
@@ -19263,13 +20205,13 @@ type UniqueGiftSymbol struct {
     Name string `json:"name"`
     // The sticker that represents the unique gift
     Sticker Sticker `json:"sticker"`
-    // The number of unique gifts that receive this model for every 1000 gifts upgraded
+    // The number of unique gifts that receive this symbol for every 1000 gifts upgraded
     RarityPerMille int64 `json:"rarity_per_mille"`
 }
 ```
 
 <a name="UnpinAllChatMessagesParams"></a>
-## type [UnpinAllChatMessagesParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2727-L2730>)
+## type [UnpinAllChatMessagesParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2835-L2838>)
 
 UnpinAllChatMessagesParams is the parameter set for UnpinAllChatMessages.
 
@@ -19283,7 +20225,7 @@ type UnpinAllChatMessagesParams struct {
 ```
 
 <a name="UnpinAllForumTopicMessagesParams"></a>
-## type [UnpinAllForumTopicMessagesParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2996-L3001>)
+## type [UnpinAllForumTopicMessagesParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3117-L3122>)
 
 UnpinAllForumTopicMessagesParams is the parameter set for UnpinAllForumTopicMessages.
 
@@ -19299,7 +20241,7 @@ type UnpinAllForumTopicMessagesParams struct {
 ```
 
 <a name="UnpinAllGeneralForumTopicMessagesParams"></a>
-## type [UnpinAllGeneralForumTopicMessagesParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3090-L3093>)
+## type [UnpinAllGeneralForumTopicMessagesParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3211-L3214>)
 
 UnpinAllGeneralForumTopicMessagesParams is the parameter set for UnpinAllGeneralForumTopicMessages.
 
@@ -19313,7 +20255,7 @@ type UnpinAllGeneralForumTopicMessagesParams struct {
 ```
 
 <a name="UnpinChatMessageParams"></a>
-## type [UnpinChatMessageParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2708-L2715>)
+## type [UnpinChatMessageParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2816-L2823>)
 
 UnpinChatMessageParams is the parameter set for UnpinChatMessage.
 
@@ -19331,13 +20273,13 @@ type UnpinChatMessageParams struct {
 ```
 
 <a name="Update"></a>
-## type [Update](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L22-L79>)
+## type [Update](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L22-L83>)
 
 This object represents an incoming update.At most one of the optional fields can be present in any given update.
 
 ```go
 type Update struct {
-    // The update's unique identifier. Update identifiers start from a certain positive number and increase sequentially. This identifier becomes especially handy if you're using webhooks, since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then identifier of the next update will be chosen randomly instead of sequentially.
+    // The update's unique identifier. Update identifiers start from a certain positive number and increase sequentially. This identifier becomes especially handy if you're using webhooks, since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then the identifier of the next update will be chosen randomly instead of sequentially.
     UpdateID int64 `json:"update_id"`
     // Optional. New incoming message of any kind - text, photo, sticker, etc.
     Message *Message `json:"message,omitempty"`
@@ -19359,21 +20301,25 @@ type Update struct {
     GuestMessage *Message `json:"guest_message,omitempty"`
     // Optional. A reaction to a message was changed by a user. The bot must be an administrator in the chat and must explicitly specify "message_reaction" in the list of allowed_updates to receive these updates. The update isn't received for reactions set by bots.
     MessageReaction *MessageReactionUpdated `json:"message_reaction,omitempty"`
-    // Optional. Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify "message_reaction_count" in the list of allowed_updates to receive these updates. The updates are grouped and can be sent with delay up to a few minutes.
+    // Optional. Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify "message_reaction_count" in the list of allowed_updates to receive these updates. The updates are grouped and can be sent with a delay of up to a few minutes.
     MessageReactionCount *MessageReactionCountUpdated `json:"message_reaction_count,omitempty"`
     // Optional. New incoming inline query
     InlineQuery *InlineQuery `json:"inline_query,omitempty"`
-    // Optional. The result of an inline query that was chosen by a user and sent to their chat partner. Please see our documentation on the feedback collecting for details on how to enable these updates for your bot.
+    // Optional. The result of an inline query that was chosen by a user and sent to their chat partner. Please see our documentation on the feedback collecting for details on how to enable these updates for your bot. The updates can also be enabled using the parameter inline_feedback_share_denominator of the method setMySettings.
     ChosenInlineResult *ChosenInlineResult `json:"chosen_inline_result,omitempty"`
     // Optional. New incoming callback query
     CallbackQuery *CallbackQuery `json:"callback_query,omitempty"`
+    // Optional. New incoming query from a widget in a message sent by the bot or via the bot
+    WidgetQuery *WidgetQuery `json:"widget_query,omitempty"`
+    // Optional. New incoming query from a forwarded message with a shared widget
+    SharedWidgetQuery *SharedWidgetQuery `json:"shared_widget_query,omitempty"`
     // Optional. New incoming shipping query. Only for invoices with flexible price.
     ShippingQuery *ShippingQuery `json:"shipping_query,omitempty"`
     // Optional. New incoming pre-checkout query. Contains full information about checkout.
     PreCheckoutQuery *PreCheckoutQuery `json:"pre_checkout_query,omitempty"`
     // Optional. A user purchased paid media with a non-empty payload sent by the bot in a non-channel chat
     PurchasedPaidMedia *PaidMediaPurchased `json:"purchased_paid_media,omitempty"`
-    // Optional. New poll state. Bots receive only updates about manually stopped polls and polls, which are sent by the bot.
+    // Optional. New poll state. Bots receive only updates about manually stopped polls and polls which are sent by the bot.
     Poll *Poll `json:"poll,omitempty"`
     // Optional. A user changed their answer in a non-anonymous poll. Bots receive new votes only in polls that were sent by the bot itself.
     PollAnswer *PollAnswer `json:"poll_answer,omitempty"`
@@ -19387,7 +20333,7 @@ type Update struct {
     ChatBoost *ChatBoostUpdated `json:"chat_boost,omitempty"`
     // Optional. A boost was removed from a chat. The bot must be an administrator in the chat to receive these updates.
     RemovedChatBoost *ChatBoostRemoved `json:"removed_chat_boost,omitempty"`
-    // Optional. A new bot was created to be managed by the bot, or token or owner of a managed bot was changed
+    // Optional. A new bot was created to be managed by the bot, or the token or owner of a managed bot was changed
     ManagedBot *ManagedBotUpdated `json:"managed_bot,omitempty"`
     // Optional. User payment subscription has changed
     Subscription *BotSubscriptionUpdated `json:"subscription,omitempty"`
@@ -19447,7 +20393,7 @@ const (
 ```
 
 <a name="UpgradeGiftParams"></a>
-## type [UpgradeGiftParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3911-L3920>)
+## type [UpgradeGiftParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4115-L4124>)
 
 UpgradeGiftParams is the parameter set for UpgradeGift.
 
@@ -19461,13 +20407,13 @@ type UpgradeGiftParams struct {
     OwnedGiftID string `json:"owned_gift_id"`
     // Pass True to keep the original gift text, sender and receiver in the upgraded gift
     KeepOriginalDetails *bool `json:"keep_original_details,omitempty"`
-    // The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If gift.prepaid_upgrade_star_count > 0, then pass 0, otherwise, the can_transfer_stars business bot right is required and gift.upgrade_star_count must be passed.
+    // The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If gift.prepaid_upgrade_star_count > 0, then pass 0; otherwise, the can_transfer_stars business bot right is required and gift.upgrade_star_count must be passed.
     StarCount *int64 `json:"star_count,omitempty"`
 }
 ```
 
 <a name="UploadStickerFileParams"></a>
-## type [UploadStickerFileParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4769-L4776>)
+## type [UploadStickerFileParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5034-L5041>)
 
 UploadStickerFileParams is the parameter set for UploadStickerFile.
 
@@ -19485,7 +20431,7 @@ type UploadStickerFileParams struct {
 ```
 
 <a name="UploadStickerFileParams.HasFile"></a>
-### func \(\*UploadStickerFileParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4779>)
+### func \(\*UploadStickerFileParams\) [HasFile](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5044>)
 
 ```go
 func (p *UploadStickerFileParams) HasFile() bool
@@ -19494,7 +20440,7 @@ func (p *UploadStickerFileParams) HasFile() bool
 HasFile reports whether a multipart upload is required.
 
 <a name="UploadStickerFileParams.MultipartFields"></a>
-### func \(\*UploadStickerFileParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4787>)
+### func \(\*UploadStickerFileParams\) [MultipartFields](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5052>)
 
 ```go
 func (p *UploadStickerFileParams) MultipartFields() map[string]string
@@ -19503,7 +20449,7 @@ func (p *UploadStickerFileParams) MultipartFields() map[string]string
 MultipartFields returns the non\-file fields used in the multipart body.
 
 <a name="UploadStickerFileParams.MultipartFiles"></a>
-### func \(\*UploadStickerFileParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L4795>)
+### func \(\*UploadStickerFileParams\) [MultipartFiles](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L5060>)
 
 ```go
 func (p *UploadStickerFileParams) MultipartFiles() []client.MultipartFile
@@ -19512,13 +20458,13 @@ func (p *UploadStickerFileParams) MultipartFiles() []client.MultipartFile
 MultipartFiles returns the file parts.
 
 <a name="User"></a>
-## type [User](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L104-L141>)
+## type [User](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L148-L165>)
 
 This object represents a Telegram user or bot.
 
 ```go
 type User struct {
-    // Unique identifier for this user or bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+    // Unique identifier for this user or bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
     ID  int64 `json:"id"`
     // True, if this user is a bot
     IsBot bool `json:"is_bot"`
@@ -19534,42 +20480,11 @@ type User struct {
     IsPremium *bool `json:"is_premium,omitempty"`
     // Optional. True, if this user added the bot to the attachment menu
     AddedToAttachmentMenu *bool `json:"added_to_attachment_menu,omitempty"`
-    // Optional. True, if the bot can be invited to groups. Returned only in getMe.
-    CanJoinGroups *bool `json:"can_join_groups,omitempty"`
-    // Optional. True, if privacy mode is disabled for the bot. Returned only in getMe.
-    CanReadAllGroupMessages *bool `json:"can_read_all_group_messages,omitempty"`
-    // Optional. True, if the bot supports guest queries from chats it is not a member of. Returned only in getMe.
-    SupportsGuestQueries *bool `json:"supports_guest_queries,omitempty"`
-    // Optional. True, if the bot supports inline queries. Returned only in getMe.
-    SupportsInlineQueries *bool `json:"supports_inline_queries,omitempty"`
-    // Optional. True, if the bot can be connected to a user account to manage it. Returned only in getMe.
-    CanConnectToBusiness *bool `json:"can_connect_to_business,omitempty"`
-    // Optional. True, if the bot has a main Web App. Returned only in getMe.
-    HasMainWebApp *bool `json:"has_main_web_app,omitempty"`
-    // Optional. True, if the bot has forum topic mode enabled in private chats. Returned only in getMe.
-    HasTopicsEnabled *bool `json:"has_topics_enabled,omitempty"`
-    // Optional. True, if the bot allows users to create and delete topics in private chats. Returned only in getMe.
-    AllowsUsersToCreateTopics *bool `json:"allows_users_to_create_topics,omitempty"`
-    // Optional. True, if other bots can be created to be controlled by the bot. Returned only in getMe.
-    CanManageBots *bool `json:"can_manage_bots,omitempty"`
-    // Optional. True, if the bot supports join request queries and can be assigned to process them. Returned only in getMe.
-    SupportsJoinRequestQueries *bool `json:"supports_join_request_queries,omitempty"`
 }
 ```
 
-<a name="GetMe"></a>
-### func [GetMe](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L156>)
-
-```go
-func GetMe(ctx context.Context, b *client.Bot, p *GetMeParams) (*User, error)
-```
-
-GetMe calls the getMe Telegram Bot API method.
-
-A simple method for testing your bot's authentication token. Requires no parameters. Returns basic information about the bot in form of a User object.
-
 <a name="UserChatBoosts"></a>
-## type [UserChatBoosts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L4836-L4839>)
+## type [UserChatBoosts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L5471-L5474>)
 
 This object represents a list of boosts added to a chat by a user.
 
@@ -19581,7 +20496,7 @@ type UserChatBoosts struct {
 ```
 
 <a name="GetUserChatBoosts"></a>
-### func [GetUserChatBoosts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3157>)
+### func [GetUserChatBoosts](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3295>)
 
 ```go
 func GetUserChatBoosts(ctx context.Context, b *client.Bot, p *GetUserChatBoostsParams) (*UserChatBoosts, error)
@@ -19592,7 +20507,7 @@ GetUserChatBoosts calls the getUserChatBoosts Telegram Bot API method.
 Use this method to get the list of boosts added to a chat by a user. Requires administrator rights in the chat. Returns a UserChatBoosts object.
 
 <a name="UserProfileAudios"></a>
-## type [UserProfileAudios](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2536-L2541>)
+## type [UserProfileAudios](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2685-L2690>)
 
 This object represents the audios displayed on a user's profile.
 
@@ -19606,7 +20521,7 @@ type UserProfileAudios struct {
 ```
 
 <a name="GetUserProfileAudios"></a>
-### func [GetUserProfileAudios](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2153>)
+### func [GetUserProfileAudios](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2261>)
 
 ```go
 func GetUserProfileAudios(ctx context.Context, b *client.Bot, p *GetUserProfileAudiosParams) (*UserProfileAudios, error)
@@ -19617,9 +20532,9 @@ GetUserProfileAudios calls the getUserProfileAudios Telegram Bot API method.
 Use this method to get a list of profile audios for a user. Returns a UserProfileAudios object.
 
 <a name="UserProfilePhotos"></a>
-## type [UserProfilePhotos](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2528-L2533>)
+## type [UserProfilePhotos](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2677-L2682>)
 
-This object represent a user's profile pictures.
+This object represents a user's profile pictures.
 
 ```go
 type UserProfilePhotos struct {
@@ -19631,7 +20546,7 @@ type UserProfilePhotos struct {
 ```
 
 <a name="GetUserProfilePhotos"></a>
-### func [GetUserProfilePhotos](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2134>)
+### func [GetUserProfilePhotos](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L2242>)
 
 ```go
 func GetUserProfilePhotos(ctx context.Context, b *client.Bot, p *GetUserProfilePhotosParams) (*UserProfilePhotos, error)
@@ -19642,13 +20557,13 @@ GetUserProfilePhotos calls the getUserProfilePhotos Telegram Bot API method.
 Use this method to get a list of profile pictures for a user. Returns a UserProfilePhotos object.
 
 <a name="UserRating"></a>
-## type [UserRating](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3337-L3346>)
+## type [UserRating](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3704-L3713>)
 
-This object describes the rating of a user based on their Telegram Star spendings.
+This object describes the rating of a user based on their Telegram Star spending.
 
 ```go
 type UserRating struct {
-    // Current level of the user, indicating their reliability when purchasing digital goods and services. A higher level suggests a more trustworthy customer; a negative level is likely reason for concern.
+    // Current level of the user, indicating their reliability when purchasing digital goods and services. A higher level suggests a more trustworthy customer; a negative level is likely a reason for concern.
     Level int64 `json:"level"`
     // Numerical value of the user's rating; the higher the rating, the better
     Rating int64 `json:"rating"`
@@ -19660,7 +20575,7 @@ type UserRating struct {
 ```
 
 <a name="UsersShared"></a>
-## type [UsersShared](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2298-L2303>)
+## type [UsersShared](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2429-L2434>)
 
 This object contains information about the users whose identifiers were shared with the bot using a KeyboardButtonRequestUsers button.
 
@@ -19674,7 +20589,7 @@ type UsersShared struct {
 ```
 
 <a name="Venue"></a>
-## type [Venue](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1700-L1715>)
+## type [Venue](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1831-L1846>)
 
 This object represents a venue.
 
@@ -19698,7 +20613,7 @@ type Venue struct {
 ```
 
 <a name="VerifyChatParams"></a>
-## type [VerifyChatParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3570-L3575>)
+## type [VerifyChatParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3755-L3764>)
 
 VerifyChatParams is the parameter set for VerifyChat.
 
@@ -19706,15 +20621,19 @@ Verifies a chat on behalf of the organization which is represented by the bot. R
 
 ```go
 type VerifyChatParams struct {
-    // Unique identifier for the target chat or username of the target bot, supergroup or channel in the format @username. Channel direct messages chats can't be verified.
+    // Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username. Channel direct messages chats can't be verified.
     ChatID ChatID `json:"chat_id"`
     // Custom description for the verification; 0-70 characters. Must be empty if the organization isn't allowed to provide a custom verification description.
     CustomDescription string `json:"custom_description,omitempty"`
+    // Mode for parsing entities in the custom description. See formatting options for more details. Only “text_link” entities are supported.
+    CustomDescriptionParseMode ParseMode `json:"custom_description_parse_mode,omitempty"`
+    // A JSON-serialized list of special entities that appear in the custom description, which can be specified instead of custom_description_parse_mode. Only “text_link” entities are supported.
+    CustomDescriptionEntities []MessageEntity `json:"custom_description_entities,omitempty"`
 }
 ```
 
 <a name="VerifyUserParams"></a>
-## type [VerifyUserParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3553-L3558>)
+## type [VerifyUserParams](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/methods.gen.go#L3734-L3743>)
 
 VerifyUserParams is the parameter set for VerifyUser.
 
@@ -19726,11 +20645,15 @@ type VerifyUserParams struct {
     UserID int64 `json:"user_id"`
     // Custom description for the verification; 0-70 characters. Must be empty if the organization isn't allowed to provide a custom verification description.
     CustomDescription string `json:"custom_description,omitempty"`
+    // Mode for parsing entities in the custom description. See formatting options for more details. Only “text_link” entities are supported.
+    CustomDescriptionParseMode ParseMode `json:"custom_description_parse_mode,omitempty"`
+    // A JSON-serialized list of special entities that appear in the custom description, which can be specified instead of custom_description_parse_mode. Only “text_link” entities are supported.
+    CustomDescriptionEntities []MessageEntity `json:"custom_description_entities,omitempty"`
 }
 ```
 
 <a name="Video"></a>
-## type [Video](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1064-L1089>)
+## type [Video](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1179-L1204>)
 
 This object represents a video file.
 
@@ -19758,13 +20681,13 @@ type Video struct {
     FileName string `json:"file_name,omitempty"`
     // Optional. MIME type of the file as defined by the sender
     MimeType string `json:"mime_type,omitempty"`
-    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
     FileSize *int64 `json:"file_size,omitempty"`
 }
 ```
 
 <a name="VideoChatEnded"></a>
-## type [VideoChatEnded](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2340-L2343>)
+## type [VideoChatEnded](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2473-L2476>)
 
 This object represents a service message about a video chat ended in the chat.
 
@@ -19776,7 +20699,7 @@ type VideoChatEnded struct {
 ```
 
 <a name="VideoChatParticipantsInvited"></a>
-## type [VideoChatParticipantsInvited](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2346-L2349>)
+## type [VideoChatParticipantsInvited](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2479-L2482>)
 
 This object represents a service message about new members invited to a video chat.
 
@@ -19788,7 +20711,7 @@ type VideoChatParticipantsInvited struct {
 ```
 
 <a name="VideoChatScheduled"></a>
-## type [VideoChatScheduled](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2330-L2333>)
+## type [VideoChatScheduled](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2463-L2466>)
 
 This object represents a service message about a video chat scheduled in the chat.
 
@@ -19800,7 +20723,7 @@ type VideoChatScheduled struct {
 ```
 
 <a name="VideoChatStarted"></a>
-## type [VideoChatStarted](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2336-L2337>)
+## type [VideoChatStarted](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2469-L2470>)
 
 This object represents a service message about a video chat started in the chat. Currently holds no information.
 
@@ -19810,7 +20733,7 @@ type VideoChatStarted struct {
 ```
 
 <a name="VideoNote"></a>
-## type [VideoNote](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1092-L1105>)
+## type [VideoNote](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1207-L1220>)
 
 This object represents a video message.
 
@@ -19832,7 +20755,7 @@ type VideoNote struct {
 ```
 
 <a name="VideoQuality"></a>
-## type [VideoQuality](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1048-L1061>)
+## type [VideoQuality](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1163-L1176>)
 
 This object represents a video file of a specific quality.
 
@@ -19848,13 +20771,13 @@ type VideoQuality struct {
     Height int64 `json:"height"`
     // Codec that was used to encode the video, for example, “h264”, “h265”, or “av01”
     Codec string `json:"codec"`
-    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
     FileSize *int64 `json:"file_size,omitempty"`
 }
 ```
 
 <a name="Voice"></a>
-## type [Voice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1108-L1119>)
+## type [Voice](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1223-L1234>)
 
 This object represents a voice note.
 
@@ -19868,13 +20791,13 @@ type Voice struct {
     Duration int64 `json:"duration"`
     // Optional. MIME type of the file as defined by the sender
     MimeType string `json:"mime_type,omitempty"`
-    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+    // Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
     FileSize *int64 `json:"file_size,omitempty"`
 }
 ```
 
 <a name="WebAppData"></a>
-## type [WebAppData](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1718-L1723>)
+## type [WebAppData](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1849-L1854>)
 
 Describes data sent from a Web App to the bot.
 
@@ -19888,7 +20811,7 @@ type WebAppData struct {
 ```
 
 <a name="WebAppInfo"></a>
-## type [WebAppInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2557-L2560>)
+## type [WebAppInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2706-L2709>)
 
 Describes a Web App.
 
@@ -19900,7 +20823,7 @@ type WebAppInfo struct {
 ```
 
 <a name="WebhookInfo"></a>
-## type [WebhookInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L82-L101>)
+## type [WebhookInfo](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L86-L105>)
 
 Describes the current status of a webhook.
 
@@ -19936,12 +20859,209 @@ func GetWebhookInfo(ctx context.Context, b *client.Bot, p *GetWebhookInfoParams)
 
 GetWebhookInfo calls the getWebhookInfo Telegram Bot API method.
 
-Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, will return an object with the url field empty.
+Use this method to get the current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, it will return an object with the url field empty.
+
+<a name="Widget"></a>
+## type [Widget](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L1237-L1250>)
+
+This object describes an HTML widget.
+
+```go
+type Widget struct {
+    // Optional. Unique identifier of the shared widget, which can be used to send the widget again using the method sendSharedWidget; omitted if the widget isn't shared
+    ID  string `json:"id,omitempty"`
+    // Optional. Width of the widget in logical pixels; omitted if the widget must occupy the whole width of the message bubble
+    Width *int64 `json:"width,omitempty"`
+    // Optional. Height of the widget in logical pixels; omitted if the height of the widget isn't fixed
+    Height *int64 `json:"height,omitempty"`
+    // HTML code of the widget
+    HTML string `json:"html"`
+    // Optional. Public data of the widget, which is available wherever the widget is shown. All messages with a shared widget have the same public data.
+    PublicData string `json:"public_data,omitempty"`
+    // Optional. Data of the widget, which is specific to the message
+    ChatData string `json:"chat_data,omitempty"`
+}
+```
+
+<a name="WidgetQuery"></a>
+## type [WidgetQuery](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3074-L3095>)
+
+This object represents an incoming query from a widget in a message sent by the bot or via the bot. Use answerWidgetQuery to answer the query. Each user can send at most 5 queries per 5 seconds to the bot from all its widgets.
+
+```go
+type WidgetQuery struct {
+    // Unique identifier for this query
+    ID  string `json:"id"`
+    // Sender
+    From User `json:"from"`
+    // Optional. Chat with the message containing the widget; omitted if the widget is in an inline message
+    Chat *Chat `json:"chat,omitempty"`
+    // Optional. Identifier of the message containing the widget; omitted if the widget is in an inline message
+    MessageID *int64 `json:"message_id,omitempty"`
+    // Optional. Identifier of the inline message containing the widget
+    InlineMessageID string `json:"inline_message_id,omitempty"`
+    // Global identifier, uniquely corresponding to the chat to which the message with the widget was sent
+    ChatInstance string `json:"chat_instance"`
+    // Optional. For widgets in inline messages, type of the chat to which the message was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”.
+    ChatType InlineQueryChatType `json:"chat_type,omitempty"`
+    // Type of the query
+    Type WidgetQueryType `json:"type"`
+    // Data of the query, 1-64 bytes
+    Data string `json:"data"`
+    // Optional. Unique identifier of the shared widget, which sent the query; omitted if the widget isn't shared
+    WidgetID string `json:"widget_id,omitempty"`
+}
+```
+
+<a name="WidgetQuery.UnmarshalJSON"></a>
+### func \(\*WidgetQuery\) [UnmarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3099>)
+
+```go
+func (m *WidgetQuery) UnmarshalJSON(data []byte) error
+```
+
+UnmarshalJSON decodes WidgetQuery by dispatching union\-typed fields \(Type\) through their concrete UnmarshalXxx helpers.
+
+<a name="WidgetQueryType"></a>
+## type [WidgetQueryType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2948>)
+
+WidgetQueryType is a union type. The following concrete variants implement it:
+
+- WidgetQueryTypeData
+- WidgetQueryTypeSignData
+- WidgetQueryTypeSentTransaction
+
+This object describes the type of a query from a widget. Currently, it can be one of
+
+```go
+type WidgetQueryType interface {
+    // contains filtered or unexported methods
+}
+```
+
+<a name="UnmarshalWidgetQueryType"></a>
+### func [UnmarshalWidgetQueryType](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2961>)
+
+```go
+func UnmarshalWidgetQueryType(data []byte) (WidgetQueryType, error)
+```
+
+UnmarshalWidgetQueryType decodes a WidgetQueryType from JSON by inspecting the "type" field and dispatching to the correct concrete type.
+
+<a name="WidgetQueryTypeData"></a>
+## type [WidgetQueryTypeData](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2986-L2991>)
+
+The query contains data for the bot.
+
+```go
+type WidgetQueryTypeData struct {
+    // Type of the query, always “data”
+    Type WidgetQueryTypeKind `json:"type"`
+    // Optional. TON wallet card of the user who sent the query, if it was sent to the bot along with the query
+    WalletCard *TonWalletCard `json:"wallet_card,omitempty"`
+}
+```
+
+<a name="WidgetQueryTypeData.MarshalJSON"></a>
+### func \(\*WidgetQueryTypeData\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2998>)
+
+```go
+func (v *WidgetQueryTypeData) MarshalJSON() ([]byte, error)
+```
+
+MarshalJSON encodes WidgetQueryTypeData with the discriminator field "type" forced to "data". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
+
+<a name="WidgetQueryTypeKind"></a>
+## type [WidgetQueryTypeKind](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/enums.gen.go#L621>)
+
+
+
+```go
+type WidgetQueryTypeKind string
+```
+
+<a name="WidgetQueryTypeKindData"></a>
+
+```go
+const (
+    WidgetQueryTypeKindData            WidgetQueryTypeKind = "data"
+    WidgetQueryTypeKindSignData        WidgetQueryTypeKind = "sign_data"
+    WidgetQueryTypeKindSentTransaction WidgetQueryTypeKind = "sent_transaction"
+)
+```
+
+<a name="WidgetQueryTypeSentTransaction"></a>
+## type [WidgetQueryTypeSentTransaction](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3036-L3043>)
+
+The query notifies the bot about a transaction sent from a TON wallet of the user who sent the query.
+
+```go
+type WidgetQueryTypeSentTransaction struct {
+    // Type of the query, always “sent_transaction”
+    Type WidgetQueryTypeKind `json:"type"`
+    // The wallet from which the transaction was sent
+    Wallet WidgetQueryWallet `json:"wallet"`
+    // Value of msg_hash of the transaction
+    MsgHash string `json:"msg_hash"`
+}
+```
+
+<a name="WidgetQueryTypeSentTransaction.MarshalJSON"></a>
+### func \(\*WidgetQueryTypeSentTransaction\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3050>)
+
+```go
+func (v *WidgetQueryTypeSentTransaction) MarshalJSON() ([]byte, error)
+```
+
+MarshalJSON encodes WidgetQueryTypeSentTransaction with the discriminator field "type" forced to "sent\_transaction". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
+
+<a name="WidgetQueryTypeSignData"></a>
+## type [WidgetQueryTypeSignData](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3010-L3017>)
+
+The query contains data signed by a TON wallet of the user who sent the query. The data is signed for the domain bot\<bot\_id\>, where \<bot\_id\> is the identifier of the bot.
+
+```go
+type WidgetQueryTypeSignData struct {
+    // Type of the query, always “sign_data”
+    Type WidgetQueryTypeKind `json:"type"`
+    // The wallet that signed the data
+    Wallet WidgetQueryWallet `json:"wallet"`
+    // JSON-serialized signed data
+    SignData string `json:"sign_data"`
+}
+```
+
+<a name="WidgetQueryTypeSignData.MarshalJSON"></a>
+### func \(\*WidgetQueryTypeSignData\) [MarshalJSON](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3024>)
+
+```go
+func (v *WidgetQueryTypeSignData) MarshalJSON() ([]byte, error)
+```
+
+MarshalJSON encodes WidgetQueryTypeSignData with the discriminator field "type" forced to "sign\_data". The hardcoded value frees callers from setting Type by hand — any user\-supplied value on the struct literal is overridden so a typo can't slip through to Telegram.
+
+<a name="WidgetQueryWallet"></a>
+## type [WidgetQueryWallet](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L3062-L3071>)
+
+This object describes a TON wallet of the user, which is used in a query from a widget.
+
+```go
+type WidgetQueryWallet struct {
+    // Address of the wallet
+    Address string `json:"address"`
+    // Balance of the wallet, in the smallest units of the cryptocurrency, as a decimal number
+    Amount string `json:"amount"`
+    // Optional. Hex-encoded public key of the wallet; omitted if unknown
+    PublicKey string `json:"public_key,omitempty"`
+    // Optional. Base64-encoded serialized StateInit of the wallet contract; omitted if and only if public_key is omitted
+    StateInit string `json:"state_init,omitempty"`
+}
+```
 
 <a name="WriteAccessAllowed"></a>
-## type [WriteAccessAllowed](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2320-L2327>)
+## type [WriteAccessAllowed](<https://github.com/lukaszraczylo/go-telegram/blob/main/api/types.gen.go#L2451-L2460>)
 
-This object represents a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess.
+This object represents a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess, or about a user being invited to the private chat with the bot by the owner of the bot.
 
 ```go
 type WriteAccessAllowed struct {
@@ -19951,6 +21071,8 @@ type WriteAccessAllowed struct {
     WebAppName string `json:"web_app_name,omitempty"`
     // Optional. True, if the access was granted when the bot was added to the attachment or side menu
     FromAttachmentMenu *bool `json:"from_attachment_menu,omitempty"`
+    // Optional. The owner of the bot, if the access was granted when the owner invited the user to the private chat with the bot. Bot owners can invite up to 10 users at once by pressing the link https://t.me/botinvite/<bot_username>.
+    Inviter *User `json:"inviter,omitempty"`
 }
 ```
 

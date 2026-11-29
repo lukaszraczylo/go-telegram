@@ -102,7 +102,7 @@ func main() {
 	router.OnCommand("/list", func(c *dispatch.Context, m *api.Message) error {
 		text, markup := renderPage(sampleItems, 0)
 		_, err := api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-			ChatID:      api.ChatIDFromInt(m.Chat.ID),
+			ChatID:      api.Ptr(api.ChatIDFromInt(m.Chat.ID)),
 			Text:        text,
 			ReplyMarkup: markup,
 		})

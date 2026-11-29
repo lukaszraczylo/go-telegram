@@ -114,7 +114,7 @@ func TestHandleCallback_Increments(t *testing.T) {
 		buf := new(bytes.Buffer)
 		_, _ = buf.ReadFrom(r.Body)
 		return strings.Contains(buf.String(), `"Counter: 6"`)
-	})).Return(okResp(editMsgResult), nil)
+	})).Return(okResp(`{"ok":true,"result":true}`), nil)
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	q := callbackQuery("count:5:inc", 10, 42)
@@ -137,7 +137,7 @@ func TestHandleCallback_Decrements(t *testing.T) {
 		buf := new(bytes.Buffer)
 		_, _ = buf.ReadFrom(r.Body)
 		return strings.Contains(buf.String(), `"Counter: 4"`)
-	})).Return(okResp(editMsgResult), nil)
+	})).Return(okResp(`{"ok":true,"result":true}`), nil)
 
 	bot := client.New("test:token", client.WithHTTPClient(m))
 	q := callbackQuery("count:5:dec", 10, 42)

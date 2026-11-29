@@ -25,7 +25,7 @@ func buildConv(storage conversation.Storage) *conversation.Conversation {
 			Filter: onMsg(msgfilter.Command("/newbot")),
 			Handler: func(c *dispatch.Context, u *api.Update) error {
 				_, _ = api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-					ChatID: api.ChatIDFromInt(u.Message.Chat.ID),
+					ChatID: api.Ptr(api.ChatIDFromInt(u.Message.Chat.ID)),
 					Text:   "What should the bot's name be?",
 				})
 				return conversation.Next("await_name")
@@ -36,7 +36,7 @@ func buildConv(storage conversation.Storage) *conversation.Conversation {
 				Filter: notCmd,
 				Handler: func(c *dispatch.Context, u *api.Update) error {
 					_, _ = api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-						ChatID: api.ChatIDFromInt(u.Message.Chat.ID),
+						ChatID: api.Ptr(api.ChatIDFromInt(u.Message.Chat.ID)),
 						Text:   "Got it! What's the description?",
 					})
 					return conversation.Next("await_desc")
@@ -46,7 +46,7 @@ func buildConv(storage conversation.Storage) *conversation.Conversation {
 				Filter: notCmd,
 				Handler: func(c *dispatch.Context, u *api.Update) error {
 					_, _ = api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-						ChatID: api.ChatIDFromInt(u.Message.Chat.ID),
+						ChatID: api.Ptr(api.ChatIDFromInt(u.Message.Chat.ID)),
 						Text:   "Done! Your bot has been configured.",
 					})
 					return conversation.End()
@@ -57,7 +57,7 @@ func buildConv(storage conversation.Storage) *conversation.Conversation {
 			Filter: onMsg(msgfilter.Command("/cancel")),
 			Handler: func(c *dispatch.Context, u *api.Update) error {
 				_, _ = api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-					ChatID: api.ChatIDFromInt(u.Message.Chat.ID),
+					ChatID: api.Ptr(api.ChatIDFromInt(u.Message.Chat.ID)),
 					Text:   "Cancelled.",
 				})
 				return conversation.End()

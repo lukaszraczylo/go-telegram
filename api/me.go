@@ -8,7 +8,7 @@ import (
 )
 
 // MeCache caches the result of GetMe across calls. Construct one per
-// Bot and call Get to retrieve the cached User on subsequent invocations.
+// Bot and call Get to retrieve the cached BotFullInfo on subsequent invocations.
 //
 //	var meCache api.MeCache
 //	me, err := meCache.Get(ctx, bot)
@@ -16,12 +16,12 @@ import (
 // MeCache is safe for concurrent use.
 type MeCache struct {
 	mu     sync.Mutex
-	cached *User
+	cached *BotFullInfo
 }
 
-// Get returns the User from a cached GetMe call. If the cache is empty,
+// Get returns the BotFullInfo from a cached GetMe call. If the cache is empty,
 // it calls GetMe and populates the cache on success.
-func (c *MeCache) Get(ctx context.Context, b *client.Bot) (*User, error) {
+func (c *MeCache) Get(ctx context.Context, b *client.Bot) (*BotFullInfo, error) {
 	c.mu.Lock()
 	if c.cached != nil {
 		u := c.cached

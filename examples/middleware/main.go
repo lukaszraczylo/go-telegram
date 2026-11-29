@@ -74,7 +74,7 @@ func main() {
 
 	router.OnCommand("/start", func(c *dispatch.Context, m *api.Message) error {
 		_, err := api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-			ChatID: api.ChatIDFromInt(m.Chat.ID),
+			ChatID: api.Ptr(api.ChatIDFromInt(m.Chat.ID)),
 			Text:   "middleware demo: this update was timed and (optionally) auth-checked",
 		})
 		return err

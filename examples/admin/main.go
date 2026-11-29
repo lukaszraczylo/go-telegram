@@ -102,7 +102,7 @@ func main() {
 
 	router.OnCommand("/start", func(c *dispatch.Context, m *api.Message) error {
 		_, err := api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-			ChatID: api.ChatIDFromInt(m.Chat.ID),
+			ChatID: api.Ptr(api.ChatIDFromInt(m.Chat.ID)),
 			Text:   "You are authorized.",
 		})
 		return err
@@ -114,7 +114,7 @@ func main() {
 			return nil
 		}
 		_, err := api.SendMessage(c.Ctx, c.Bot, &api.SendMessageParams{
-			ChatID: api.ChatIDFromInt(m.Chat.ID),
+			ChatID: api.Ptr(api.ChatIDFromInt(m.Chat.ID)),
 			Text:   "Your user ID is: " + strconv.FormatInt(from.ID, 10),
 		})
 		return err
