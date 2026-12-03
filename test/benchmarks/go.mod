@@ -10,7 +10,7 @@ require (
 	github.com/go-telegram/bot v1.31.0
 	github.com/lukaszraczylo/go-telegram v0.0.0-00010101000000-000000000000
 	github.com/mymmrac/telego v1.14.0
-	gopkg.in/telebot.v4 v4.0.0
+	gopkg.in/telebot.v4 v4.0.1
 )
 
 require (
@@ -25,7 +25,7 @@ require (
 	github.com/molecule-man/go-brrr v1.3.1 // indirect
 	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
-	github.com/valyala/fasthttp v1.80.0 // indirect
+	github.com/valyala/fasthttp v1.81.0 // indirect
 	github.com/valyala/fastjson v1.6.10 // indirect
 	golang.org/x/arch v0.33.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
