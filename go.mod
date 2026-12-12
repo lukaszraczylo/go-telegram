@@ -7,7 +7,7 @@ require (
 	github.com/lukaszraczylo/oss-telemetry v0.2.5
 	github.com/stretchr/testify v1.12.1
 	github.com/valyala/fasthttp v1.82.0
-	golang.org/x/net v0.64.0
+	golang.org/x/net v0.65.0
 )
 
 require (
