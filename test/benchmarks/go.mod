@@ -10,14 +10,14 @@ require (
 	github.com/go-telegram/bot v1.33.0
 	github.com/lukaszraczylo/go-telegram v0.0.0-00010101000000-000000000000
 	github.com/mymmrac/telego v1.14.0
-	gopkg.in/telebot.v4 v4.0.1
+	gopkg.in/telebot.v4 v4.0.2
 )
 
 require (
 	github.com/bytedance/gopkg v0.2.0 // indirect
 	github.com/bytedance/sonic v1.16.0 // indirect
 	github.com/bytedance/sonic/loader v0.5.3 // indirect
-	github.com/cloudwego/base64x v0.1.7 // indirect
+	github.com/cloudwego/base64x v0.1.8 // indirect
 	github.com/goccy/go-json v0.12.0 // indirect
 	github.com/klauspost/compress v1.21.0 // indirect
 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
